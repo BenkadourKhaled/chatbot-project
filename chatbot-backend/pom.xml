@@ -1,0 +1,186 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.1</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+    <groupId>dz.benkadourkhaled</groupId>
+    <artifactId>security</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>chatbot-backend</name>
+    <description>CNAS chatbot backend API</description>
+    <properties>
+        <java.version>17</java.version>
+        <!-- JUnit 6.0.3 instead of the parent-managed 6.0.1: only
+             junit-platform-launcher 6.0.3 is available in the local repository
+             (the configured proxy was unreachable when 6.0.1 was fetched), and
+             surefire requires that launcher to run tests. Patch release of the
+             same line, test scope only — no runtime impact. -->
+        <junit-jupiter.version>6.0.3</junit-jupiter.version>
+    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- =============================================================== -->
+        <!-- external library dependencies -->
+        <!-- =============================================================== -->
+
+        <!-- ===== Flyway (Lot C) : historique des migrations SQL textuelles.
+             Versions épinglées à 10.20.1 : le parent gère 11.14.1, absent du
+             dépôt local (proxy), tandis que ces deux jars y sont présents et
+             hors-ligne. Boot 4 éclate ses auto-configurations en modules et le
+             starter Flyway n'est pas disponible ici : le branchement est
+             manuel (FlywayMigrationConfig). Le module
+             `flyway-database-postgresql` est requis par Flyway 10.x (un jar
+             par base, même logique que le driver postgres). -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+            <version>10.20.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+            <version>10.20.1</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- ===== PDFBox (Lot D 4.3) : extraction du texte des PDF importés.
+             La dernière version upstream est 3.0.8 (metadata Maven Central du
+             15/07/2026), mais le proxy local est injoignable : impossible de la
+             télécharger. 3.0.5 est la dernière version de la ligne 3.0. dont le
+             jeu complet (pdfbox + pdfbox-io + fontbox + parent, POM et sources)
+             est déjà présent dans le dépôt Maven hors ligne. Même ligne
+             majeure : seuls des correctifs diffèrent. -->
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>3.0.5</version>
+        </dependency>
+
+        <!-- ===== Tess4J (Lot D 4.3 OCR) : OCR des PDF sans couche texte.
+             Version 5.13.0 présente dans le dépôt Maven local (hors ligne) ;
+             le jar embarque les DLL Windows Tesseract/Leptonica. Les fichiers
+             de langue fra/ara sont fournis dans `tessdata/` (voir README). -->
+        <dependency>
+            <groupId>net.sourceforge.tess4j</groupId>
+            <artifactId>tess4j</artifactId>
+            <version>5.13.0</version>
+        </dependency>
+
+        <!-- ===== jjwt ===== -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>0.11.5</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>0.11.5</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>0.11.5</version>
+        </dependency>
+
+        <!-- ===== OpenAPI swagger / springdoc impl ===== -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>2.2.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+            <!-- Surefire pinned to 3.5.6: Spring Boot 4.0.1's parent asks for
+                 3.5.4, which is absent from the local repository (download
+                 failed while the configured proxy was unreachable). 3.5.6 is
+                 the same release line (patch) and is fully cached, so
+                 `mvn test` works offline as well as in CI. Test scope only:
+                 no runtime impact. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.6</version>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

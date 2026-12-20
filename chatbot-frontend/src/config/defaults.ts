@@ -1,0 +1,108 @@
+import type { UIConfig } from './schema';
+import { defaultAnswerColumns, defaultReportReasons } from './officialAnswersDefaults';
+import { defaultLabelSuggestions } from './labelSuggestions';
+
+export const defaultConfig: UIConfig = {
+  app: {
+    nameFr: 'Portail Agent & Guichet',
+    nameAr: 'بوابة الموظف والمكتب',
+    defaultLang: 'fr',
+    defaultDensity: 'comfortable',
+  },
+  categories: [
+    { id: 'carte-chifa', labelFr: 'Carte Chifa', labelAr: 'بطاقة الشفاء', color: 'primary', icon: 'IdCard', active: true },
+    { id: 'affiliation', labelFr: 'Affiliation', labelAr: 'الانتساب', color: 'secondary', icon: 'UserPlus', active: true },
+    { id: 'remboursement', labelFr: 'Remboursements', labelAr: 'التعويضات', color: 'accent', icon: 'HandCoins', active: true },
+    { id: 'maternite', labelFr: 'Maternité', labelAr: 'الأمومة', color: 'success', icon: 'Baby', active: true },
+    { id: 'indemnites', labelFr: 'Indemnités journalières', labelAr: 'التعويضات اليومية', color: 'warning', icon: 'Banknote', active: true },
+    { id: 'at-mp', labelFr: 'AT/MP', labelAr: 'حوادث العمل/الأمراض المهنية', color: 'error', icon: 'HardHat', active: true },
+    { id: 'employeurs', labelFr: 'Employeurs', labelAr: 'أرباب العمل', color: 'secondary', icon: 'Building2', active: true },
+    { id: 'services-en-ligne', labelFr: 'Services en ligne', labelAr: 'الخدمات عبر الإنترنت', color: 'primary', icon: 'MonitorSmartphone', active: true },
+    { id: 'reclamations', labelFr: 'Réclamations et recours', labelAr: 'التظلمات والطعون', color: 'accent', icon: 'Scale', active: true },
+    { id: 'infos-generales', labelFr: 'Informations générales', labelAr: 'معلومات عامة', color: 'neutral', icon: 'Info', active: true },
+  ],
+  statuses: [
+    { id: 'NEW', labelFr: 'Nouvelle', labelAr: 'جديدة', color: 'secondary', order: 0, transitions: ['IN_REVIEW', 'IGNORED'] },
+    { id: 'IN_REVIEW', labelFr: 'En revue', labelAr: 'قيد المراجعة', color: 'accent', order: 1, transitions: ['CONVERTED', 'IGNORED', 'NEW'] },
+    { id: 'CONVERTED', labelFr: 'Convertie en Q/R', labelAr: 'محولة إلى س/ج', color: 'success', order: 2, transitions: ['PUBLISHED', 'IN_REVIEW'] },
+    { id: 'PUBLISHED', labelFr: 'Publiée', labelAr: 'منشورة', color: 'primary', order: 3, transitions: ['IN_REVIEW'] },
+    { id: 'IGNORED', labelFr: 'Ignorée', labelAr: 'متجاهلة', color: 'neutral', order: 4, transitions: ['NEW'] },
+  ],
+  dlpRules: [
+    { id: 'dlp-ssn', labelFr: 'Numéro de sécurité sociale', labelAr: 'رقم التأمين الاجتماعي', pattern: '\\d{4}[-\\s]?\\d{3}[-\\s]?\\d{3}', action: 'block', active: true },
+    { id: 'dlp-phone', labelFr: 'Numéro de téléphone', labelAr: 'رقم الهاتف', pattern: '0[567]\\d{8}', action: 'warn', active: true },
+    { id: 'dlp-email', labelFr: 'Adresse e-mail', labelAr: 'البريد الإلكتروني', pattern: '[\\w.+-]+@[\\w-]+\\.[\\w.-]+', action: 'warn', active: true },
+  ],
+  shortcuts: [
+    { id: 'sc-search', labelFr: 'Rechercher', labelAr: 'بحث', keys: 'Ctrl+K', action: 'open-search' },
+    { id: 'sc-new', labelFr: 'Nouvelle question', labelAr: 'سؤال جديد', keys: 'Ctrl+N', action: 'new-question' },
+    { id: 'sc-undo', labelFr: 'Annuler dernière saisie', labelAr: 'إلغاء آخر إدخال', keys: 'Ctrl+Z', action: 'undo-last' },
+    { id: 'sc-save', labelFr: 'Enregistrer', labelAr: 'حفظ', keys: 'Ctrl+S', action: 'save' },
+    { id: 'sc-lang', labelFr: 'Basculer la langue', labelAr: 'تبديل اللغة', keys: 'Ctrl+L', action: 'toggle-lang' },
+    { id: 'sc-official-answers', labelFr: 'Réponses officielles', labelAr: 'الأجوبة الرسمية', keys: 'Alt+R', action: 'open-official-answers' },
+    { id: 'sc-open-answer', labelFr: 'Voir la réponse officielle de la suggestion', labelAr: 'عرض الجواب الرسمي للاقتراح', keys: 'Alt+O', action: 'open-official-answer' },
+  ],
+  widgets: [
+    { id: 'w-kpi', type: 'kpi-summary', labelFr: 'Indicateurs clés', labelAr: 'المؤشرات الرئيسية', enabled: true, order: 0 },
+    { id: 'w-top', type: 'top-questions', labelFr: 'Questions fréquentes', labelAr: 'الأسئلة الشائعة', enabled: true, order: 1 },
+    { id: 'w-uncovered', type: 'uncovered', labelFr: 'Questions non couvertes', labelAr: 'أسئلة غير مغطاة', enabled: true, order: 2 },
+    { id: 'w-trends', type: 'trends', labelFr: 'Tendances', labelAr: 'الاتجاهات', enabled: true, order: 3 },
+    { id: 'w-coverage', type: 'coverage-by-category', labelFr: 'Couverture par catégorie', labelAr: 'التغطية حسب الفئة', enabled: true, order: 4 },
+    { id: 'w-wilaya', type: 'by-wilaya', labelFr: 'Par wilaya', labelAr: 'حسب الولاية', enabled: false, order: 5 },
+    { id: 'w-agency', type: 'by-agency', labelFr: 'Par agence', labelAr: 'حسب الوكالة', enabled: false, order: 6 },
+    { id: 'w-published', type: 'published-qa', labelFr: 'Q/R publiées', labelAr: 'س/ج منشورة', enabled: true, order: 7 },
+    /* Order 8 (after the base widgets) so backfilled configs from older
+       versions append the funnel without reshuffling their saved order. */
+    { id: 'w-funnel', type: 'funnel', labelFr: 'File de traitement', labelAr: 'مسار المعالجة', enabled: true, order: 8 },
+  ],
+  tableColumns: [
+    { id: 'question', labelFr: 'Question', labelAr: 'السؤال', visible: true, order: 0, width: 300, sortable: true },
+    { id: 'variants', labelFr: 'Variantes', labelAr: 'الأنماط', visible: true, order: 1, width: 200, sortable: false },
+    { id: 'category', labelFr: 'Catégorie', labelAr: 'الفئة', visible: true, order: 2, width: 140, sortable: true },
+    { id: 'volume', labelFr: 'Volume', labelAr: 'الحجم', visible: true, order: 3, width: 100, sortable: true },
+    { id: 'trend', labelFr: 'Tendance', labelAr: 'الاتجاه', visible: true, order: 4, width: 100, sortable: false },
+    { id: 'status', labelFr: 'Statut', labelAr: 'الحالة', visible: true, order: 5, width: 120, sortable: true },
+    { id: 'createdAt', labelFr: 'Date de saisie', labelAr: 'تاريخ الإدخال', visible: false, order: 6, width: 140, sortable: true },
+  ],
+  quickEntryFields: [
+    { id: 'label', type: 'text', labelFr: 'Libellé de la question', labelAr: 'صياغة السؤال', required: true, visible: true, order: 0, placeholderFr: 'Saisissez la question posée au guichet...', placeholderAr: 'أدخل السؤال المطروح في المكتب...' },
+    { id: 'category', type: 'select', labelFr: 'Catégorie', labelAr: 'الفئة', required: true, visible: true, order: 1, helpFr: 'Choisissez la catégorie la plus pertinente', helpAr: 'اختر الفئة الأكثر صلة' },
+    { id: 'formulationFr', type: 'text', labelFr: 'Formulation française', labelAr: 'الصياغة بالفرنسية', required: false, visible: true, order: 2, placeholderFr: 'Formulation standardisée en français...' },
+    { id: 'formulationAr', type: 'text', labelFr: 'Formulation arabe', labelAr: 'الصياغة بالعربية', required: false, visible: true, order: 3, placeholderAr: 'الصياغة المعيارية بالعربية...' },
+    { id: 'formulationDarija', type: 'text', labelFr: 'Formulation darija', labelAr: 'الصياغة بالدارجة', required: false, visible: true, order: 4, placeholderFr: 'Formulation en darija (algérien)...' },
+    { id: 'guichetResponse', type: 'textarea', labelFr: 'Réponse donnée au guichet', labelAr: 'الإجابة المعطاة في المكتب', required: false, visible: true, order: 5, helpFr: 'La réponse brute donnée par l\'agent — base pour la version validée', helpAr: 'الإجابة الخام التي قدمها الموظف - أساس للنسخة المعتمدة' },
+  ],
+  conversionFields: [
+    { id: 'refQuestionFr', type: 'text', labelFr: 'Question de référence (FR)', labelAr: 'السؤال المرجعي (فر)', required: true, visible: true, order: 0 },
+    { id: 'refQuestionAr', type: 'text', labelFr: 'Question de référence (AR)', labelAr: 'السؤال المرجعي (عر)', required: true, visible: true, order: 1 },
+    { id: 'variants', type: 'textarea', labelFr: 'Variantes (une par ligne)', labelAr: 'الأنماط (واحد في كل سطر)', required: false, visible: true, order: 2 },
+    { id: 'officialAnswer', type: 'textarea', labelFr: 'Réponse officielle', labelAr: 'الإجابة الرسمية', required: true, visible: true, order: 3 },
+    { id: 'legalReference', type: 'text', labelFr: 'Référence légale', labelAr: 'المرجع القانوني', required: false, visible: true, order: 4 },
+    { id: 'teleserviceLink', type: 'text', labelFr: 'Lien télédéclaration', labelAr: 'رابط التصريح عن بعد', required: false, visible: true, order: 5 },
+  ],
+  labelSuggestions: defaultLabelSuggestions,
+  savedViews: [],
+  publishedAnswers: {
+    defaultView: 'cards',
+    excerptLength: 180,
+    pageSize: 20,
+    minQueryLength: 2,
+    filters: { categories: true, subDirection: true, language: true, period: true, tags: false },
+    detailFields: { variants: true, legalReference: true, teleservice: true, dates: true, department: true },
+    columns: defaultAnswerColumns,
+    reportReasons: defaultReportReasons,
+  },
+  thresholds: {
+    similarityThreshold: 0.85,
+    plusOneLimit: 50,
+    undoCountdownSeconds: 10,
+    retentionDays: 365,
+  },
+  theme: {
+    primaryColor: '#1565A8',
+    secondaryColor: '#1E3A8A',
+    accentColor: '#D97706',
+    density: 'comfortable',
+    fontSize: 'base',
+  },
+};

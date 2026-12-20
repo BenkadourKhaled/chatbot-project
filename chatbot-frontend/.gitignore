@@ -1,0 +1,33 @@
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Fichiers d'environnement : `.env` et `.env.msw` ne contiennent AUCUN secret
+# (URL d'API relative + drapeau de développement MSW) et sont nécessaires pour
+# que le build soit reproductible ; tout autre .env reste ignoré.
+.env*
+!.env
+!.env.msw
+
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Artefacts d'exécution : journaux du backend de recette (logback écrit dans
+# `target/` lorsque le backend est lancé depuis la racine du front)
+target/

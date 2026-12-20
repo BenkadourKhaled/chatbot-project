@@ -1,0 +1,14 @@
+# Line endings: shell scripts must stay LF (CI runs on Linux), while Windows
+# batch files must be CRLF — cmd.exe fails on LF-only .cmd files
+# ("'}' was unexpected at this time").
+mvnw text eol=lf
+*.sh text eol=lf
+mvnw.cmd text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binary assets
+*.jar binary
+*.woff2 binary
+*.png binary
+*.jpg binary

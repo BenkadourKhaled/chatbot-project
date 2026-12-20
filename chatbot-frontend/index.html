@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/cnas-logo-32.png" />
+    <link rel="apple-touch-icon" href="/cnas-logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1565a8" />
+    <meta
+      name="description"
+      content="Portail Agent & Guichet CNAS — saisie rapide, classement et réponses officielles."
+    />
+    <title>CNAS — Portail Agent & Guichet</title>
+
+    <!-- Police critique, preload créée par script AVANT toute ressource :
+         le href est choisi selon la langue persistée — un <link> statique
+         ferait partir inter-latin en vol côté AR avant l'échange (police
+         préchargée jamais consommée, warning Chrome « preloaded but not
+         used »). Le snippet pose aussi lang/dir avant le bundle, sans flash
+         ni CDN. -->
+    <script>
+      (function () {
+        var ar = false;
+        try {
+          ar = localStorage.getItem('cnas-lang') === 'ar';
+        } catch (e) {
+          /* private mode / storage disabled: keep the French defaults */
+        }
+        /* FR: la police critique du premier écran est préchargée (vérifié :
+           consommée sans warning). AR: pas de preload du tout — les faces
+           Cairo (ar + latin) partent du @font-face à la demande ; un
+           preload une pratique un warning « preloaded but not used »
+           systémique (le cache de préchargement n'est pas réutilisé ici,
+           la face est revalidée au réseau) et coûtait un inter-latin mort. */
+        if (!ar) {
+          var link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'font';
+          link.type = 'font/woff2';
+          link.crossOrigin = 'anonymous';
+          link.href = '/fonts/inter-latin.woff2';
+          (document.head || document.documentElement).appendChild(link);
+        }
+        var root = document.documentElement;
+        root.lang = ar ? 'ar' : 'fr';
+        root.dir = ar ? 'rtl' : 'ltr';
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

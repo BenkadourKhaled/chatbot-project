@@ -1,0 +1,334 @@
+/* ============================================================
+   Design System — Design Tokens
+   All visual properties defined here. Modify theme via Admin settings.
+   ============================================================ */
+
+:root {
+  /* Brand Colors — CNAS Blue #1565A8 (primary actions) */
+  --cnas-primary-50: #eff6fb;
+  --cnas-primary-100: #dbeaf6;
+  --cnas-primary-200: #b9d3ee;
+  --cnas-primary-300: #8fb9e3;
+  --cnas-primary-400: #5e97d4;
+  --cnas-primary-500: #3379c0;
+  --cnas-primary-600: #1565a8;
+  --cnas-primary-700: #11518a;
+  --cnas-primary-800: #0e4270;
+  --cnas-primary-900: #0b345a;
+
+  /* Secondary — Blue (informational, links) */
+  --cnas-secondary-50: #eff6ff;
+  --cnas-secondary-100: #dbeafe;
+  --cnas-secondary-200: #bfdbfe;
+  --cnas-secondary-300: #93c5fd;
+  --cnas-secondary-400: #60a5fa;
+  --cnas-secondary-500: #3b82f6;
+  --cnas-secondary-600: #2563eb;
+  --cnas-secondary-700: #1e3a8a;
+  --cnas-secondary-800: #1e40af;
+  --cnas-secondary-900: #1e3a8a;
+
+  /* Accent — Amber/Ochre (attention, warnings) */
+  --cnas-accent-50: #fffbeb;
+  --cnas-accent-100: #fef3c7;
+  --cnas-accent-200: #fde68a;
+  --cnas-accent-300: #fcd34d;
+  --cnas-accent-400: #fbbf24;
+  --cnas-accent-500: #f59e0b;
+  --cnas-accent-600: #d97706;
+  --cnas-accent-700: #b45309;
+  --cnas-accent-800: #92400e;
+  --cnas-accent-900: #78350f;
+
+  /* Success */
+  --cnas-success-50: #f0fdf4;
+  --cnas-success-100: #dcfce7;
+  --cnas-success-500: #22c55e;
+  --cnas-success-600: #16a34a;
+  --cnas-success-700: #15803d;
+
+  /* Warning */
+  --cnas-warning-50: #fffbeb;
+  --cnas-warning-100: #fef3c7;
+  --cnas-warning-500: #f59e0b;
+  --cnas-warning-600: #d97706;
+  --cnas-warning-700: #b45309;
+
+  /* Error */
+  --cnas-error-50: #fef2f2;
+  --cnas-error-100: #fee2e2;
+  --cnas-error-500: #ef4444;
+  --cnas-error-600: #dc2626;
+  --cnas-error-700: #b91c1c;
+
+  /* Neutrals — Slate */
+  --cnas-neutral-0: #ffffff;
+  --cnas-neutral-50: #f8fafc;
+  --cnas-neutral-100: #f1f5f9;
+  --cnas-neutral-200: #e2e8f0;
+  --cnas-neutral-300: #cbd5e1;
+  --cnas-neutral-400: #94a3b8;
+  --cnas-neutral-500: #64748b;
+  --cnas-neutral-600: #475569;
+  --cnas-neutral-700: #334155;
+  --cnas-neutral-800: #1e293b;
+  --cnas-neutral-900: #0f172a;
+
+  /* Typography */
+  /* Metric-matched fallbacks come right after each webfont: they hold the
+     line box and advance width while the webfont downloads (no CLS). */
+  --cnas-font-latin: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+  --cnas-font-arabic: 'Cairo', 'Cairo Fallback', 'Noto Sans Arabic', sans-serif;
+  --cnas-font-size-xs: 0.75rem;
+  --cnas-font-size-sm: 0.875rem;
+  --cnas-font-size-base: 1rem;
+  --cnas-font-size-lg: 1.125rem;
+  --cnas-font-size-xl: 1.25rem;
+  --cnas-font-size-2xl: 1.5rem;
+  --cnas-font-size-3xl: 1.875rem;
+
+  /* Spacing — 8px base system */
+  --cnas-space-1: 0.25rem;   /* 4px */
+  --cnas-space-2: 0.5rem;    /* 8px */
+  --cnas-space-3: 0.75rem;   /* 12px */
+  --cnas-space-4: 1rem;      /* 16px */
+  --cnas-space-5: 1.5rem;    /* 24px */
+  --cnas-space-6: 2rem;      /* 32px */
+  --cnas-space-8: 3rem;      /* 48px */
+
+  /* Radii */
+  --cnas-radius-sm: 4px;
+  --cnas-radius-md: 8px;
+  --cnas-radius-lg: 12px;
+  --cnas-radius-full: 9999px;
+
+  /* Border widths */
+  --cnas-border-1: 1px;
+  --cnas-border-2: 2px;
+
+  /* Focus ring — double ring */
+  --cnas-focus-ring: 0 0 0 2px var(--cnas-neutral-0), 0 0 0 4px var(--cnas-primary-600);
+
+  /* Shadows — subtle, layered tonal depth instead of heavy shadows */
+  --cnas-shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --cnas-shadow-md: 0 1px 3px 0 rgba(15, 23, 42, 0.08), 0 1px 2px -1px rgba(15, 23, 42, 0.06);
+  --cnas-shadow-lg: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+
+  /* Input heights */
+  --cnas-input-height-dense: 38px;
+  --cnas-input-height-comfortable: 44px;
+  --cnas-input-height-tablet: 48px;
+
+  /* Transitions */
+  --cnas-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --cnas-transition-normal: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --cnas-transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* RTL adjustments: Arabic +1px font size, +15% line-height */
+[dir="rtl"] {
+  --cnas-font-size-xs: 0.8125rem;
+  --cnas-font-size-sm: 0.9375rem;
+  --cnas-font-size-base: 1.0625rem;
+  --cnas-font-size-lg: 1.1875rem;
+  --cnas-font-size-xl: 1.3125rem;
+  --cnas-font-size-2xl: 1.5625rem;
+  --cnas-font-size-3xl: 1.9375rem;
+}
+
+/* Density modes */
+[data-density="compact"] {
+  --cnas-input-height: var(--cnas-input-height-dense);
+  --cnas-table-row-height: 36px;
+  --cnas-component-padding: var(--cnas-space-2);
+}
+
+[data-density="comfortable"] {
+  --cnas-input-height: var(--cnas-input-height-comfortable);
+  --cnas-table-row-height: 44px;
+  --cnas-component-padding: var(--cnas-space-3);
+}
+
+[data-density="tablet"] {
+  --cnas-input-height: var(--cnas-input-height-tablet);
+  --cnas-table-row-height: 52px;
+  --cnas-component-padding: var(--cnas-space-4);
+}
+
+/* Default density */
+:root {
+  --cnas-input-height: var(--cnas-input-height-comfortable);
+  --cnas-table-row-height: 44px;
+  --cnas-component-padding: var(--cnas-space-3);
+}
+
+/* Font size modes */
+[data-font-size="sm"] {
+  font-size: 0.875rem;
+}
+[data-font-size="base"] {
+  font-size: 1rem;
+}
+[data-font-size="lg"] {
+  font-size: 1.125rem;
+}
+
+/* Font feature: tabular numbers */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* Base focus visible */
+*:focus-visible {
+  outline: none;
+  box-shadow: var(--cnas-focus-ring);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cnas-neutral-100);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cnas-neutral-300);
+  border-radius: var(--cnas-radius-sm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cnas-neutral-400);
+}
+
+/* Body defaults */
+body {
+  font-family: var(--cnas-font-latin);
+  background-color: var(--cnas-neutral-50);
+  color: var(--cnas-neutral-800);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[dir="rtl"] body {
+  font-family: var(--cnas-font-arabic);
+  line-height: 1.65;
+}
+
+/* Selection color */
+::selection {
+  background: var(--cnas-primary-100);
+  color: var(--cnas-primary-900);
+}
+
+/* Animation utilities */
+@keyframes cnas-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cnas-slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cnas-slide-right {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cnas-pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes cnas-skeleton {
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
+
+.cnas-animate-fade-in {
+  animation: cnas-fade-in var(--cnas-transition-normal) ease-out;
+}
+
+.cnas-animate-slide-up {
+  animation: cnas-slide-up var(--cnas-transition-normal) ease-out;
+}
+
+.cnas-animate-slide-right {
+  animation: cnas-slide-right var(--cnas-transition-normal) ease-out;
+}
+
+.cnas-skeleton {
+  background: linear-gradient(90deg, var(--cnas-neutral-100) 25%, var(--cnas-neutral-200) 50%, var(--cnas-neutral-100) 75%);
+  background-size: 400px 100%;
+  animation: cnas-skeleton 1.4s infinite linear;
+}
+
+/* --- Login / brand panel effects --- */
+
+@keyframes cnas-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -22px, 0) scale(1.04); }
+}
+
+@keyframes cnas-gradient-pan {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes cnas-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cnas-draw-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.cnas-animate-float {
+  animation: cnas-float 9s ease-in-out infinite;
+}
+
+.cnas-animate-float-slow {
+  animation: cnas-float 13s ease-in-out infinite;
+}
+
+.cnas-animate-gradient {
+  background-size: 200% 200%;
+  animation: cnas-gradient-pan 14s ease infinite;
+}
+
+.cnas-animate-rise {
+  animation: cnas-rise 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Staggered entrance for lists on the login screen */
+.cnas-stagger > * {
+  animation: cnas-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.cnas-stagger > *:nth-child(1) { animation-delay: 40ms; }
+.cnas-stagger > *:nth-child(2) { animation-delay: 120ms; }
+.cnas-stagger > *:nth-child(3) { animation-delay: 200ms; }
+.cnas-stagger > *:nth-child(4) { animation-delay: 280ms; }
+.cnas-stagger > *:nth-child(5) { animation-delay: 360ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cnas-animate-float,
+  .cnas-animate-float-slow,
+  .cnas-animate-gradient,
+  .cnas-animate-rise,
+  .cnas-stagger > * {
+    animation: none !important;
+  }
+}
+
+/* Transition presets */
+.cnas-transition {
+  transition-property: all;
+  transition-duration: var(--cnas-transition-normal);
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
