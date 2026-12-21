@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <div align="center">
 
 # CNAS — Portail Agent & Guichet
@@ -495,3 +496,7 @@ mvn test
 - Performance : [`chatbot-frontend/docs/performance/README.md`](chatbot-frontend/docs/performance/README.md)
 - Feuille de route : [`chatbot-frontend/docs/roadmap.md`](chatbot-frontend/docs/roadmap.md)
 - Back-end : [`chatbot-backend/readme.md`](chatbot-backend/readme.md)
+=======
+# chatbot-project
+
+>>>>>>> c84acdba62d7764829fd991f08d09281347c8ba1
