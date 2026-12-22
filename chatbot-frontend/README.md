@@ -1,14 +1,10 @@
-﻿<div align="center">
+<div align="center">
 
 # Portail Agent & Guichet — CNAS
 
 **Application web interne de gestion des questions usagers, des réponses officielles et de l'assistance documentaire.**
 
-[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![i18n](https://img.shields.io/badge/i18n-FR%20%7C%20AR-0f766e)](#internationalisation)
+`React 18 · TypeScript · Vite · Tailwind CSS · FR / AR`
 
 </div>
 
@@ -20,13 +16,13 @@ Le **Portail Agent & Guichet** centralise le traitement des questions posées au
 
 - saisie rapide des questions usagers ;
 - consultation des réponses officielles publiées ;
-- assistant documentaire sourcé (Q/R publiées + documents PDF approuvés) ;
+- assistant documentaire sourcé (Q/R publiées et documents PDF approuvés) ;
 - classement, pipeline de validation et contrôle qualité ;
 - administration (utilisateurs, catégories, documents PDF, DLP, paramètres).
 
-L'interface est **bilingue français/arabe** avec prise en charge complète du sens de lecture **RTL**.
+L'interface est **bilingue français / arabe** avec prise en charge complète du sens de lecture **RTL**.
 
-> **Architecture** : ce dépôt contient le **front-end**. L'API (Spring Boot / JWT / PostgreSQL) est gérée dans un dépôt back-end séparé.
+> **Architecture** : ce dossier contient le **front-end** du monorepo. L'API Spring Boot, la base PostgreSQL/pgvector et le moteur RAG sont documentés dans le [README racine](../README.md) et dans [`../chatbot-backend/readme.md`](../chatbot-backend/readme.md).
 
 ---
 
@@ -165,24 +161,27 @@ La boîte de bienvenue s'affiche uniquement lors de la première arrivée sur l'
 |---|---|
 | **Saisie rapide** | Enregistrement structuré des questions usagers au guichet. |
 | **Réponses officielles** | Consultation des Q/R publiées, recherche et vue détaillée. |
-| **Assistant CNAS** | Réponse fondée uniquement sur les sources officielles (Q/R publiées et PDF approuvés). Sources citées, mode de réponse explicite (`OFFICIAL_QA`, `EXTRACTIVE`, `NO_ANSWER`), refus en l'absence de source. |
-| **Classement & pipeline** | Regroupement des questions, conversion en Q/R, suivi du cycle de validation. |
-| **Qualité des données** | Indicateurs et contrôles de complétude/cohérence. |
-| **Administration** | Formulaires, utilisateurs, catégories, documents PDF (import, OCR/indexation, approbation avant exposition au chatbot), DLP, seuils, configuration import/export. |
+| **Assistant CNAS** | Réponse fondée uniquement sur les sources officielles (Q/R publiées et PDF approuvés). Sources citées, mode de réponse explicite (`OFFICIAL_QA`, `EXTRACTIVE`, `LLM`, `NO_ANSWER`), refus en l'absence de source. |
+| **Classement et pipeline** | Regroupement des questions, conversion en Q/R, suivi du cycle de validation. |
+| **Qualité des données** | Indicateurs et contrôles de complétude et de cohérence. |
+| **Administration** | Formulaires, utilisateurs, catégories, documents PDF (import, OCR, indexation, approbation avant exposition au chatbot), DLP, seuils, configuration import/export. |
 | **Notifications** | Centre de notifications in-app pour les événements métier. |
-| **Sécurité & confidentialité** | Authentification JWT, contrôle d'accès par rôle, garde DLP côté saisie (pas de données personnelles dans les questions). |
+| **Sécurité et confidentialité** | Authentification JWT, contrôle d'accès par rôle, garde DLP côté saisie (aucune donnée personnelle dans les questions). |
 | **Internationalisation** | Français / Arabe, interface RTL, bascule de langue. |
 
 ---
 
 ## Stack technique
 
-- **UI** : React 18, TypeScript, Vite
-- **Styles** : Tailwind CSS, design tokens CSS
-- **Routage** : navigation par hash (SPA)
-- **État / données** : appels API typés, cache client
-- **Qualité** : ESLint, TypeScript strict, budgets de performance
-- **i18n** : dictionnaire FR/AR intégré
+| Composant | Technologie |
+|---|---|
+| UI | React 18, TypeScript |
+| Build | Vite |
+| Styles | Tailwind CSS, design tokens CSS |
+| Routage | Navigation par hash (SPA) |
+| Données | Appels API typés, cache client |
+| Qualité | ESLint, TypeScript strict, budgets de performance |
+| i18n | Dictionnaire FR/AR intégré |
 
 ---
 
@@ -190,9 +189,9 @@ La boîte de bienvenue s'affiche uniquement lors de la première arrivée sur l'
 
 ### Prérequis
 
-- Node.js 18+ (recommandé : 20+)
-- npm
-- API back-end accessible (par défaut `http://localhost:8086`)
+- Node.js 18 ou supérieur (recommandé : 20 ou supérieur).
+- npm.
+- API back-end accessible (par défaut `http://localhost:8086`).
 
 ### Installation
 
@@ -219,13 +218,13 @@ npm run preview
 
 ## Comptes de démonstration
 
-| Rôle | Email | Mot de passe | Accès |
+| Rôle | Adresse e-mail | Mot de passe | Accès |
 |---|---|---|---|
 | Agent | `agent@cnas.dz` | `agent123` | Saisie, chatbot, réponses officielles, mes saisies, raccourcis |
-| Superviseur | `superviseur@cnas.dz` | `super123` | Accès agent + classement, pipeline, tableau de bord, qualité |
-| Administrateur | `admin@cnas.dz` | `admin123` | Accès complet + import, paramétrage, administration |
+| Superviseur | `superviseur@cnas.dz` | `super123` | Accès agent, plus classement, pipeline, tableau de bord et qualité |
+| Administrateur | `admin@cnas.dz` | `admin123` | Accès complet, plus import, paramétrage et administration |
 
-> Ces comptes sont destinés aux environnements de développement/démo.
+> Ces comptes sont destinés aux environnements de développement et de démonstration.
 
 ---
 
@@ -234,13 +233,13 @@ npm run preview
 ```text
 src/
   components/        Composants transverses (Header, Sidebar, Onboarding...)
-  config/            Configuration, i18n, provider de config
+  config/            Configuration, i18n, providers
   design/            Composants UI (Button, Dialog, Toast, Badge...)
   features/          Écrans métier (chatbot, admin-settings, dashboard...)
   lib/
     api/             Clients API typés
-    ...              utilitaires (auth, routes, cache, format, dlp)
-  mocks/             Données/handlers MSW (développement)
+    ...              Utilitaires (auth, routes, cache, format, DLP)
+  mocks/             Données et handlers MSW (développement)
 docs/
   screenshots/       Captures d'interface
   performance/       Budgets, baseline et journal de performance
@@ -254,27 +253,30 @@ docs/
 
 | Commande | Description |
 |---|---|
-| `npm run dev` | Démarre le serveur de développement Vite |
-| `npm run build` | Génère le build de production |
-| `npm run preview` | Prévisualise le build de production |
-| `npm run typecheck` | Vérifie les types TypeScript |
-| `npm run lint` | Analyse ESLint |
-| `npm run verify` | Vérification complète (typecheck + lint + build + budgets) |
+| `npm run dev` | Démarre le serveur de développement Vite. |
+| `npm run build` | Génère le build de production. |
+| `npm run preview` | Prévisualise le build de production. |
+| `npm run typecheck` | Vérifie les types TypeScript. |
+| `npm run lint` | Analyse ESLint. |
+| `npm run verify` | Vérification complète (typecheck, lint, build et budgets). |
 
 ---
 
 ## Documentation
 
-- [Index documentation](docs/README.md)
+- [README racine du monorepo](../README.md)
+- [Index de la documentation](docs/README.md)
 - [Notifications](docs/notifications.md)
 - [Performance](docs/performance/README.md)
 - [Budgets de performance](docs/performance/budgets.md)
 - [Feuille de route](docs/roadmap.md)
+- [Documentation back-end](../chatbot-backend/readme.md)
 
 ---
 
 ## Sécurité
 
-- Ne pas committer de secrets (`.env`, clés, tokens).
+- Ne pas versionner de secrets (`.env`, clés, jetons).
 - Les questions saisies ne doivent contenir **aucune donnée personnelle** (NIR, numéro de sécurité sociale, coordonnées personnelles).
-- Les documents PDF exposés à l'assistant doivent être validés/approuvés côté administration.
+- Les documents PDF exposés à l'assistant doivent être validés et approuvés côté administration.
+- Le front-end applique les règles d'interface, mais la sécurité est garantie par le back-end.

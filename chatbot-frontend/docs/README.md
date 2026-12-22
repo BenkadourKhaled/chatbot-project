@@ -1,4 +1,4 @@
-﻿# Documentation — Portail Agent & Guichet
+# Documentation — Portail Agent & Guichet
 
 Cette section regroupe la documentation technique et fonctionnelle du front-end.
 

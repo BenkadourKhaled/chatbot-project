@@ -1,0 +1,36 @@
+# Normalisation des fins de ligne et des encodages
+* text=auto
+
+# Documentation et sources : UTF-8, fins de ligne LF
+*.md text eol=lf
+*.java text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.css text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sql text eol=lf
+*.xml text eol=lf
+*.html text eol=lf
+
+# Scripts Windows : fins de ligne CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Fichiers binaires
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.jar binary
+*.zip binary
+*.traineddata binary

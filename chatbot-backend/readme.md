@@ -1,4 +1,4 @@
-﻿# CNAS — API Back-End (Sécurité & Gestion)
+# CNAS — API Back-End (Sécurité & Gestion)
 
 API REST Spring Boot assurant l'authentification, la gestion des utilisateurs/référentiels et les services métier du portail agent/guichet CNAS (questions, réponses officielles, notifications, base documentaire et assistant de réponse sourcée).
 

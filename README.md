@@ -1,577 +1,760 @@
-<div align="center">
+# CNAS — Portail Agent & Guichet
 
-# CNAS ? Portail Agent & Guichet
+**Solution de gestion des questions usagers, des réponses officielles et de l'assistance documentaire sourcée.**
 
-**Solution interne de gestion des questions usagers, des r?ponses officielles et d'assistance documentaire sourc?e (RAG).**
+`React · TypeScript · Spring Boot · PostgreSQL · pgvector · RAG · Français / Arabe`
 
-`Front-end React/TypeScript` ? `Back-end Spring Boot` ? `PostgreSQL + pgvector` ? `RAG` ? `FR / AR`
-
-</div>
-
----
-
-## Table des mati?res
-
-- [Pr?sentation](#pr?sentation)
-- [Aper?u de la solution](#aper?u-de-la-solution)
-- [Fonctionnalit?s](#fonctionnalit?s)
-- [R?les et acc?s](#r?les-et-acc?s)
-- [Architecture d?taill?e](#architecture-d?taill?e)
-- [Base de donn?es PostgreSQL + pgvector](#base-de-donn?es-postgresql--pgvector)
-- [RAG ? Retrieval-Augmented Generation](#rag--retrieval-augmented-generation)
-- [BPMN ? Processus fonctionnels fondamentaux](#bpmn--processus-fonctionnels-fondamentaux)
-- [Stack technique](#stack-technique)
-- [Structure du d?p?t](#structure-du-d?p?t)
-- [Installation et d?marrage](#installation-et-d?marrage)
-- [Configuration](#configuration)
-- [API back-end (vue d'ensemble)](#api-back-end-vue-densemble)
-- [S?curit? et confidentialit?](#s?curit?-et-confidentialit?)
-- [V?rification](#v?rification)
-- [Documentation associ?e](#documentation-associ?e)
+| | |
+|---|---|
+| **Version** | 1.0 |
+| **Statut** | Documentation de référence |
+| **Périmètre** | Front-end, back-end, base de données, RAG et processus métier |
+| **Dernière mise à jour** | Décembre 2026 |
 
 ---
 
-## Pr?sentation
+<a id="sommaire"></a>
 
-Le **Portail Agent & Guichet CNAS** centralise le traitement des questions pos?es par les usagers au guichet. La solution permet de :
+## Sommaire
 
-- enregistrer les questions de mani?re structur?e ;
-- consulter et publier des r?ponses officielles valid?es ;
-- r?pondre aux agents via un assistant documentaire fond? sur des sources officielles (RAG) ;
-- suivre la qualit?, le classement et le cycle de validation des questions ;
-- administrer les utilisateurs, les cat?gories, les documents PDF et les param?tres de la plateforme.
+1. [Présentation](#presentation)
+2. [Aperçu de la solution](#apercu)
+3. [Fonctionnalités](#fonctionnalites)
+4. [Rôles et permissions](#roles)
+5. [Architecture](#architecture)
+6. [Base de données PostgreSQL et pgvector](#base-de-donnees)
+7. [RAG — Retrieval-Augmented Generation](#rag)
+8. [BPMN — Processus fondamentaux](#bpmn)
+9. [Sécurité et confidentialité](#securite)
+10. [API back-end](#api)
+11. [Stack technique](#stack)
+12. [Structure du dépôt](#structure)
+13. [Installation et démarrage](#installation)
+14. [Configuration](#configuration)
+15. [Vérification et tests](#verification)
+16. [Documentation associée](#documentation)
+17. [Limites et évolutions](#limites)
 
-La solution est compos?e de deux applications :
+---
 
-| Composant | Dossier | R?le |
+<a id="presentation"></a>
+
+## 1. Présentation
+
+Le **Portail Agent & Guichet CNAS** centralise le traitement des questions posées par les usagers au guichet. Il fournit aux agents une base de réponses officielles validées et un assistant documentaire capable de citer ses sources, ou de refuser de répondre lorsqu'aucune source officielle ne permet de le faire.
+
+### Objectifs
+
+- **Structurer la collecte** des questions usagers et faciliter leur traitement.
+- **Capitaliser** les réponses officielles et garantir leur cycle de validation.
+- **Assister les agents** avec un assistant fondé exclusivement sur des sources officielles.
+- **Traçabilité et conformité** : contrôle des accès, protection des données personnelles, audit des usages.
+- **Bilinguisme** français / arabe avec prise en charge complète du sens de lecture RTL.
+
+### Composants
+
+| Composant | Dossier | Rôle |
 |---|---|---|
-| **Front-end** | `chatbot-frontend/` | Interface web (agent, superviseur, administrateur), bilingue FR/AR. |
-| **Back-end** | `chatbot-backend/` | API REST s?curis?e, logique m?tier, ingestion documentaire, recherche vectorielle, chat sourc?. |
+| **Front-end** | `chatbot-frontend/` | Interface web des agents, superviseurs et administrateurs. |
+| **Back-end** | `chatbot-backend/` | API REST sécurisée, logique métier, ingestion documentaire et moteur RAG. |
+
+> Ce dépôt est un **monorepo** : les deux applications sont versionnées ensemble et partagent la même documentation de référence.
 
 ---
 
-## Aper?u de la solution
+<a id="apercu"></a>
+
+## 2. Aperçu de la solution
 
 ### Connexion
 
-![?cran de connexion](chatbot-frontend/docs/screenshots/00-login.png)
+![Écran de connexion](chatbot-frontend/docs/screenshots/00-login.png)
 
-### Accueil / Saisie rapide
+### Saisie rapide et accueil agent
 
 ![Accueil agent](chatbot-frontend/docs/screenshots/agent-00-home.png)
 
-### Assistant CNAS (r?ponse sourc?e)
+### Assistant CNAS — réponse sourcée
 
-![Assistant CNAS - r?ponse](chatbot-frontend/docs/screenshots/agent-chatbot-answer.png)
+![Assistant CNAS, réponse sourcée](chatbot-frontend/docs/screenshots/agent-chatbot-answer.png)
 
-### Assistant CNAS (refus sans source officielle)
+### Assistant CNAS — refus sans source officielle
 
-![Assistant CNAS - refus](chatbot-frontend/docs/screenshots/agent-chatbot-no-answer.png)
+![Assistant CNAS, refus sans source](chatbot-frontend/docs/screenshots/agent-chatbot-no-answer.png)
 
-### R?ponses officielles
+### Réponses officielles
 
-![R?ponses officielles](chatbot-frontend/docs/screenshots/admin-official-answers.png)
-
-### D?tail d'une r?ponse officielle
-
-![D?tail r?ponse officielle](chatbot-frontend/docs/screenshots/admin-official-answers-detail.png)
+![Réponses officielles](chatbot-frontend/docs/screenshots/admin-official-answers.png)
 
 ### Tableau de bord
 
 ![Tableau de bord](chatbot-frontend/docs/screenshots/admin-dashboard.png)
 
-### Classement
+### Administration — documents PDF
 
-![Classement](chatbot-frontend/docs/screenshots/admin-ranking.png)
+![Administration des documents PDF](chatbot-frontend/docs/screenshots/admin-admin-tab-documents.png)
 
-### Pipeline de traitement
+### Administration — utilisateurs
 
-![Pipeline](chatbot-frontend/docs/screenshots/admin-pipeline.png)
-
-### Qualit? des donn?es
-
-![Qualit? des donn?es](chatbot-frontend/docs/screenshots/admin-data-quality.png)
-
-### Administration ? Documents PDF
-
-![Administration documents PDF](chatbot-frontend/docs/screenshots/admin-admin-tab-documents.png)
-
-### Administration ? Utilisateurs
-
-![Administration utilisateurs](chatbot-frontend/docs/screenshots/admin-admin-tab-users.png)
+![Administration des utilisateurs](chatbot-frontend/docs/screenshots/admin-admin-tab-users.png)
 
 ---
 
-## Fonctionnalit?s
+<a id="fonctionnalites"></a>
 
-### 1. Authentification et gestion de session
-- Connexion par email/mot de passe.
-- Authentification JWT (jeton d'acc?s + refresh token).
-- Session s?curis?e c?t? API (cookies HTTP-only pris en charge).
-- D?connexion et renouvellement de jeton.
-- Contr?le d'acc?s par r?le.
+## 3. Fonctionnalités
 
-### 2. Saisie rapide des questions
-- Enregistrement structur? des questions pos?es au guichet.
-- Champs m?tier configurables (formulaires).
-- Cat?gorisation des questions.
-- Contr?le DLP c?t? saisie : blocage des donn?es personnelles (NIR, num?ro de s?curit? sociale, coordonn?es personnelles, etc.).
-- Suggestions/raccourcis pour acc?l?rer la saisie.
+### 3.1 Authentification et session
 
-### 3. R?ponses officielles (Q/R)
-- Consultation des r?ponses officielles publi?es.
-- Recherche et filtrage.
-- Vue d?taill?e d'une r?ponse officielle.
-- Gestion du cycle de publication (brouillon/publication selon workflow).
-- Tra?abilit? des r?ponses (r?f?rence, cat?gorie, m?tadonn?es).
+- Connexion par adresse e-mail et mot de passe.
+- Jetons **JWT** d'accès à courte durée et **refresh token** de longue durée.
+- Stockage sécurisé des jetons (cookies HTTP-only pris en charge).
+- Renouvellement de session et déconnexion explicite.
+- Contrôle d'accès par rôle et par privilège.
 
-### 4. Assistant CNAS (chatbot documentaire)
-- Interface de question/r?ponse int?gr?e au portail.
-- R?ponses bas?es **uniquement** sur des sources officielles :
-  - r?ponses officielles (Q/R) publi?es ;
-  - extraits de documents PDF approuv?s.
-- Citation des sources dans la r?ponse.
-- Modes de r?ponse explicites :
-  - `OFFICIAL_QA` : r?ponse issue d'une Q/R officielle ;
-  - `EXTRACTIVE` : r?ponse extraite de documents approuv?s ;
-  - `NO_ANSWER` : refus explicite quand aucune source officielle ne permet de r?pondre.
-- Protection anti-hallucination : pas de r?ponse invent?e sans source.
-- R?ponse en fran?ais/arabe selon le contexte.
+### 3.2 Saisie rapide des questions
 
-### 5. Base documentaire PDF (administration)
-- Import de documents PDF par l'administrateur.
-- Extraction du texte.
-- OCR pour les documents scann?s (Tesseract/Tess4J, donn?es `tessdata`).
-- D?coupage (chunking) et indexation.
-- Indexation vectorielle (pgvector) pour la recherche s?mantique.
-- Workflow d'approbation : seuls les documents approuv?s peuvent ?tre utilis?s par l'assistant.
-- R?indexation / gestion du cycle d'ingestion.
+- Formulaire structuré adapté au contexte guichet.
+- Catégorisation des questions.
+- Contrôle **DLP** à la saisie : détection et blocage des données personnelles.
+- Suggestions et raccourcis de saisie.
+- Historique des saisies de l'utilisateur.
 
-### 6. Classement et traitement des questions
-- Classement des questions (volume, priorit?, regroupement).
-- Vue d?taill?e pour analyse.
-- Conversion/regroupement vers des r?ponses officielles selon le processus m?tier.
+### 3.3 Réponses officielles
+
+- Consultation des questions/réponses publiées.
+- Recherche plein texte et filtres.
+- Vue détaillée d'une réponse, avec références et métadonnées.
+- Cycle de vie brouillon / publié.
+- Signalement d'une réponse par les agents.
+
+### 3.4 Assistant CNAS
+
+- Interface de dialogue intégrée au portail.
+- Réponses fondées **uniquement** sur des sources officielles :
+  - questions/réponses publiées ;
+  - extraits de documents PDF approuvés.
+- Citations numérotées avec document et page.
+- Modes de réponse explicites : `OFFICIAL_QA`, `EXTRACTIVE`, `LLM` (optionnel), `NO_ANSWER`.
+- Refus explicite en l'absence de source fiable.
+- Réponse en français ou en arabe selon la langue détectée.
+- Limitation de débit : **20 requêtes par minute et par utilisateur**.
+
+### 3.5 Base documentaire
+
+- Import de PDF par les administrateurs (20 Mo maximum).
+- Extraction native du texte avec Apache PDFBox.
+- **OCR** Tesseract pour les documents scannés (français et arabe, 300 pages maximum).
+- Découpage en segments avec chevauchement.
+- Génération d'embeddings et indexation vectorielle.
+- Workflow d'ingestion et d'approbation : seuls les documents approuvés sont exposés au RAG.
+- Réindexation et suppression contrôlées.
+
+### 3.6 Classement et pipeline
+
+- Regroupement et classement des questions par volume et pertinence.
+- Visualisation du flux de traitement.
+- Conversion d'un groupe de questions en réponse officielle.
 - Suivi des questions non couvertes.
 
-### 7. Pipeline de validation
-- Visualisation du flux de traitement des questions.
-- Suivi des ?tapes jusqu'? la publication.
-- Vue de pilotage pour les superviseurs/administrateurs.
+### 3.7 Pilotage et qualité
 
-### 8. Tableau de bord
-- Indicateurs de suivi (volumes, ?tats, activit?).
-- Vue de synth?se pour le pilotage op?rationnel.
+- Tableau de bord des volumes et de l'activité.
+- Indicateurs de couverture des réponses officielles.
+- Contrôles de complétude et de cohérence des données.
+- Détection des questions à corriger.
 
-### 9. Qualit? des donn?es
-- Contr?les de compl?tude et coh?rence.
-- D?tection des questions ? corriger (cat?gorie manquante, formulation incompl?te, etc.).
-- Aide ? la mise en conformit? des donn?es.
+### 3.8 Notifications
 
-### 10. Mes saisies
-- Consultation des questions saisies par l'utilisateur.
-- Suivi de l'?tat de traitement.
+- Centre de notifications intégré.
+- Événements métier : nouvelle question, changement de statut, publication d'une réponse, alerte qualité.
+- Compteur de non-lus et marquage individuel ou global.
 
-### 11. Notifications
-- Centre de notifications in-app.
-- Notifications li?es aux ?v?nements m?tier (nouvelle question, changement de statut, publication, qualit?).
-- Marquage lu / gestion du flux.
+### 3.9 Administration
 
-### 12. Administration
-- **Utilisateurs** : cr?ation, modification, activation/d?sactivation, r?le, r?initialisation de mot de passe.
-- **Cat?gories** : gestion du r?f?rentiel.
-- **Documents PDF** : import, consultation, approbation, indexation.
-- **Formulaires** : configuration des champs.
-- **Statuts / workflow** : param?trage du cycle de traitement.
-- **DLP** : r?gles de confidentialit?.
-- **Seuils** : param?tres de pilotage.
-- **Import / Export** : op?rations de configuration.
+- Gestion des utilisateurs : création, rôle, activation, réinitialisation de mot de passe.
+- Gestion des catégories et des référentiels.
+- Gestion des documents PDF et de leur approbation.
+- Paramétrage des formulaires, statuts, règles DLP et seuils.
+- Import et export de configuration.
 
-### 13. Internationalisation
-- Interface bilingue **fran?ais / arabe**.
-- Bascule de langue.
-- Support RTL pour l'arabe.
-- Libell?s et contenus d'interface adapt?s aux deux langues.
+### 3.10 Internationalisation
+
+- Interface bilingue **français / arabe**.
+- Bascule de langue à chaud.
+- Mise en page **RTL** complète pour l'arabe.
+- Contenus et libellés adaptés aux deux langues.
 
 ---
 
-## R?les et acc?s
+<a id="roles"></a>
 
-| R?le | Acc?s principal |
+## 4. Rôles et permissions
+
+| Rôle | Périmètre fonctionnel |
 |---|---|
-| **Agent** | Saisie rapide, assistant CNAS, r?ponses officielles, mes saisies, raccourcis. |
-| **Superviseur** | Acc?s agent + classement, pipeline, tableau de bord, qualit? des donn?es. |
-| **Administrateur** | Acc?s complet + import, administration, utilisateurs, cat?gories, documents PDF, param?tres. |
+| **Agent** | Saisie rapide, assistant CNAS, réponses officielles, mes saisies, raccourcis. |
+| **Superviseur** | Périmètre agent, plus classement, pipeline, tableau de bord et qualité des données. |
+| **Administrateur** | Périmètre complet, plus import, administration, utilisateurs, catégories, documents PDF et paramètres. |
 
-Les autorisations sont appliqu?es c?t? front (navigation) et c?t? back-end (r?les/privil?ges sur les endpoints).
+Les permissions sont appliquées à deux niveaux :
+
+- **Front-end** : navigation et affichage conditionnés par le rôle.
+- **Back-end** : contrôle systématique des autorisations sur chaque endpoint ; le front ne constitue jamais une barrière de sécurité.
 
 ---
 
-## Architecture d?taill?e
+<a id="architecture"></a>
 
-### Vue d'ensemble
+## 5. Architecture
 
-```text
-???????????????????????????????????????????????????????????????????????????????
-?                              UTILISATEURS                                   ?
-?                  Agent  ?  Superviseur  ?  Administrateur                    ?
-???????????????????????????????????????????????????????????????????????????????
-                                ? HTTPS (navigateur)
-                                ?
-???????????????????????????????????????????????????????????????????????????????
-? FRONT-END  (chatbot-frontend)                                               ?
-? React 18 + TypeScript + Vite + Tailwind                                    ?
-? ??????????????? ???????????????? ???????????????? ????????????????????????? ?
-? ? Auth / JWT  ? ? Saisie & Q/R ? ? Admin / DLP  ? ? Assistant CNAS (chat) ? ?
-? ??????????????? ???????????????? ???????????????? ????????????????????????? ?
-?        ???????????????????????????????????????????????????????              ?
-?                         Client API typ? (fetch + JWT)                      ?
-???????????????????????????????????????????????????????????????????????????????
-                                ? REST JSON /api/v1 (JWT Bearer + cookie)
-                                ?
-???????????????????????????????????????????????????????????????????????????????
-? BACK-END  (chatbot-backend)                                                 ?
-? Spring Boot 4 ? Spring Security 7 ? Java 17                                 ?
-?                                                                             ?
-?  ????????????????  ??????????????????  ????????????????  ????????????????  ?
-?  ? S?curit?     ?  ? M?tier         ?  ? Ingestion KB ?  ? Chat / RAG   ?  ?
-?  ? JWT, RBAC,   ?  ? Questions, Q/R ?  ? PDF, OCR,    ?  ? Retrieval,   ?  ?
-?  ? refresh,     ?  ? Cat?gories,    ?  ? chunking,    ?  ? garde-fous,  ?  ?
-?  ? CORS         ?  ? Notifs, Admin  ?  ? embeddings   ?  ? citations    ?  ?
-?  ????????????????  ??????????????????  ????????????????  ????????????????  ?
-?         ????????????????????????????????????????????????????????           ?
-?                            Spring Data JPA / JDBC                           ?
-???????????????????????????????????????????????????????????????????????????????
-               ?                              ?                  ?
-               ?                              ?                  ?
-????????????????????????????    ????????????????????????  ????????????????????
-? PostgreSQL               ?    ? pgvector (extension) ?  ? Ollama (local)   ?
-? Donn?es m?tier :         ?    ? Indexation vectorielle?  ? Mod?le embeddings?
-? users, roles, questions, ?    ? des chunks PDF       ?  ? (nomic-embed-*)  ?
-? qa_pairs, categories,    ?    ? Similarit? cosinus   ?  ?                  ?
-? notifications, kb_docs   ?    ? (recherche s?mantique)?  ?                  ?
-????????????????????????????    ????????????????????????  ????????????????????
+### 5.1 Vue d'ensemble
+
+```mermaid
+flowchart TB
+    subgraph CLIENT["Poste utilisateur"]
+        B["Navigateur<br/>React / TypeScript"]
+    end
+
+    subgraph API["chatbot-backend — Spring Boot 4"]
+        SEC["Sécurité<br/>JWT · RBAC · CORS"]
+        CTRL["Contrôleurs REST<br/>/api/v1"]
+        SVC["Services métier"]
+        CHAT["Chat et retrieval<br/>RAG"]
+        ING["Ingestion documentaire<br/>PDF · OCR · embeddings"]
+    end
+
+    DB[("PostgreSQL<br/>+ pgvector")]
+    OLL["Ollama<br/>bge-m3"]
+    FS[("Stockage PDF<br/>target/kb-documents")]
+
+    B -->|"HTTPS · JSON · JWT"| SEC
+    SEC --> CTRL
+    CTRL --> SVC
+    SVC --> CHAT
+    SVC --> ING
+    SVC --> DB
+    CHAT --> DB
+    CHAT --> OLL
+    ING --> DB
+    ING --> OLL
+    ING --> FS
 ```
 
-### Couches back-end
+### 5.2 Front-end
 
-| Couche | Responsabilit? | Exemples |
+| Élément | Description |
+|---|---|
+| **Framework** | React 18, TypeScript strict, Vite. |
+| **Styles** | Tailwind CSS et design tokens CSS. |
+| **Organisation** | Découpage par domaine dans `src/features/`, composants transverses dans `src/components/` et `src/design/`. |
+| **Accès aux données** | Client API typé, cache à durée de vie courte, appels authentifiés. |
+| **Routage** | Navigation par hash, chargement différé des écrans. |
+| **Internationalisation** | Dictionnaire FR/AR, bascule de langue et gestion RTL. |
+| **Qualité** | ESLint, vérification TypeScript, budgets de performance. |
+
+### 5.3 Back-end
+
+| Couche | Responsabilité | Composants représentatifs |
 |---|---|---|
-| **Controller (API REST)** | Exposition des endpoints `/api/v1/*`, validation d'entr?e, codes HTTP. | `ChatController`, `QaController`, `KbDocumentController` |
-| **Security** | Authentification JWT, filtres, RBAC, CORS, gestion refresh token. | `JwtAuthenticationFilter`, `SecurityConfiguration` |
-| **Service (m?tier)** | R?gles m?tier, orchestration RAG, ingestion, notifications. | `ChatServiceImpl`, `RetrievalServiceImpl`, `KbIngestionServiceImpl` |
-| **Repository / Data** | Acc?s PostgreSQL (JPA + requ?tes natives pour pgvector/recherche). | `QaPairRepository`, `KbChunkRepository` |
-| **Base de donn?es** | Persistance relationnelle + vecteurs. | PostgreSQL + extension `pgvector` |
+| **Contrôleurs** | Exposition REST, validation des entrées, codes HTTP. | `ChatController`, `QaController`, `KbDocumentController` |
+| **Sécurité** | Filtres JWT, RBAC, CORS, gestion des sessions. | `SecurityConfiguration`, `JwtAuthenticationFilter` |
+| **Services** | Règles métier, orchestration du RAG et de l'ingestion. | `ChatServiceImpl`, `RetrievalServiceImpl`, `KbIngestionServiceImpl` |
+| **Accès aux données** | Persistance JPA et requêtes natives pgvector. | `QaPairRepository`, `KbChunkRepository` |
+| **Base de données** | Données relationnelles et vecteurs. | PostgreSQL, extension `pgvector` |
 
-### Flux principaux
+### 5.4 Flux applicatifs
 
-1. **Authentification** : le front envoie les identifiants ? le back valide et ?met un JWT (et refresh token) ? le front appelle l'API avec le jeton.
-2. **Saisie question** : l'agent enregistre une question ? contr?le DLP ? stockage en base ? notification superviseur/admin.
-3. **Publication Q/R** : superviseur/admin cr?e ou valide une r?ponse officielle ? statut publi? ? disponible pour la recherche et le chatbot.
-4. **Ingestion PDF** : admin importe un PDF ? extraction texte/OCR ? d?coupage ? embeddings ? stockage vecteurs ? approbation ? expos? au RAG.
-5. **Question chatbot** : utilisateur pose une question ? recherche Q/R + recherche vectorielle documents approuv?s ? composition de r?ponse sourc?e ou refus.
+1. **Authentification** : le front transmet les identifiants, le back délivre un JWT et un refresh token.
+2. **Saisie d'une question** : contrôle DLP, persistance, notification des superviseurs.
+3. **Publication d'une réponse** : rédaction ou validation, publication, notification des agents concernés.
+4. **Ingestion documentaire** : import, extraction ou OCR, découpage, embeddings, indexation, approbation.
+5. **Question à l'assistant** : recherche dans les Q/R publiées, puis dans les documents approuvés, composition d'une réponse sourcée ou refus.
+
+### 5.5 Choix d'architecture
+
+| Choix | Justification |
+|---|---|
+| **Monorepo** | Versionnement coordonné du front, du back et de la documentation. |
+| **API REST stateless** | Scalabilité horizontale, séparation nette front/back. |
+| **JWT + refresh token** | Sessions courtes et renouvellement maîtrisé. |
+| **pgvector dans PostgreSQL** | Une seule base, cohérence transactionnelle et filtrage SQL natif. |
+| **Sources strictement officielles** | Réduction du risque d'hallucination et traçabilité des réponses. |
 
 ---
 
-## Base de donn?es PostgreSQL + pgvector
+<a id="base-de-donnees"></a>
 
-### R?le de PostgreSQL
+## 6. Base de données PostgreSQL et pgvector
 
-PostgreSQL est le socle de persistance unique de la solution. Il stocke :
+### 6.1 PostgreSQL
 
-- les comptes, r?les/privil?ges et jetons de rafra?chissement ;
-- les questions usagers et leur statut ;
-- les r?ponses officielles (Q/R) publi?es/brouillons ;
-- les cat?gories et r?f?rentiels ;
-- les notifications ;
-- les m?tadonn?es des documents PDF (`kb_documents`) ;
-- les segments de texte extraits (`kb_chunks`) et leurs embeddings.
+PostgreSQL est le socle de persistance unique de la solution. Il stocke les comptes et autorisations, les questions, les réponses officielles, les catégories, les notifications, les métadonnées des documents et les segments indexés.
 
-### R?le de pgvector
-
-**pgvector** est une extension PostgreSQL qui ajoute le type `vector` et des op?rateurs de similarit?. Elle permet de stocker les embeddings (vecteurs num?riques) directement dans PostgreSQL et d'effectuer des recherches de similarit? sans base vectorielle s?par?e.
-
-**Pourquoi pgvector ici :**
-
-- une seule base ? exploiter (m?tier + vecteurs) ;
-- coh?rence transactionnelle avec les donn?es m?tier ;
-- filtrage SQL natif (ex. ne chercher que les chunks de documents **approuv?s**) ;
-- d?ploiement simple en environnement local/on-premise.
-
-### Mod?le de donn?es (vue logique)
-
-```text
-users / roles / privileges / refresh_tokens
-   ?
-   ??? questions (saisies usager, statut, cat?gorie, owner)
-   ?
-   ??? qa_pairs (r?ponses officielles, publi?e/brouillon, FR/AR, sources)
-   ?
-   ??? notifications (destinataire, type, ref, lu/non lu)
-   ?
-   ??? categories
-   ?
-   ??? kb_documents (PDF import?, statut ingestion, approbation)
-          ?
-          ??? kb_chunks (texte extrait, page, index, embedding vector)
-```
-
-### Donn?es vectorielles (RAG)
-
-| Table | Contenu | R?le |
+| Table | Rôle | Points clés |
 |---|---|---|
-| `kb_documents` | M?tadonn?es du PDF (nom, hash, statut, approbation, langue, etc.) | Gouvernance du document. Un document non approuv? n'est jamais utilis? par le chat. |
-| `kb_chunks` | Segments de texte + num?ro de page + embedding (`vector`) | Unit? de recherche s?mantique. |
+| `users` | Comptes utilisateurs | Identité, activation, rôle. |
+| `roles`, `privileges` | Autorisations | Contrôle d'accès par rôle et privilège. |
+| `refresh_tokens` | Sessions longues | Renouvellement des jetons. |
+| `questions` | Questions usagers | Statut, catégorie, propriétaire, formulations FR/AR/darija. |
+| `qa_pairs` | Réponses officielles | Statut de publication, contenu FR/AR, références. |
+| `categories` | Référentiel métier | Classement des questions et réponses. |
+| `notifications` | Flux utilisateur | Type, référence, état de lecture. |
+| `qa_reports` | Signalements | Retour des agents sur une réponse. |
+| `kb_documents` | Documents PDF | Empreinte SHA-256, statut d'ingestion, approbation. |
+| `kb_chunks` | Segments indexés | Texte, page, embedding vectoriel. |
 
-**Principe de recherche :**
+### 6.2 Rôle de pgvector
 
-- la question utilisateur est transform?e en embedding ;
-- PostgreSQL/pgvector calcule la similarit? (distance cosinus / produit scalaire selon requ?te) avec les embeddings des chunks ;
-- la requ?te filtre sur les documents approuv?s ;
-- les meilleurs extraits sont renvoy?s au service de r?ponse, avec leurs m?tadonn?es (document, page).
+**pgvector** est une extension PostgreSQL qui ajoute le type `vector` et les opérateurs de similarité. Elle permet de stocker les embeddings dans la même base que les données métier et d'effectuer des recherches sémantiques sans infrastructure vectorielle séparée.
 
-### Migrations
+| Élément | Implémentation |
+|---|---|
+| **Extension** | `CREATE EXTENSION IF NOT EXISTS vector` |
+| **Colonne vectorielle** | `kb_chunks.embedding vector(1024)` |
+| **Index de similarité** | HNSW, `vector_cosine_ops`, `m = 16`, `ef_construction = 64` |
+| **Recherche plein texte FR** | Colonne générée `tsv_fr`, index GIN |
+| **Recherche plein texte AR** | Colonne générée `tsv_ar`, index GIN |
+| **Recherche par sous-chaîne** | `pg_trgm`, index GIN sur les colonnes normalisées |
+| **Filtrage métier** | `approved = true` et documents indexés uniquement |
 
-Les migrations SQL sont versionn?es via **Flyway** (`chatbot-backend/src/main/resources/db/migration/`), notamment :
+Avantages de ce choix :
 
-- `V2__gin_trgm_search.sql` : recherche textuelle (trigrammes)
-- `V3__kb_documents_chunks.sql` : tables base documentaire
-- `V4__kb_hybrid_search.sql` : recherche hybride (texte + vecteur)
-- `V5__qa_official_answer_ar.sql` : r?ponse officielle arabe
+- **Cohérence** : les vecteurs et les données métier partagent les mêmes transactions.
+- **Filtrage SQL** : seuls les documents approuvés sont interrogés.
+- **Exploitation simplifiée** : une seule base à sauvegarder et à superviser.
+- **Déploiement local** : adapté à un hébergement interne ou on-premise.
+
+### 6.3 Modèle relationnel simplifié
+
+```mermaid
+erDiagram
+    USERS ||--o{ QUESTIONS : "saisit"
+    USERS ||--o{ REFRESH_TOKENS : "possède"
+    USERS ||--o{ NOTIFICATIONS : "reçoit"
+    USERS ||--o{ KB_DOCUMENTS : "importe"
+    CATEGORIES ||--o{ QUESTIONS : "classe"
+    QUESTIONS }o--o{ QA_PAIRS : "sources"
+    QA_PAIRS ||--o{ QA_REPORTS : "signalée par"
+    KB_DOCUMENTS ||--o{ KB_CHUNKS : "contient"
+```
+
+> Vue logique simplifiée : certaines relations sont portées par des identifiants ou des tableaux de références plutôt que par des clés étrangères strictes.
+
+### 6.4 Migrations Flyway
+
+Les migrations sont versionnées dans `chatbot-backend/src/main/resources/db/migration/`.
+
+| Migration | Objet |
+|---|---|
+| `V2__gin_trgm_search.sql` | Index trigrammes pour la recherche paginée. |
+| `V3__kb_documents_chunks.sql` | Tables de la base documentaire. |
+| `V4__kb_hybrid_search.sql` | pgvector, embeddings, colonnes `tsvector` et index HNSW/GIN. |
+| `V5__qa_official_answer_ar.sql` | Réponse officielle en arabe. |
 
 ---
 
-## RAG ? Retrieval-Augmented Generation
+<a id="rag"></a>
 
-### D?finition
+## 7. RAG — Retrieval-Augmented Generation
 
-Le **RAG (Retrieval-Augmented Generation)** est une architecture qui combine :
+### 7.1 Définition et principes
 
-1. **Retrieval (r?cup?ration)** : rechercher les passages pertinents dans une base de connaissances fiable ;
-2. **Augmented (augmentation)** : fournir ces passages comme contexte factuel ;
-3. **Generation (g?n?ration/composition)** : produire une r?ponse fond?e sur ce contexte, avec sources.
+Le **RAG** combine la recherche d'informations dans une base de connaissances fiable avec la composition d'une réponse fondée sur les passages retrouvés. Dans ce projet, il poursuit quatre objectifs :
 
-Dans ce projet, l'objectif du RAG est de fournir des r?ponses **fiables, tra?ables et non hallucin?es** aux agents CNAS.
+1. **Fiabilité** : répondre à partir de sources officielles CNAS.
+2. **Traçabilité** : citer le document et la page, ou la Q/R source.
+3. **Mise à jour** : intégrer de nouveaux documents sans réentraîner de modèle.
+4. **Refus maîtrisé** : ne jamais inventer une réponse en l'absence de source.
 
-### Pourquoi le RAG dans ce projet
-
-- Les r?ponses doivent provenir de sources officielles CNAS.
-- Les documents ?voluent (nouvelles notes, proc?dures PDF) : la base documentaire peut ?tre mise ? jour sans r?entra?ner un mod?le.
-- Chaque r?ponse doit pouvoir ?tre justifi?e par une source (Q/R publi?e ou extrait PDF approuv?).
-- En absence de source, le syst?me doit refuser de r?pondre plut?t qu'inventer.
-
-### Pipeline d'ingestion (offline / administration)
-
-```text
-PDF import? (admin)
-   ?
-   ?? 1. Extraction texte (PDFBox)
-   ?     ?? si scan/image : OCR (Tesseract / Tess4J, fra+ara)
-   ?
-   ?? 2. Nettoyage / normalisation du texte
-   ?
-   ?? 3. Chunking (d?coupage en segments exploitables)
-   ?
-   ?? 4. Embedding de chaque chunk (Ollama, mod?le d'embedding)
-   ?
-   ?? 5. Stockage en base (kb_documents + kb_chunks + vecteur pgvector)
-   ?
-   ?? 6. Validation / approbation admin
-         ?? seuls les documents APPROUV?S sont interrogeables par le chat
-```
-
-### Pipeline de r?ponse (en ligne / utilisateur)
-
-```text
-Question utilisateur
-   ?
-   ?? 1. Contr?les (authentification, rate limit, garde DLP/entr?e)
-   ?
-   ?? 2. D?tection de langue (FR/AR)
-   ?
-   ?? 3. Recherche de Q/R officielle publi?e pertinente
-   ?     ?? matching/pertinence sur les r?ponses officielles
-   ?
-   ?? 4. Recherche documentaire (si n?cessaire)
-   ?     ?? embedding de la question
-   ?     ?? recherche hybride/s?mantique dans pgvector (chunks approuv?s)
-   ?     ?? filtrage par pertinence/couverture
-   ?
-   ?? 5. D?cision de r?ponse
-   ?     ?? source Q/R fiable      -> OFFICIAL_QA
-   ?     ?? extrait doc fiable     -> EXTRACTIVE
-   ?     ?? aucune source fiable   -> NO_ANSWER (refus explicite)
-   ?
-   ?? 6. Composition de la r?ponse + citations (sources, pages)
-   ?
-   ?? 7. Audit (m?tadonn?es, hash de question, mode, sources) sans PII
-```
-
-### Garde-fous anti-hallucination
-
-- **P?rim?tre des sources** : uniquement Q/R publi?es et documents approuv?s.
-- **Pas de g?n?ration libre non sourc?e** : la r?ponse doit s'appuyer sur des sources r?cup?r?es.
-- **Filtrage de pertinence** : les chunks peu pertinents sont ?cart?s (seuils/couverture).
-- **Mode explicite** : le front affiche le mode (`OFFICIAL_QA`, `EXTRACTIVE`, `NO_ANSWER`).
-- **Refus clair** : si aucune source officielle ne correspond, l'assistant indique qu'il ne peut pas r?pondre.
-- **DLP** : les donn?es personnelles ne doivent pas ?tre inject?es dans les questions.
-- **Audit sans PII** : journalisation par identifiants/hashes, pas de texte sensible en clair.
-
----
-
-## BPMN ? Processus fonctionnels fondamentaux
-
-Le diagramme ci-dessous repr?sente le processus m?tier principal (saisie, traitement, validation, publication et r?ponse assist?e).
+### 7.2 Pipeline d'ingestion documentaire
 
 ```mermaid
 flowchart LR
-    classDef event fill:#fff,stroke:#333,stroke-width:1.5px;
-    classDef task fill:#eff6ff,stroke:#2563eb,stroke-width:1px;
-    classDef gateway fill:#fff7ed,stroke:#ea580c,stroke-width:1px;
-    classDef endok fill:#ecfdf5,stroke:#16a34a,stroke-width:1.5px;
-    classDef endno fill:#fef2f2,stroke:#dc2626,stroke-width:1.5px;
+    classDef task fill:#eff6ff,stroke:#2563eb,stroke-width:1px
+    classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
+    classDef done fill:#ecfdf5,stroke:#16a34a,stroke-width:1.5px
 
-    subgraph L1[Agent / Guichet]
-        A1((D?but)):::event --> A2[Recevoir la question usager]:::task
-        A2 --> A3[Saisir la question dans le portail]:::task
-        A3 --> A4{Donn?e personnelle d?tect?e ?}:::gateway
-        A4 -- Oui --> A5[Corriger / anonymiser la saisie]:::task --> A3
-        A4 -- Non --> A6[Enregistrer la question]:::task
-        A6 --> A7[Consulter r?ponses officielles / assistant]:::task
-        A7 --> A8{R?ponse officielle disponible ?}:::gateway
-        A8 -- Oui --> A9[Communiquer la r?ponse sourc?e]:::task --> A10((Fin)):::endok
-        A8 -- Non --> A11[Marquer pour traitement]:::task
-    end
+    P0["Import du PDF<br/>20 Mo maximum"]:::task
+    P1["Extraction du texte<br/>PDFBox"]:::task
+    P2{"Texte suffisant ?"}:::gate
+    P3["OCR Tesseract<br/>français + arabe"]:::task
+    P4["Nettoyage et normalisation"]:::task
+    P5["Découpage<br/>700 caractères · chevauchement 120"]:::task
+    P6["Embeddings<br/>bge-m3 · 1024 dimensions"]:::task
+    P7["Stockage<br/>kb_chunks + pgvector"]:::task
+    P8["Indexation<br/>HNSW + GIN"]:::task
+    P9{"Approbation<br/>administrateur ?"}:::gate
+    P10["Document exposé au RAG"]:::done
+    P11["Document non exposé"]:::task
 
-    subgraph L2[Superviseur / Admin]
-        A11 --> B1[Analyser et classer la question]:::task
-        B1 --> B2[Contr?ler qualit? et cat?gorie]:::task
-        B2 --> B3{R?ponse officielle ? cr?er / mettre ? jour ?}:::gateway
-        B3 -- Oui --> B4[R?diger la r?ponse officielle]:::task
-        B4 --> B5[Valider et publier la Q/R]:::task
-        B5 --> B6[Notifier les utilisateurs concern?s]:::task --> B7((Q/R publi?e)):::endok
-        B3 -- Non --> B8[Cl?turer / suivre dans le pipeline]:::task --> B9((Fin traitement)):::event
-    end
-
-    subgraph L3[Syst?me / Back-end]
-        A6 -.-> S1[Stocker question + audit]:::task
-        A7 -.-> S2[Recherche Q/R + RAG vectoriel]:::task
-        S2 -.-> S3{Source fiable trouv?e ?}:::gateway
-        S3 -- Oui --> S4[R?ponse sourc?e OFFICIAL_QA / EXTRACTIVE]:::task
-        S3 -- Non --> S5[Refus explicite NO_ANSWER]:::task
-        B5 -.-> S6[Indexation / disponibilit? pour recherche]:::task
-    end
+    P0 --> P1 --> P2
+    P2 -->|"Non"| P3 --> P4
+    P2 -->|"Oui"| P4
+    P4 --> P5 --> P6 --> P7 --> P8 --> P9
+    P9 -->|"Oui"| P10
+    P9 -->|"Non"| P11
 ```
 
-### BPMN ? Processus d'ingestion documentaire (PDF)
+| Étape | Détail |
+|---|---|
+| Import | Contrôle du type, de la taille et de l'empreinte SHA-256 (idempotence). |
+| Extraction | PDFBox pour les PDF texte ; OCR pour les documents scannés. |
+| OCR | Tesseract, langues `fra+ara`, 250 DPI, 300 pages maximum. |
+| Découpage | Segments de 700 caractères avec 120 caractères de chevauchement. |
+| Embeddings | Modèle `bge-m3` servi par Ollama, vecteurs de 1024 dimensions. |
+| Stockage | Table `kb_chunks`, colonne `embedding`, index HNSW cosinus. |
+| Approbation | Un document non approuvé n'est jamais interrogé par l'assistant. |
+
+### 7.3 Pipeline de réponse
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Utilisateur
+    participant F as Front-end
+    participant C as ChatController
+    participant S as ChatService
+    participant Q as Q/R publiées
+    participant R as RetrievalService
+    participant P as PostgreSQL / pgvector
+    participant A as Audit
+
+    U->>F: Saisit une question
+    F->>C: POST /api/v1/chat/answer (JWT)
+    C->>S: ask(question)
+    S->>S: Contrôle du débit et détection de langue
+    S->>Q: Recherche dans les réponses publiées
+    alt Q/R pertinente
+        Q-->>S: Réponse officielle
+        S-->>F: Mode OFFICIAL_QA avec source
+    else Aucune Q/R pertinente
+        S->>R: Recherche documentaire
+        R->>P: Similarité vectorielle et plein texte
+        P-->>R: Segments de documents approuvés
+        alt Segments pertinents
+            R-->>S: Extraits et métadonnées
+            S-->>F: Mode EXTRACTIVE avec sources
+        else Aucun segment pertinent
+            S-->>F: Mode NO_ANSWER
+        end
+    end
+    S->>A: Journalisation sans donnée personnelle
+```
+
+### 7.4 Modes de réponse
+
+| Mode | Condition | Contenu |
+|---|---|---|
+| `OFFICIAL_QA` | Une Q/R publiée répond de manière fiable. | Réponse officielle composée, source Q/R citée. |
+| `EXTRACTIVE` | Aucune Q/R fiable, mais des extraits approuvés pertinents. | Réponse extractive limitée, sources PDF citées. |
+| `LLM` | Génération activée et contexte documentaire suffisant. | Réponse reformulée à partir des extraits, sources conservées. |
+| `NO_ANSWER` | Aucune source officielle fiable. | Refus explicite et suggestions de reformulation. |
+
+### 7.5 Garde-fous anti-hallucination
+
+- **Périmètre fermé** : seules les Q/R publiées et les PDF approuvés sont interrogeables.
+- **Priorité à la Q/R officielle** : si une Q/R répond, aucun extrait PDF n'est ajouté.
+- **Filtrage de pertinence** : score, couverture lexicale et seuil sémantique.
+- **Réponse extractive limitée** : deux extraits nettoyés au maximum.
+- **Refus explicite** : absence de source fiable, répétition ou contenu incohérent.
+- **DLP** : les données personnelles sont bloquées à l'entrée.
+- **Audit** : empreinte SHA-256 de la question, mode, sources et latence, sans PII.
+
+### 7.6 Paramètres RAG
+
+| Paramètre | Valeur | Rôle |
+|---|---|---|
+| `qa-min-score` | `0.45` | Score minimal d'une Q/R. |
+| `qa-min-coverage` | `0.50` | Couverture lexicale minimale d'une Q/R. |
+| `vector-min-similarity` | `0.40` | Similarité minimale d'un segment. |
+| `chunk-min-coverage` | `0.34` | Couverture lexicale minimale d'un segment. |
+| `chunk-semantic-fallback` | `0.55` | Seuil de repli sémantique. |
+| `max-context-chunks` | `8` | Nombre maximal de segments transmis. |
+| `chunk-size` | `700` | Taille d'un segment, en caractères. |
+| `chunk-overlap` | `120` | Chevauchement entre segments. |
+| `embedding-model` | `bge-m3` | Modèle d'embedding. |
+| `embedding-dimensions` | `1024` | Dimension des vecteurs. |
+| `ocr-languages` | `fra+ara` | Langues OCR. |
+| Limite de débit | `20 / minute` | Protection par utilisateur. |
+
+---
+
+<a id="bpmn"></a>
+
+## 8. BPMN — Processus fondamentaux
+
+Les diagrammes ci-dessous décrivent les processus métier essentiels au format BPMN (événements, tâches, passerelles et couloirs), rendus nativement par GitLab via Mermaid.
+
+### 8.1 Traitement d'une question usager
 
 ```mermaid
 flowchart LR
-    classDef event fill:#fff,stroke:#333,stroke-width:1.5px;
-    classDef task fill:#eff6ff,stroke:#2563eb,stroke-width:1px;
-    classDef gateway fill:#fff7ed,stroke:#ea580c,stroke-width:1px;
-    classDef endok fill:#ecfdf5,stroke:#16a34a,stroke-width:1.5px;
-    classDef endno fill:#fef2f2,stroke:#dc2626,stroke-width:1.5px;
+    classDef startEvent fill:#ffffff,stroke:#1f2937,stroke-width:2px
+    classDef endEvent fill:#ecfdf5,stroke:#16a34a,stroke-width:2px
+    classDef task fill:#eff6ff,stroke:#2563eb,stroke-width:1px
+    classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
 
-    subgraph P1[Administrateur]
-        D1((D?but)):::event --> D2[Importer le PDF]:::task
-        D2 --> D3[Lancer extraction / indexation]:::task
-        D3 --> D4[Contr?ler le r?sultat]:::task
-        D4 --> D5{Document valide ?}:::gateway
-        D5 -- Oui --> D6[Approuver le document]:::task --> D7((Disponible pour RAG)):::endok
-        D5 -- Non --> D8[Rejeter / corriger / r?importer]:::task --> D9((Non expos?)):::endno
+    subgraph AGENT["Agent / Guichet"]
+        A0(("Début")):::startEvent
+        A1["Recevoir la question"]:::task
+        A2{"Données personnelles détectées ?"}:::gate
+        A3["Corriger ou anonymiser"]:::task
+        A4["Enregistrer la question"]:::task
+        A0 --> A1 --> A2
+        A2 -->|"Oui"| A3 --> A1
+        A2 -->|"Non"| A4
     end
 
-    subgraph P2[Syst?me / Back-end]
-        D3 -.-> X1[Extraction texte PDF]:::task
-        X1 -.-> X2{PDF scann? ?}:::gateway
-        X2 -- Oui --> X3[OCR Tesseract fra/ara]:::task --> X4[Nettoyage texte]:::task
-        X2 -- Non --> X4
-        X4 -.-> X5[Chunking]:::task
-        X5 -.-> X6[G?n?ration embeddings]:::task
-        X6 -.-> X7[Stockage kb_chunks + vecteurs pgvector]:::task
-        X7 -.-> X8[Statut index?]:::task
-        D6 -.-> X9[Flag approuv? = autoris? pour le chat]:::task
+    subgraph SYS["Système"]
+        S1["Contrôle DLP et persistance"]:::task
+        S2["Notification des superviseurs"]:::task
+        A4 --> S1 --> S2
     end
+
+    subgraph SUP["Superviseur / Administrateur"]
+        B1["Analyser et classer"]:::task
+        B2{"Réponse existante ?"}:::gate
+        B3["Mettre à jour la réponse"]:::task
+        B4["Rédiger la réponse officielle"]:::task
+        B5["Valider et publier"]:::task
+        B6["Notifier les agents"]:::task
+        B7(("Fin")):::endEvent
+        S2 --> B1 --> B2
+        B2 -->|"Oui"| B3 --> B5
+        B2 -->|"Non"| B4 --> B5
+        B5 --> B6 --> B7
+    end
+```
+
+### 8.2 Ingestion et approbation d'un document
+
+```mermaid
+flowchart LR
+    classDef startEvent fill:#ffffff,stroke:#1f2937,stroke-width:2px
+    classDef endEvent fill:#ecfdf5,stroke:#16a34a,stroke-width:2px
+    classDef task fill:#eff6ff,stroke:#2563eb,stroke-width:1px
+    classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
+
+    subgraph ADMIN["Administrateur"]
+        D0(("Début")):::startEvent
+        D1["Importer le PDF"]:::task
+        D2["Suivre l'ingestion"]:::task
+        D3{"Document conforme ?"}:::gate
+        D4["Approuver"]:::task
+        D5["Rejeter ou corriger"]:::task
+        D6["Document disponible pour le RAG"]:::task
+        D7(("Fin")):::endEvent
+        D0 --> D1 --> D2 --> D3
+        D3 -->|"Oui"| D4 --> D6 --> D7
+        D3 -->|"Non"| D5 --> D1
+    end
+
+    subgraph SYS["Traitement automatique"]
+        X1["Extraction PDFBox"]:::task
+        X2{"Texte suffisant ?"}:::gate
+        X3["OCR Tesseract fra+ara"]:::task
+        X4["Nettoyage"]:::task
+        X5["Découpage"]:::task
+        X6["Embeddings bge-m3"]:::task
+        X7["Stockage pgvector et indexation"]:::task
+        D1 --> X1 --> X2
+        X2 -->|"Non"| X3 --> X4
+        X2 -->|"Oui"| X4
+        X4 --> X5 --> X6 --> X7 --> D2
+    end
+```
+
+### 8.3 Réponse assistée à une question
+
+```mermaid
+flowchart LR
+    classDef startEvent fill:#ffffff,stroke:#1f2937,stroke-width:2px
+    classDef endEvent fill:#ecfdf5,stroke:#16a34a,stroke-width:2px
+    classDef task fill:#eff6ff,stroke:#2563eb,stroke-width:1px
+    classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
+    classDef refusal fill:#fef2f2,stroke:#dc2626,stroke-width:1.5px
+
+    E0(("Question")):::startEvent
+    E1["Authentification et contrôle du débit"]:::task
+    E2["Détection de langue"]:::task
+    E3["Recherche Q/R publiées"]:::task
+    E4{"Q/R pertinente ?"}:::gate
+    E5["Composer la réponse officielle"]:::task
+    E6["Recherche vectorielle<br/>documents approuvés"]:::task
+    E7{"Segments pertinents ?"}:::gate
+    E8["Composer la réponse extractive"]:::task
+    E9["Refus explicite"]:::refusal
+    E10["Citer les sources"]:::task
+    E11(("Réponse")):::endEvent
+
+    E0 --> E1 --> E2 --> E3 --> E4
+    E4 -->|"Oui"| E5 --> E10
+    E4 -->|"Non"| E6 --> E7
+    E7 -->|"Oui"| E8 --> E10
+    E7 -->|"Non"| E9
+    E10 --> E11
+    E9 --> E11
 ```
 
 ---
 
-## Stack technique
+<a id="securite"></a>
+
+## 9. Sécurité et confidentialité
+
+| Risque | Mesure |
+|---|---|
+| Accès non autorisé | JWT, refresh token, contrôle des rôles et privilèges. |
+| Vol de jeton | Durée d'accès courte (15 minutes), cookies HTTP-only. |
+| Abus de l'assistant | Limitation à 20 requêtes par minute et par utilisateur. |
+| Fuite de données personnelles | Contrôle DLP à la saisie, règles de blocage, revue des journaux. |
+| Hallucination | Sources officielles uniquement, seuils de pertinence, refus explicite. |
+| Document non validé | Approbation obligatoire avant exposition au RAG. |
+| Fuite de secrets | Variables d'environnement, aucun secret versionné. |
+| Écoute réseau | HTTPS en production, CORS restreint aux origines autorisées. |
+| Traçabilité | Audit par empreinte SHA-256, sans contenu sensible en clair. |
+
+Principes complémentaires :
+
+- Le front-end n'est jamais considéré comme une frontière de sécurité.
+- Les documents PDF ne sont pas stockés en base : ils résident dans un répertoire dédié, nommés par leur empreinte SHA-256.
+- Les réponses de l'assistant comportent un avertissement invitant à vérifier la source officielle.
+- Les journaux d'audit ne contiennent ni question en clair ni donnée personnelle.
+
+---
+
+<a id="api"></a>
+
+## 10. API back-end
+
+### 10.1 Authentification
+
+| Méthode | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/v1/auth/register` | Inscription. |
+| `POST` | `/api/v1/auth/authenticate` | Connexion et délivrance des jetons. |
+| `POST` | `/api/v1/auth/refresh-token` | Renouvellement du jeton. |
+| `POST` | `/api/v1/auth/refresh-token-cookie` | Renouvellement via cookie. |
+| `GET` | `/api/v1/auth/info` | Informations sur la session. |
+| `POST` | `/api/v1/auth/logout` | Déconnexion. |
+
+### 10.2 Domaines métier
+
+| Domaine | Base | Fonctions principales |
+|---|---|---|
+| Utilisateurs | `/api/v1/admin/users` | Liste, création, mise à jour, mot de passe. |
+| Catégories | `/api/v1/admin/categories` | Liste, recherche, création, mise à jour, suppression. |
+| Questions | `/api/v1/questions` | Recherche paginée, création, mise à jour, statistiques, couverture. |
+| Réponses officielles | `/api/v1/qa` | Recherche, consultation, création, mise à jour, statistiques. |
+| Signalements | `/api/v1/reports` | Liste et création. |
+| Notifications | `/api/v1/notifications` | Flux, marquage lu, tout marquer comme lu. |
+| Base documentaire | `/api/v1/admin/kb/documents` | Import, liste, réindexation, approbation, segments, suppression. |
+| Assistant | `/api/v1/chat` | `POST /answer`, `GET /search`. |
+
+Tous les endpoints sont protégés par JWT et soumis aux rôles et privilèges. Les erreurs suivent un format JSON uniforme.
+
+---
+
+<a id="stack"></a>
+
+## 11. Stack technique
 
 ### Front-end
-- React 18
-- TypeScript
-- Vite
-- Tailwind CSS
-- ESLint / TypeScript strict
+
+| Composant | Technologie |
+|---|---|
+| Framework | React 18 |
+| Langage | TypeScript strict |
+| Build | Vite |
+| Styles | Tailwind CSS |
+| Qualité | ESLint, budgets de performance |
+| Internationalisation | Dictionnaire FR/AR, RTL |
 
 ### Back-end
-- Java 17
-- Spring Boot 4.0.1
-- Spring Security 7
-- Spring Data JPA / Hibernate
-- PostgreSQL
-- Flyway
-- JWT (jjwt)
-- pgvector
-- Apache PDFBox
-- Tess4J / Tesseract
-- SpringDoc OpenAPI
+
+| Composant | Technologie |
+|---|---|
+| Langage | Java 17 |
+| Framework | Spring Boot 4.0.1 |
+| Sécurité | Spring Security 7, JWT (jjwt) |
+| Persistance | Spring Data JPA, Hibernate |
+| Base de données | PostgreSQL, pgvector |
+| Migrations | Flyway |
+| PDF et OCR | Apache PDFBox, Tess4J / Tesseract |
+| Embeddings | Ollama, modèle `bge-m3` |
+| Documentation API | SpringDoc OpenAPI |
 
 ---
 
-## Structure du d?p?t
+<a id="structure"></a>
+
+## 12. Structure du dépôt
 
 ```text
 .
-??? README.md                              # Documentation principale (ce fichier)
-??? .gitignore
-??? chatbot-frontend/                      # Front-end
-?   ??? README.md
-?   ??? docs/
-?   ?   ??? README.md
-?   ?   ??? screenshots/
-?   ?   ??? notifications.md
-?   ?   ??? roadmap.md
-?   ?   ??? performance/
-?   ??? src/
-?       ??? components/
-?       ??? config/
-?       ??? design/
-?       ??? features/
-?       ??? lib/
-??? chatbot-backend/                       # Back-end
-    ??? readme.md
-    ??? pom.xml
-    ??? src/
-        ??? main/java/dz/benkadourkhaled/security/
-        ?   ??? config/
-        ?   ??? controller/
-        ?   ??? entities/
-        ?   ??? payload/
-        ?   ??? repository/
-        ?   ??? service/
-        ??? main/resources/
-        ?   ??? application.yml
-        ?   ??? db/migration/
-        ??? test/
+├── README.md
+├── .gitattributes
+├── .gitignore
+├── chatbot-frontend/
+│   ├── README.md
+│   ├── docs/
+│   │   ├── README.md
+│   │   ├── notifications.md
+│   │   ├── roadmap.md
+│   │   ├── performance/
+│   │   └── screenshots/
+│   └── src/
+│       ├── components/
+│       ├── config/
+│       ├── design/
+│       ├── features/
+│       └── lib/
+└── chatbot-backend/
+    ├── readme.md
+    ├── pom.xml
+    └── src/
+        ├── main/java/dz/benkadourkhaled/security/
+        │   ├── config/
+        │   ├── controller/
+        │   ├── entities/
+        │   ├── payload/
+        │   ├── repository/
+        │   └── service/
+        ├── main/resources/
+        │   ├── application.yml
+        │   └── db/migration/
+        └── test/
 ```
 
 ---
 
-## Installation et d?marrage
+<a id="installation"></a>
 
-### Pr?requis
+## 13. Installation et démarrage
 
-- Node.js 18+ (recommand? 20+)
-- npm
-- JDK 17+
-- Maven 3.9+ (ou wrapper Maven)
-- PostgreSQL (avec extension `pgvector`)
-- Tesseract OCR (optionnel, pour OCR PDF)
-- Ollama (optionnel selon configuration, pour embeddings/chat local)
+### 13.1 Prérequis
 
-### 1) D?marrer le back-end
+- Node.js 18 ou supérieur (recommandé : 20 ou supérieur).
+- npm.
+- JDK 17 ou supérieur.
+- Maven 3.9 ou supérieur, ou le wrapper fourni.
+- PostgreSQL avec les extensions `vector` et `pg_trgm`.
+- Tesseract OCR avec les données `fra` et `ara` (OCR des documents scannés).
+- Ollama avec le modèle d'embedding `bge-m3` (indexation et recherche vectorielle).
+
+### 13.2 Préparation de la base
+
+```sql
+CREATE DATABASE db_security;
+\c db_security
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+```
+
+Les tables et index sont créés au démarrage par Hibernate et Flyway.
+
+### 13.3 Back-end
 
 ```powershell
 cd ".\chatbot-backend"
@@ -579,9 +762,9 @@ $env:POSTGRES_PASSWORD="postgres"
 mvn spring-boot:run
 ```
 
-API disponible sur : `http://localhost:8086`
+API : `http://localhost:8086`
 
-### 2) D?marrer le front-end
+### 13.4 Front-end
 
 ```powershell
 cd ".\chatbot-frontend"
@@ -589,85 +772,60 @@ npm install
 npm run dev
 ```
 
-Application disponible sur : `http://localhost:5173`
+Application : `http://localhost:5173`
 
-### Comptes de d?monstration
+### 13.5 Comptes de démonstration
 
-| R?le | Email | Mot de passe |
+| Rôle | Adresse e-mail | Mot de passe |
 |---|---|---|
 | Agent | `agent@cnas.dz` | `agent123` |
 | Superviseur | `superviseur@cnas.dz` | `super123` |
 | Administrateur | `admin@cnas.dz` | `admin123` |
 
----
-
-## Configuration
-
-### Back-end (`application.yml`)
-
-Param?tres principaux :
-
-- **Base de donn?es** : `spring.datasource.*`
-- **JWT** : `application.security.jwt.*` (cl? secr?te, expiration, cookies)
-- **Flyway** : migrations SQL au d?marrage
-- **CORS** : origines autoris?es pour le front local
-- **IA / Ollama** : `application.ai.ollama.*` (mod?le, URL, timeouts)
-
-Variable sensible :
-
-```powershell
-$env:POSTGRES_PASSWORD="votre_mot_de_passe"
-```
-
-### Front-end
-
-- API cible configur?e c?t? client (`http://localhost:8086` en local).
-- Les captures et la documentation sont dans `chatbot-frontend/docs/`.
+> Ces comptes sont destinés exclusivement aux environnements de développement et de démonstration.
 
 ---
 
-## API back-end (vue d'ensemble)
+<a id="configuration"></a>
 
-### Authentification
+## 14. Configuration
 
-| M?thode | Endpoint | Description |
+### 14.1 Variables d'environnement
+
+| Variable | Description | Valeur par défaut |
 |---|---|---|
-| POST | `/api/v1/auth/register` | Inscription |
-| POST | `/api/v1/auth/authenticate` | Connexion |
-| POST | `/api/v1/auth/refresh-token` | Renouvellement du jeton |
-| POST | `/api/v1/auth/logout` | D?connexion |
-| GET | `/api/v1/auth/info` | Informations d'authentification |
+| `POSTGRES_PASSWORD` | Mot de passe PostgreSQL. | Requis |
+| `KB_STORAGE_DIR` | Répertoire de stockage des PDF. | `target/kb-documents` |
+| `KB_TESSDATA_DIR` | Répertoire des données Tesseract. | `tessdata` |
+| `KB_OCR_ENABLED` | Active l'OCR. | `true` |
+| `KB_OCR_LANGUAGES` | Langues OCR. | `fra+ara` |
+| `KB_EMBEDDING_ENABLED` | Active la génération d'embeddings. | `true` |
+| `OLLAMA_BASE_URL` | URL du service Ollama. | `http://localhost:11434` |
+| `OLLAMA_EMBEDDING_MODEL` | Modèle d'embedding. | `bge-m3` |
+| `AI_CHAT_ENABLED` | Active la génération de réponse par LLM. | `false` |
+| `OLLAMA_CHAT_MODEL` | Modèle de génération. | `llama3.2:1b` |
 
-### Domaines m?tier
+### 14.2 Paramètres applicatifs
 
-| Domaine | Base | Exemples de fonctions |
+| Paramètre | Valeur | Description |
 |---|---|---|
-| Utilisateurs admin | `/api/v1/admin/users` | Liste, cr?ation, mise ? jour, r?initialisation mot de passe |
-| Cat?gories | `/api/v1/categories` | CRUD cat?gories |
-| Questions | `/api/v1/questions` | Recherche pagin?e, cr?ation, mise ? jour, statistiques |
-| R?ponses officielles | `/api/v1/qa` | Recherche, publication, consultation, statistiques |
-| Signalements | `/api/v1/reports` | Signalement de Q/R |
-| Notifications | `/api/v1/notifications` | Lecture, compteur non lu, marquage lu |
-| Base documentaire | `/api/v1/kb` | Import PDF, listing, approbation, indexation |
-| Chat | `/api/v1/chat` | R?ponse sourc?e ? une question |
+| `server.port` | `8086` | Port de l'API. |
+| `spring.datasource.url` | `jdbc:postgresql://localhost:5432/db_security` | Base de données. |
+| `application.security.jwt.expiration` | `900000` | Durée du jeton d'accès, en millisecondes. |
+| `application.security.jwt.refresh-token.expiration` | `1296000000` | Durée du refresh token, en millisecondes. |
+| `spring.servlet.multipart.max-file-size` | `20MB` | Taille maximale d'un PDF. |
+| `application.kb.ocr-max-pages` | `300` | Nombre maximal de pages OCR. |
+| `application.kb.chunk-size` | `700` | Taille des segments. |
+| `application.kb.chunk-overlap` | `120` | Chevauchement des segments. |
+| `application.ai.embedding-dimensions` | `1024` | Dimension des vecteurs. |
 
-> Les endpoints sont prot?g?s par JWT et soumis aux r?les/privil?ges.
-
----
-
-## S?curit? et confidentialit?
-
-- **Authentification** : JWT + refresh token.
-- **Autorisations** : r?les `ADMIN` / `USER` et privil?ges.
-- **DLP** : contr?le c?t? saisie pour ?viter l'introduction de donn?es personnelles.
-- **Journalisation** : les audits chat ne stockent pas la question en clair (identifiant + hash).
-- **Documents** : seuls les PDF approuv?s sont expos?s ? l'assistant.
-- **Secrets** : ne pas versionner les mots de passe, cl?s JWT ou jetons.
-- **CORS** : origines explicitement configur?es.
+> La clé JWT fournie dans la configuration de développement doit être remplacée dans tout environnement partagé ou de production.
 
 ---
 
-## V?rification
+<a id="verification"></a>
+
+## 15. Vérification et tests
 
 ### Front-end
 
@@ -676,6 +834,8 @@ cd ".\chatbot-frontend"
 npm run verify
 ```
 
+Cette commande exécute la vérification TypeScript, ESLint, le build de production et le contrôle des budgets de performance.
+
 ### Back-end
 
 ```powershell
@@ -683,13 +843,51 @@ cd ".\chatbot-backend"
 mvn test
 ```
 
+La suite couvre notamment la sécurité, la détection de langue, la pertinence des Q/R, le découpage documentaire, le filtrage anti-hallucination et la recherche hybride.
+
 ---
 
-## Documentation associ?e
+<a id="documentation"></a>
 
-- Front-end : [`chatbot-frontend/README.md`](chatbot-frontend/README.md)
-- Index documentation front : [`chatbot-frontend/docs/README.md`](chatbot-frontend/docs/README.md)
-- Notifications : [`chatbot-frontend/docs/notifications.md`](chatbot-frontend/docs/notifications.md)
-- Performance : [`chatbot-frontend/docs/performance/README.md`](chatbot-frontend/docs/performance/README.md)
-- Feuille de route : [`chatbot-frontend/docs/roadmap.md`](chatbot-frontend/docs/roadmap.md)
-- Back-end : [`chatbot-backend/readme.md`](chatbot-backend/readme.md)
+## 16. Documentation associée
+
+| Document | Contenu |
+|---|---|
+| [`chatbot-frontend/README.md`](chatbot-frontend/README.md) | Documentation du front-end, captures et scripts. |
+| [`chatbot-frontend/docs/README.md`](chatbot-frontend/docs/README.md) | Index de la documentation front-end. |
+| [`chatbot-frontend/docs/notifications.md`](chatbot-frontend/docs/notifications.md) | Spécification du centre de notifications. |
+| [`chatbot-frontend/docs/roadmap.md`](chatbot-frontend/docs/roadmap.md) | Feuille de route et état d'avancement. |
+| [`chatbot-frontend/docs/performance/README.md`](chatbot-frontend/docs/performance/README.md) | Méthode et outils de performance. |
+| [`chatbot-frontend/docs/performance/budgets.md`](chatbot-frontend/docs/performance/budgets.md) | Budgets de poids et de Web Vitals. |
+| [`chatbot-backend/readme.md`](chatbot-backend/readme.md) | Documentation de l'API back-end. |
+
+---
+
+<a id="limites"></a>
+
+## 17. Limites et évolutions
+
+### Limites connues
+
+- Le corpus documentaire réel CNAS doit être intégré et calibré (qualité OCR, seuils de pertinence).
+- Les réponses officielles en arabe doivent être complétées et validées.
+- La politique de données personnelles et la liste blanche doivent être formalisées avec les métiers.
+- Le schéma est actuellement maintenu par Hibernate (`ddl-auto: update`) ; une validation stricte des migrations est prévue.
+- La génération de réponse par LLM est désactivée par défaut ; le mode extractif reste la référence.
+
+### Évolutions prévues
+
+- Industrialisation du déploiement (intégration continue, sauvegardes, supervision).
+- Enrichissement du corpus et calibration continue des seuils.
+- Renforcement de l'observabilité et des tableaux de bord d'exploitation.
+- Extension progressive des contrôles de qualité et de couverture documentaire.
+
+---
+
+<div align="center">
+
+**CNAS — Portail Agent & Guichet**
+
+Documentation de référence du monorepo.
+
+</div>
