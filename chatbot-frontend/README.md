@@ -41,117 +41,203 @@ L'interface est **bilingue français / arabe** avec prise en charge complète du
 
 ## Aperçu
 
+Captures réalisées sur les comptes de démonstration, en résolution 1440 × 900, avec des données de démonstration sans donnée personnelle.
+
 ### Connexion
 
 ![Écran de connexion](docs/screenshots/00-login.png)
 
 ### Boîte de bienvenue (premier écran uniquement)
 
-La boîte de bienvenue s'affiche uniquement lors de la première arrivée sur l'interface (saisie rapide), puis disparaît après fermeture ou changement d'écran.
+La boîte de bienvenue s'affiche uniquement lors de la première arrivée sur l'écran de saisie rapide, puis disparaît après fermeture ou changement d'écran.
 
-| Agent | Superviseur | Administrateur |
-|---|---|---|
-| ![Bienvenue - Agent](docs/screenshots/agent-quick-entry-onboarding.png) | ![Bienvenue - Superviseur](docs/screenshots/supervisor-quick-entry-onboarding.png) | ![Bienvenue - Admin](docs/screenshots/admin-quick-entry-onboarding.png) |
+**Agent**
+
+![Boîte de bienvenue — Agent](docs/screenshots/agent-quick-entry-onboarding.png)
+
+**Superviseur**
+
+![Boîte de bienvenue — Superviseur](docs/screenshots/supervisor-quick-entry-onboarding.png)
+
+**Administrateur**
+
+![Boîte de bienvenue — Administrateur](docs/screenshots/admin-quick-entry-onboarding.png)
 
 ### Agent
 
-| Accueil / Saisie rapide | Assistant CNAS (vide) |
-|---|---|
-| ![Agent - Accueil](docs/screenshots/agent-00-home.png) | ![Agent - Chatbot vide](docs/screenshots/agent-chatbot-empty.png) |
+**Accueil / Saisie rapide**
 
-| Assistant CNAS (réponse sourcée) | Assistant CNAS (hors sujet / refus) |
-|---|---|
-| ![Agent - Chatbot réponse](docs/screenshots/agent-chatbot-answer.png) | ![Agent - Chatbot refus](docs/screenshots/agent-chatbot-no-answer.png) |
+![Agent — Accueil / Saisie rapide](docs/screenshots/agent-00-home.png)
 
-| Réponses officielles | Mes saisies |
-|---|---|
-| ![Agent - Réponses officielles](docs/screenshots/agent-official-answers.png) | ![Agent - Mes saisies](docs/screenshots/agent-my-entries.png) |
+**Assistant CNAS — discussion vide**
 
-| Raccourcis | |
-|---|---|
-| ![Agent - Raccourcis](docs/screenshots/agent-shortcuts.png) | |
+![Agent — Assistant CNAS (discussion vide)](docs/screenshots/agent-chatbot-empty.png)
+
+**Assistant CNAS — réponse sourcée**
+
+![Agent — Assistant CNAS (réponse sourcée)](docs/screenshots/agent-chatbot-answer.png)
+
+**Assistant CNAS — refus en l'absence de source**
+
+![Agent — Assistant CNAS (hors sujet, refus)](docs/screenshots/agent-chatbot-no-answer.png)
+
+**Réponses officielles**
+
+![Agent — Réponses officielles](docs/screenshots/agent-official-answers.png)
+
+**Mes saisies**
+
+![Agent — Mes saisies](docs/screenshots/agent-my-entries.png)
+
+**Raccourcis**
+
+![Agent — Raccourcis](docs/screenshots/agent-shortcuts.png)
 
 ### Superviseur
 
-| Accueil / Saisie rapide | Assistant CNAS |
-|---|---|
-| ![Superviseur - Accueil](docs/screenshots/supervisor-00-home.png) | ![Superviseur - Chatbot](docs/screenshots/supervisor-chatbot-answer.png) |
+**Accueil / Saisie rapide**
 
-| Réponses officielles | Détail d'une réponse officielle |
-|---|---|
-| ![Superviseur - Réponses officielles](docs/screenshots/supervisor-official-answers.png) | ![Superviseur - Détail réponse](docs/screenshots/supervisor-official-answers-detail.png) |
+![Superviseur — Accueil / Saisie rapide](docs/screenshots/supervisor-00-home.png)
 
-| Mes saisies | Classement |
-|---|---|
-| ![Superviseur - Mes saisies](docs/screenshots/supervisor-my-entries.png) | ![Superviseur - Classement](docs/screenshots/supervisor-ranking.png) |
+**Assistant CNAS**
 
-| Classement (détail) | Pipeline |
-|---|---|
-| ![Superviseur - Classement détail](docs/screenshots/supervisor-ranking-detail.png) | ![Superviseur - Pipeline](docs/screenshots/supervisor-pipeline.png) |
+![Superviseur — Assistant CNAS](docs/screenshots/supervisor-chatbot-answer.png)
 
-| Tableau de bord | Qualité des données |
-|---|---|
-| ![Superviseur - Tableau de bord](docs/screenshots/supervisor-dashboard.png) | ![Superviseur - Qualité des données](docs/screenshots/supervisor-data-quality.png) |
+**Réponses officielles**
 
-| Raccourcis | |
-|---|---|
-| ![Superviseur - Raccourcis](docs/screenshots/supervisor-shortcuts.png) | |
+![Superviseur — Réponses officielles](docs/screenshots/supervisor-official-answers.png)
+
+**Détail d'une réponse officielle**
+
+![Superviseur — Détail d'une réponse officielle](docs/screenshots/supervisor-official-answers-detail.png)
+
+**Mes saisies**
+
+![Superviseur — Mes saisies](docs/screenshots/supervisor-my-entries.png)
+
+**Classement**
+
+![Superviseur — Classement](docs/screenshots/supervisor-ranking.png)
+
+**Classement (détail)**
+
+![Superviseur — Classement (détail)](docs/screenshots/supervisor-ranking-detail.png)
+
+**Pipeline**
+
+![Superviseur — Pipeline](docs/screenshots/supervisor-pipeline.png)
+
+**Tableau de bord**
+
+![Superviseur — Tableau de bord](docs/screenshots/supervisor-dashboard.png)
+
+**Qualité des données**
+
+![Superviseur — Qualité des données](docs/screenshots/supervisor-data-quality.png)
+
+**Raccourcis**
+
+![Superviseur — Raccourcis](docs/screenshots/supervisor-shortcuts.png)
 
 ### Administrateur
 
-| Accueil / Saisie rapide | Assistant CNAS |
-|---|---|
-| ![Admin - Accueil](docs/screenshots/admin-00-home.png) | ![Admin - Chatbot](docs/screenshots/admin-chatbot-answer.png) |
+**Accueil / Saisie rapide**
 
-| Réponses officielles | Détail d'une réponse officielle |
-|---|---|
-| ![Admin - Réponses officielles](docs/screenshots/admin-official-answers.png) | ![Admin - Détail réponse](docs/screenshots/admin-official-answers-detail.png) |
+![Administrateur — Accueil / Saisie rapide](docs/screenshots/admin-00-home.png)
 
-| Mes saisies | Classement |
-|---|---|
-| ![Admin - Mes saisies](docs/screenshots/admin-my-entries.png) | ![Admin - Classement](docs/screenshots/admin-ranking.png) |
+**Assistant CNAS**
 
-| Classement (détail) | Pipeline |
-|---|---|
-| ![Admin - Classement détail](docs/screenshots/admin-ranking-detail.png) | ![Admin - Pipeline](docs/screenshots/admin-pipeline.png) |
+![Administrateur — Assistant CNAS](docs/screenshots/admin-chatbot-answer.png)
 
-| Tableau de bord | Qualité des données |
-|---|---|
-| ![Admin - Tableau de bord](docs/screenshots/admin-dashboard.png) | ![Admin - Qualité des données](docs/screenshots/admin-data-quality.png) |
+**Réponses officielles**
 
-| Import | Notifications |
-|---|---|
-| ![Admin - Import](docs/screenshots/admin-import.png) | ![Admin - Notifications](docs/screenshots/admin-notifications.png) |
+![Administrateur — Réponses officielles](docs/screenshots/admin-official-answers.png)
 
-| Raccourcis | |
-|---|---|
-| ![Admin - Raccourcis](docs/screenshots/admin-shortcuts.png) | |
+**Détail d'une réponse officielle**
 
-#### Administration — Paramétrage
+![Administrateur — Détail d'une réponse officielle](docs/screenshots/admin-official-answers-detail.png)
 
-| Formulaires | Utilisateurs |
-|---|---|
-| ![Admin - Formulaires](docs/screenshots/admin-admin-tab-forms.png) | ![Admin - Utilisateurs](docs/screenshots/admin-admin-tab-users.png) |
+**Mes saisies**
 
-| Ajout d'un utilisateur | Catégories |
-|---|---|
-| ![Admin - Ajout utilisateur](docs/screenshots/admin-users-add-dialog.png) | ![Admin - Catégories](docs/screenshots/admin-admin-tab-categories.png) |
+![Administrateur — Mes saisies](docs/screenshots/admin-my-entries.png)
 
-| Documents PDF | Statuts |
-|---|---|
-| ![Admin - Documents PDF](docs/screenshots/admin-admin-tab-documents.png) | ![Admin - Statuts](docs/screenshots/admin-admin-tab-workflow.png) |
+**Classement**
 
-| Confidentialité (DLP) | Seuils |
-|---|---|
-| ![Admin - DLP](docs/screenshots/admin-admin-tab-dlp.png) | ![Admin - Seuils](docs/screenshots/admin-admin-tab-thresholds.png) |
+![Administrateur — Classement](docs/screenshots/admin-ranking.png)
 
-| Tableau de bord (paramètres) | Raccourcis (paramètres) |
-|---|---|
-| ![Admin - Dashboard param.](docs/screenshots/admin-admin-tab-dashboard.png) | ![Admin - Raccourcis param.](docs/screenshots/admin-admin-tab-shortcuts.png) |
+**Classement (détail)**
 
-| Import / Export | |
-|---|---|
-| ![Admin - Config](docs/screenshots/admin-admin-tab-config.png) | |
+![Administrateur — Classement (détail)](docs/screenshots/admin-ranking-detail.png)
+
+**Pipeline**
+
+![Administrateur — Pipeline](docs/screenshots/admin-pipeline.png)
+
+**Tableau de bord**
+
+![Administrateur — Tableau de bord](docs/screenshots/admin-dashboard.png)
+
+**Qualité des données**
+
+![Administrateur — Qualité des données](docs/screenshots/admin-data-quality.png)
+
+**Import**
+
+![Administrateur — Import](docs/screenshots/admin-import.png)
+
+**Notifications**
+
+![Administrateur — Notifications](docs/screenshots/admin-notifications.png)
+
+**Raccourcis**
+
+![Administrateur — Raccourcis](docs/screenshots/admin-shortcuts.png)
+
+### Administration — Paramétrage
+
+**Formulaires**
+
+![Administrateur — Formulaires](docs/screenshots/admin-admin-tab-forms.png)
+
+**Utilisateurs**
+
+![Administrateur — Utilisateurs](docs/screenshots/admin-admin-tab-users.png)
+
+**Ajout d'un utilisateur**
+
+![Administrateur — Ajout d'un utilisateur](docs/screenshots/admin-users-add-dialog.png)
+
+**Catégories**
+
+![Administrateur — Catégories](docs/screenshots/admin-admin-tab-categories.png)
+
+**Documents PDF**
+
+![Administrateur — Documents PDF](docs/screenshots/admin-admin-tab-documents.png)
+
+**Statuts**
+
+![Administrateur — Statuts](docs/screenshots/admin-admin-tab-workflow.png)
+
+**Confidentialité (DLP)**
+
+![Administrateur — Confidentialité (DLP)](docs/screenshots/admin-admin-tab-dlp.png)
+
+**Seuils**
+
+![Administrateur — Seuils](docs/screenshots/admin-admin-tab-thresholds.png)
+
+**Tableau de bord (paramètres)**
+
+![Administrateur — Tableau de bord (paramètres)](docs/screenshots/admin-admin-tab-dashboard.png)
+
+**Raccourcis (paramètres)**
+
+![Administrateur — Raccourcis (paramètres)](docs/screenshots/admin-admin-tab-shortcuts.png)
+
+**Import / Export**
+
+![Administrateur — Import / Export](docs/screenshots/admin-admin-tab-config.png)
 
 ---
 

@@ -1,5 +1,5 @@
 /* ============================================================
-   Question/Answer pairs API (replaces Supabase `qa_pairs`).
+   Question/Answer pairs API (`qa_pairs`).
 
    Reads go through the shared cache (instant navigation); every
    write invalidates it so the UI never shows stale rows.

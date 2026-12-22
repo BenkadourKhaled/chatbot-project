@@ -1,7 +1,6 @@
 /* ============================================================
    Auth, Roles & Access Control
-   Client-side demo authentication (test accounts) + role matrix.
-   Swap `authenticate` for Supabase Auth later without touching UI.
+   Authentication is delegated to the Spring Boot API (`/api/v1/auth`).
    ============================================================ */
 
 export type Role = 'agent' | 'supervisor' | 'admin';

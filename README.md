@@ -882,6 +882,7 @@ La suite couvre notamment la sécurité, la détection de langue, la pertinence 
 - La politique de données personnelles et la liste blanche doivent être formalisées avec les métiers.
 - Le schéma est actuellement maintenu par Hibernate (`ddl-auto: update`) ; une validation stricte des migrations est prévue.
 - La génération de réponse par LLM est désactivée par défaut ; le mode extractif reste la référence.
+- La spécification OpenAPI (`springdoc-openapi` 2.2.0) est incompatible avec Spring Boot 4 : `/v3/api-docs` répond `500` (`NoSuchMethodError`). Les endpoints restent documentés dans ce README et dans les contrôleurs.
 
 ### Évolutions prévues
 

@@ -6,7 +6,7 @@ sur **ses** saisies et sur la qualité des données, sans quitter son écran.
 - Front : `src/features/notifications/NotificationBell.tsx`,
   `src/lib/api/notifications.ts` (montée dans `src/components/Header.tsx`).
 - Back : `Notification` / `NotificationRepository` / `NotificationService`
-  (+impl) / `NotificationController`, paquetage `fr.mossaab.security`.
+  (+impl) / `NotificationController`, paquetage `dz.benkadourkhaled.security`.
 
 ---
 

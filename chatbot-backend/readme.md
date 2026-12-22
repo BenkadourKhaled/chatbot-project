@@ -1,4 +1,4 @@
-# CNAS — API Back-End (Sécurité & Gestion)
+# CNAS — API Back-End (Portail Agent & Guichet)
 
 API REST Spring Boot assurant l'authentification, la gestion des utilisateurs et référentiels, et les services métier du portail agent/guichet CNAS : questions, réponses officielles, notifications, base documentaire et assistant de réponse sourcée.
 
@@ -42,9 +42,18 @@ La configuration principale se trouve dans `src/main/resources/application.yml`.
 
 Variables d'environnement utiles :
 
-| Variable | Description |
-|---|---|
-| `POSTGRES_PASSWORD` | Mot de passe PostgreSQL (requis) |
+| Variable | Valeur par défaut | Description |
+|---|---|---|
+| `POSTGRES_PASSWORD` | *(requis)* | Mot de passe PostgreSQL |
+| `KB_STORAGE_DIR` | `target/kb-documents` | Répertoire de stockage des PDF importés |
+| `KB_TESSDATA_DIR` | `tessdata` | Répertoire des données linguistiques Tesseract |
+| `KB_OCR_ENABLED` | `true` | Active l'OCR des PDF sans couche texte |
+| `KB_OCR_LANGUAGES` | `fra+ara` | Langues OCR Tesseract |
+| `KB_EMBEDDING_ENABLED` | `true` | Active le calcul des embeddings à l'indexation |
+| `OLLAMA_BASE_URL` | `http://localhost:11434` | URL du service Ollama |
+| `OLLAMA_EMBEDDING_MODEL` | `bge-m3` | Modèle d'embedding (vecteurs 1024 dimensions) |
+| `AI_CHAT_ENABLED` | `false` | Active la reformulation par LLM (mode `LLM`, optionnel) |
+| `OLLAMA_CHAT_MODEL` | `llama3.2:1b` | Modèle de chat Ollama lorsque `AI_CHAT_ENABLED=true` |
 
 Exemple (PowerShell) :
 
@@ -80,11 +89,12 @@ L'API est disponible sur `http://localhost:8086`.
 
 ## Documentation API
 
-La documentation OpenAPI/Swagger (si activée dans l'environnement) est exposée par SpringDoc :
+La configuration OpenAPI est définie dans `config/OpenAPIConfiguration.java` (SpringDoc). Une fois l'API démarrée :
 
-```text
-http://localhost:8086/swagger-ui.html
-```
+- Swagger UI : `http://localhost:8086/swagger-ui.html`
+- Spécification OpenAPI : `http://localhost:8086/v3/api-docs`
+
+> Remarque : `springdoc-openapi` 2.2.0 n'est pas compatible avec Spring Framework 7 / Spring Boot 4 (`NoSuchMethodError` sur `ControllerAdviceBean`) ; `/v3/api-docs` peut répondre `500`. Dans ce cas, les tableaux d'endpoints ci-dessous et les contrôleurs du paquet `controller` font référence.
 
 ## Endpoints principaux
 

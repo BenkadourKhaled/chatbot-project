@@ -2,8 +2,7 @@
    API domain types.
 
    These mirror the Spring Boot REST contract exactly (snake_case),
-   which itself mirrors the previous Supabase schema, so no UI code
-   needs to change when swapping the data source.
+   so no UI code needs to change when the API contract evolves.
    ============================================================ */
 
 export type Question = {

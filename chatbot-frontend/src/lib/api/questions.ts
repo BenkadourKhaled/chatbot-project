@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Collected questions API (replaces Supabase `questions`).
+   CNAS — Collected questions API (`questions`).
 
    Reads go through the shared cache (instant navigation); every
    write invalidates it so the UI never shows stale rows.

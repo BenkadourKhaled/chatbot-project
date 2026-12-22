@@ -1,10 +1,9 @@
 /* ============================================================
    CNAS — Official answers (published Q/R) data access + mapping.
 
-   The brief specifies a `QaPublished` contract served by
-   GET /api/qa[...]. This project has no HTTP layer; it reads
-   Supabase directly. `QaPublished` is the shared, UI-facing type and
-   these functions are the single access point.
+   `QaPublished` is the shared, UI-facing type served by the
+   back-end API (`/api/v1/qa`); these functions are the single access
+   point.
 
    Only rows with status = 'published' are ever returned.
    ============================================================ */
