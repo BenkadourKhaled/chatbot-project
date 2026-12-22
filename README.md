@@ -210,6 +210,12 @@ Les permissions sont appliquées à deux niveaux :
 
 ### 5.1 Vue d'ensemble
 
+![Architecture du Portail Agent & Guichet CNAS — front-end React, API Spring Boot, PostgreSQL/pgvector, Ollama](architecture_portail_agent_guichet_cnas.png)
+
+Synthèse : le front-end React (FR/AR) communique en **REST + JWT** avec l'API Spring Boot (port `8086`), sécurisée par Spring Security. L'API s'appuie sur **PostgreSQL + pgvector** (données métier, vecteurs, plein texte), sur **Ollama** pour les embeddings `bge-m3` et, de manière optionnelle, sur un **LLM** pour la reformulation.
+
+Le schéma détaillé des composants est présenté ci-dessous.
+
 ```mermaid
 flowchart TB
     subgraph CLIENT["Poste utilisateur"]
