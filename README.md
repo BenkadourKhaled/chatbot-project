@@ -1,80 +1,80 @@
-<<<<<<< HEAD
 <div align="center">
 
-# CNAS — Portail Agent & Guichet
+# CNAS ? Portail Agent & Guichet
 
-**Solution interne de gestion des questions usagers, des réponses officielles et d'assistance documentaire sourcée.**
+**Solution interne de gestion des questions usagers, des r?ponses officielles et d'assistance documentaire sourc?e (RAG).**
 
-`Front-end React/TypeScript` · `Back-end Spring Boot` · `PostgreSQL` · `FR / AR`
+`Front-end React/TypeScript` ? `Back-end Spring Boot` ? `PostgreSQL + pgvector` ? `RAG` ? `FR / AR`
 
 </div>
 
 ---
 
-## Table des matières
+## Table des mati?res
 
-- [Présentation](#présentation)
-- [Aperçu de la solution](#aperçu-de-la-solution)
-- [Fonctionnalités](#fonctionnalités)
-- [Rôles et accès](#rôles-et-accès)
-- [Parcours utilisateur](#parcours-utilisateur)
-- [Assistant documentaire (RAG)](#assistant-documentaire-rag)
-- [Architecture](#architecture)
+- [Pr?sentation](#pr?sentation)
+- [Aper?u de la solution](#aper?u-de-la-solution)
+- [Fonctionnalit?s](#fonctionnalit?s)
+- [R?les et acc?s](#r?les-et-acc?s)
+- [Architecture d?taill?e](#architecture-d?taill?e)
+- [Base de donn?es PostgreSQL + pgvector](#base-de-donn?es-postgresql--pgvector)
+- [RAG ? Retrieval-Augmented Generation](#rag--retrieval-augmented-generation)
+- [BPMN ? Processus fonctionnels fondamentaux](#bpmn--processus-fonctionnels-fondamentaux)
 - [Stack technique](#stack-technique)
-- [Structure du dépôt](#structure-du-dépôt)
-- [Installation et démarrage](#installation-et-démarrage)
+- [Structure du d?p?t](#structure-du-d?p?t)
+- [Installation et d?marrage](#installation-et-d?marrage)
 - [Configuration](#configuration)
 - [API back-end (vue d'ensemble)](#api-back-end-vue-densemble)
-- [Sécurité et confidentialité](#sécurité-et-confidentialité)
-- [Vérification](#vérification)
-- [Documentation associée](#documentation-associée)
+- [S?curit? et confidentialit?](#s?curit?-et-confidentialit?)
+- [V?rification](#v?rification)
+- [Documentation associ?e](#documentation-associ?e)
 
 ---
 
-## Présentation
+## Pr?sentation
 
-Le **Portail Agent & Guichet CNAS** centralise le traitement des questions posées par les usagers au guichet. La solution permet de :
+Le **Portail Agent & Guichet CNAS** centralise le traitement des questions pos?es par les usagers au guichet. La solution permet de :
 
-- enregistrer les questions de manière structurée ;
-- consulter et publier des réponses officielles validées ;
-- répondre aux agents via un assistant documentaire fondé sur des sources officielles ;
-- suivre la qualité, le classement et le cycle de validation des questions ;
-- administrer les utilisateurs, les catégories, les documents PDF et les paramètres de la plateforme.
+- enregistrer les questions de mani?re structur?e ;
+- consulter et publier des r?ponses officielles valid?es ;
+- r?pondre aux agents via un assistant documentaire fond? sur des sources officielles (RAG) ;
+- suivre la qualit?, le classement et le cycle de validation des questions ;
+- administrer les utilisateurs, les cat?gories, les documents PDF et les param?tres de la plateforme.
 
-La solution est composée de deux applications :
+La solution est compos?e de deux applications :
 
-| Composant | Dossier | Rôle |
+| Composant | Dossier | R?le |
 |---|---|---|
 | **Front-end** | `chatbot-frontend/` | Interface web (agent, superviseur, administrateur), bilingue FR/AR. |
-| **Back-end** | `chatbot-backend/` | API REST sécurisée, logique métier, base documentaire, chat sourcé. |
+| **Back-end** | `chatbot-backend/` | API REST s?curis?e, logique m?tier, ingestion documentaire, recherche vectorielle, chat sourc?. |
 
 ---
 
-## Aperçu de la solution
+## Aper?u de la solution
 
 ### Connexion
 
-![Écran de connexion](chatbot-frontend/docs/screenshots/00-login.png)
+![?cran de connexion](chatbot-frontend/docs/screenshots/00-login.png)
 
 ### Accueil / Saisie rapide
 
 ![Accueil agent](chatbot-frontend/docs/screenshots/agent-00-home.png)
 
-### Assistant CNAS (réponse sourcée)
+### Assistant CNAS (r?ponse sourc?e)
 
-![Assistant CNAS - réponse](chatbot-frontend/docs/screenshots/agent-chatbot-answer.png)
+![Assistant CNAS - r?ponse](chatbot-frontend/docs/screenshots/agent-chatbot-answer.png)
 
 ### Assistant CNAS (refus sans source officielle)
 
 ![Assistant CNAS - refus](chatbot-frontend/docs/screenshots/agent-chatbot-no-answer.png)
 
-### Réponses officielles
+### R?ponses officielles
 
-![Réponses officielles](chatbot-frontend/docs/screenshots/admin-official-answers.png)
+![R?ponses officielles](chatbot-frontend/docs/screenshots/admin-official-answers.png)
 
-### Détail d'une réponse officielle
+### D?tail d'une r?ponse officielle
 
-![Détail réponse officielle](chatbot-frontend/docs/screenshots/admin-official-answers-detail.png)
+![D?tail r?ponse officielle](chatbot-frontend/docs/screenshots/admin-official-answers-detail.png)
 
 ### Tableau de bord
 
@@ -88,221 +88,417 @@ La solution est composée de deux applications :
 
 ![Pipeline](chatbot-frontend/docs/screenshots/admin-pipeline.png)
 
-### Qualité des données
+### Qualit? des donn?es
 
-![Qualité des données](chatbot-frontend/docs/screenshots/admin-data-quality.png)
+![Qualit? des donn?es](chatbot-frontend/docs/screenshots/admin-data-quality.png)
 
-### Administration — Documents PDF
+### Administration ? Documents PDF
 
 ![Administration documents PDF](chatbot-frontend/docs/screenshots/admin-admin-tab-documents.png)
 
-### Administration — Utilisateurs
+### Administration ? Utilisateurs
 
 ![Administration utilisateurs](chatbot-frontend/docs/screenshots/admin-admin-tab-users.png)
 
 ---
 
-## Fonctionnalités
+## Fonctionnalit?s
 
 ### 1. Authentification et gestion de session
-
 - Connexion par email/mot de passe.
-- Authentification JWT (jeton d'accès + refresh token).
-- Session sécurisée côté API (cookies HTTP-only pris en charge).
-- Déconnexion et renouvellement de jeton.
-- Contrôle d'accès par rôle.
+- Authentification JWT (jeton d'acc?s + refresh token).
+- Session s?curis?e c?t? API (cookies HTTP-only pris en charge).
+- D?connexion et renouvellement de jeton.
+- Contr?le d'acc?s par r?le.
 
 ### 2. Saisie rapide des questions
+- Enregistrement structur? des questions pos?es au guichet.
+- Champs m?tier configurables (formulaires).
+- Cat?gorisation des questions.
+- Contr?le DLP c?t? saisie : blocage des donn?es personnelles (NIR, num?ro de s?curit? sociale, coordonn?es personnelles, etc.).
+- Suggestions/raccourcis pour acc?l?rer la saisie.
 
-- Enregistrement structuré des questions posées au guichet.
-- Champs métier configurables (formulaires).
-- Catégorisation des questions.
-- Contrôle DLP côté saisie : blocage des données personnelles (NIR, numéro de sécurité sociale, coordonnées personnelles, etc.).
-- Suggestions/raccourcis pour accélérer la saisie.
-
-### 3. Réponses officielles (Q/R)
-
-- Consultation des réponses officielles publiées.
+### 3. R?ponses officielles (Q/R)
+- Consultation des r?ponses officielles publi?es.
 - Recherche et filtrage.
-- Vue détaillée d'une réponse officielle.
+- Vue d?taill?e d'une r?ponse officielle.
 - Gestion du cycle de publication (brouillon/publication selon workflow).
-- Traçabilité des réponses (référence, catégorie, métadonnées).
+- Tra?abilit? des r?ponses (r?f?rence, cat?gorie, m?tadonn?es).
 
 ### 4. Assistant CNAS (chatbot documentaire)
-
-- Interface de question/réponse intégrée au portail.
-- Réponses basées **uniquement** sur des sources officielles :
-  - réponses officielles (Q/R) publiées ;
-  - extraits de documents PDF approuvés.
-- Citation des sources dans la réponse.
-- Modes de réponse explicites :
-  - `OFFICIAL_QA` : réponse issue d'une Q/R officielle ;
-  - `EXTRACTIVE` : réponse extraite de documents approuvés ;
-  - `NO_ANSWER` : refus explicite quand aucune source officielle ne permet de répondre.
-- Protection anti-hallucination : pas de réponse inventée sans source.
-- Réponse en français/arabe selon le contexte.
+- Interface de question/r?ponse int?gr?e au portail.
+- R?ponses bas?es **uniquement** sur des sources officielles :
+  - r?ponses officielles (Q/R) publi?es ;
+  - extraits de documents PDF approuv?s.
+- Citation des sources dans la r?ponse.
+- Modes de r?ponse explicites :
+  - `OFFICIAL_QA` : r?ponse issue d'une Q/R officielle ;
+  - `EXTRACTIVE` : r?ponse extraite de documents approuv?s ;
+  - `NO_ANSWER` : refus explicite quand aucune source officielle ne permet de r?pondre.
+- Protection anti-hallucination : pas de r?ponse invent?e sans source.
+- R?ponse en fran?ais/arabe selon le contexte.
 
 ### 5. Base documentaire PDF (administration)
-
 - Import de documents PDF par l'administrateur.
 - Extraction du texte.
-- OCR pour les documents scannés (Tesseract/Tess4J, données `tessdata`).
-- Découpage (chunking) et indexation.
-- Indexation vectorielle (pgvector) pour la recherche sémantique.
-- Workflow d'approbation : seuls les documents approuvés peuvent être utilisés par l'assistant.
-- Réindexation / gestion du cycle d'ingestion.
+- OCR pour les documents scann?s (Tesseract/Tess4J, donn?es `tessdata`).
+- D?coupage (chunking) et indexation.
+- Indexation vectorielle (pgvector) pour la recherche s?mantique.
+- Workflow d'approbation : seuls les documents approuv?s peuvent ?tre utilis?s par l'assistant.
+- R?indexation / gestion du cycle d'ingestion.
 
 ### 6. Classement et traitement des questions
-
-- Classement des questions (volume, priorité, regroupement).
-- Vue détaillée pour analyse.
-- Conversion/regroupement vers des réponses officielles selon le processus métier.
+- Classement des questions (volume, priorit?, regroupement).
+- Vue d?taill?e pour analyse.
+- Conversion/regroupement vers des r?ponses officielles selon le processus m?tier.
 - Suivi des questions non couvertes.
 
 ### 7. Pipeline de validation
-
 - Visualisation du flux de traitement des questions.
-- Suivi des étapes jusqu'à la publication.
+- Suivi des ?tapes jusqu'? la publication.
 - Vue de pilotage pour les superviseurs/administrateurs.
 
 ### 8. Tableau de bord
+- Indicateurs de suivi (volumes, ?tats, activit?).
+- Vue de synth?se pour le pilotage op?rationnel.
 
-- Indicateurs de suivi (volumes, états, activité).
-- Vue de synthèse pour le pilotage opérationnel.
-
-### 9. Qualité des données
-
-- Contrôles de complétude et cohérence.
-- Détection des questions à corriger (catégorie manquante, formulation incomplète, etc.).
-- Aide à la mise en conformité des données.
+### 9. Qualit? des donn?es
+- Contr?les de compl?tude et coh?rence.
+- D?tection des questions ? corriger (cat?gorie manquante, formulation incompl?te, etc.).
+- Aide ? la mise en conformit? des donn?es.
 
 ### 10. Mes saisies
-
 - Consultation des questions saisies par l'utilisateur.
-- Suivi de l'état de traitement.
+- Suivi de l'?tat de traitement.
 
 ### 11. Notifications
-
 - Centre de notifications in-app.
-- Notifications liées aux événements métier (nouvelle question, changement de statut, publication, qualité).
+- Notifications li?es aux ?v?nements m?tier (nouvelle question, changement de statut, publication, qualit?).
 - Marquage lu / gestion du flux.
 
 ### 12. Administration
-
-- **Utilisateurs** : création, modification, activation/désactivation, rôle, réinitialisation de mot de passe.
-- **Catégories** : gestion du référentiel.
+- **Utilisateurs** : cr?ation, modification, activation/d?sactivation, r?le, r?initialisation de mot de passe.
+- **Cat?gories** : gestion du r?f?rentiel.
 - **Documents PDF** : import, consultation, approbation, indexation.
 - **Formulaires** : configuration des champs.
-- **Statuts / workflow** : paramétrage du cycle de traitement.
-- **DLP** : règles de confidentialité.
-- **Seuils** : paramètres de pilotage.
-- **Import / Export** : opérations de configuration.
+- **Statuts / workflow** : param?trage du cycle de traitement.
+- **DLP** : r?gles de confidentialit?.
+- **Seuils** : param?tres de pilotage.
+- **Import / Export** : op?rations de configuration.
 
 ### 13. Internationalisation
-
-- Interface bilingue **français / arabe**.
+- Interface bilingue **fran?ais / arabe**.
 - Bascule de langue.
 - Support RTL pour l'arabe.
-- Libellés et contenus d'interface adaptés aux deux langues.
+- Libell?s et contenus d'interface adapt?s aux deux langues.
 
 ---
 
-## Rôles et accès
+## R?les et acc?s
 
-| Rôle | Accès principal |
+| R?le | Acc?s principal |
 |---|---|
-| **Agent** | Saisie rapide, assistant CNAS, réponses officielles, mes saisies, raccourcis. |
-| **Superviseur** | Accès agent + classement, pipeline, tableau de bord, qualité des données. |
-| **Administrateur** | Accès complet + import, administration, utilisateurs, catégories, documents PDF, paramètres. |
+| **Agent** | Saisie rapide, assistant CNAS, r?ponses officielles, mes saisies, raccourcis. |
+| **Superviseur** | Acc?s agent + classement, pipeline, tableau de bord, qualit? des donn?es. |
+| **Administrateur** | Acc?s complet + import, administration, utilisateurs, cat?gories, documents PDF, param?tres. |
 
-Les autorisations sont appliquées côté front (navigation) et côté back-end (rôles/privilèges sur les endpoints).
-
----
-
-## Parcours utilisateur
-
-### Agent
-
-1. Se connecter au portail.
-2. Saisir une question usager (saisie rapide).
-3. Consulter les réponses officielles.
-4. Utiliser l'assistant CNAS pour obtenir une réponse sourcée.
-5. Suivre ses saisies.
-
-### Superviseur
-
-1. Suivre les indicateurs (tableau de bord).
-2. Contrôler la qualité des données.
-3. Classer/regrouper les questions.
-4. Suivre le pipeline jusqu'à la publication.
-
-### Administrateur
-
-1. Gérer les utilisateurs et les catégories.
-2. Importer et approuver les documents PDF.
-3. Paramétrer les formulaires, règles DLP et seuils.
-4. Superviser les traitements et la qualité.
+Les autorisations sont appliqu?es c?t? front (navigation) et c?t? back-end (r?les/privil?ges sur les endpoints).
 
 ---
 
-## Assistant documentaire (RAG)
+## Architecture d?taill?e
 
-L'assistant CNAS est conçu pour répondre de manière fiable et traçable.
-
-### Principes
-
-- **Source obligatoire** : une réponse n'est fournie que si une source officielle correspond.
-- **Sources citées** : les réponses affichent leurs références.
-- **Pas d'invention** : en absence de source, l'assistant retourne un refus explicite.
-- **Périmètre contrôlé** : seuls les documents approuvés et les Q/R publiées sont utilisés.
-
-### Chaîne de traitement
-
-1. Réception de la question utilisateur.
-2. Détection/résolution de la langue.
-3. Recherche de réponses officielles pertinentes (Q/R).
-4. Recherche d'extraits documentaires pertinents (PDF approuvés indexés).
-5. Composition de la réponse avec sources.
-6. Retour du mode de réponse (`OFFICIAL_QA`, `EXTRACTIVE`, `NO_ANSWER`).
-
-### Ingestion documentaire
-
-1. Import PDF (admin).
-2. Extraction texte / OCR si nécessaire.
-3. Découpage en segments.
-4. Génération d'embeddings.
-5. Indexation en base (pgvector).
-6. Approbation avant exposition au chatbot.
-
----
-
-## Architecture
+### Vue d'ensemble
 
 ```text
-[Navigateur]
-    |
-    |  HTTP/JSON (JWT)
-    v
-[Front-end React/Vite]  ---->  [Back-end Spring Boot API]
-  chatbot-frontend/                         chatbot-backend/
-                                         |
-                                         +--> PostgreSQL (métier + auth + notifications)
-                                         +--> pgvector (indexation documentaire)
-                                         +--> Tesseract/OCR (extraction PDF scannés)
-                                         +--> Service d'embeddings (Ollama, selon configuration)
+???????????????????????????????????????????????????????????????????????????????
+?                              UTILISATEURS                                   ?
+?                  Agent  ?  Superviseur  ?  Administrateur                    ?
+???????????????????????????????????????????????????????????????????????????????
+                                ? HTTPS (navigateur)
+                                ?
+???????????????????????????????????????????????????????????????????????????????
+? FRONT-END  (chatbot-frontend)                                               ?
+? React 18 + TypeScript + Vite + Tailwind                                    ?
+? ??????????????? ???????????????? ???????????????? ????????????????????????? ?
+? ? Auth / JWT  ? ? Saisie & Q/R ? ? Admin / DLP  ? ? Assistant CNAS (chat) ? ?
+? ??????????????? ???????????????? ???????????????? ????????????????????????? ?
+?        ???????????????????????????????????????????????????????              ?
+?                         Client API typ? (fetch + JWT)                      ?
+???????????????????????????????????????????????????????????????????????????????
+                                ? REST JSON /api/v1 (JWT Bearer + cookie)
+                                ?
+???????????????????????????????????????????????????????????????????????????????
+? BACK-END  (chatbot-backend)                                                 ?
+? Spring Boot 4 ? Spring Security 7 ? Java 17                                 ?
+?                                                                             ?
+?  ????????????????  ??????????????????  ????????????????  ????????????????  ?
+?  ? S?curit?     ?  ? M?tier         ?  ? Ingestion KB ?  ? Chat / RAG   ?  ?
+?  ? JWT, RBAC,   ?  ? Questions, Q/R ?  ? PDF, OCR,    ?  ? Retrieval,   ?  ?
+?  ? refresh,     ?  ? Cat?gories,    ?  ? chunking,    ?  ? garde-fous,  ?  ?
+?  ? CORS         ?  ? Notifs, Admin  ?  ? embeddings   ?  ? citations    ?  ?
+?  ????????????????  ??????????????????  ????????????????  ????????????????  ?
+?         ????????????????????????????????????????????????????????           ?
+?                            Spring Data JPA / JDBC                           ?
+???????????????????????????????????????????????????????????????????????????????
+               ?                              ?                  ?
+               ?                              ?                  ?
+????????????????????????????    ????????????????????????  ????????????????????
+? PostgreSQL               ?    ? pgvector (extension) ?  ? Ollama (local)   ?
+? Donn?es m?tier :         ?    ? Indexation vectorielle?  ? Mod?le embeddings?
+? users, roles, questions, ?    ? des chunks PDF       ?  ? (nomic-embed-*)  ?
+? qa_pairs, categories,    ?    ? Similarit? cosinus   ?  ?                  ?
+? notifications, kb_docs   ?    ? (recherche s?mantique)?  ?                  ?
+????????????????????????????    ????????????????????????  ????????????????????
 ```
 
-### Responsabilités
+### Couches back-end
 
-- **Front-end** : interface, validation de saisie, expérience utilisateur, affichage des sources.
-- **Back-end** : sécurité, règles métier, persistance, recherche, ingestion documentaire, composition des réponses.
+| Couche | Responsabilit? | Exemples |
+|---|---|---|
+| **Controller (API REST)** | Exposition des endpoints `/api/v1/*`, validation d'entr?e, codes HTTP. | `ChatController`, `QaController`, `KbDocumentController` |
+| **Security** | Authentification JWT, filtres, RBAC, CORS, gestion refresh token. | `JwtAuthenticationFilter`, `SecurityConfiguration` |
+| **Service (m?tier)** | R?gles m?tier, orchestration RAG, ingestion, notifications. | `ChatServiceImpl`, `RetrievalServiceImpl`, `KbIngestionServiceImpl` |
+| **Repository / Data** | Acc?s PostgreSQL (JPA + requ?tes natives pour pgvector/recherche). | `QaPairRepository`, `KbChunkRepository` |
+| **Base de donn?es** | Persistance relationnelle + vecteurs. | PostgreSQL + extension `pgvector` |
+
+### Flux principaux
+
+1. **Authentification** : le front envoie les identifiants ? le back valide et ?met un JWT (et refresh token) ? le front appelle l'API avec le jeton.
+2. **Saisie question** : l'agent enregistre une question ? contr?le DLP ? stockage en base ? notification superviseur/admin.
+3. **Publication Q/R** : superviseur/admin cr?e ou valide une r?ponse officielle ? statut publi? ? disponible pour la recherche et le chatbot.
+4. **Ingestion PDF** : admin importe un PDF ? extraction texte/OCR ? d?coupage ? embeddings ? stockage vecteurs ? approbation ? expos? au RAG.
+5. **Question chatbot** : utilisateur pose une question ? recherche Q/R + recherche vectorielle documents approuv?s ? composition de r?ponse sourc?e ou refus.
+
+---
+
+## Base de donn?es PostgreSQL + pgvector
+
+### R?le de PostgreSQL
+
+PostgreSQL est le socle de persistance unique de la solution. Il stocke :
+
+- les comptes, r?les/privil?ges et jetons de rafra?chissement ;
+- les questions usagers et leur statut ;
+- les r?ponses officielles (Q/R) publi?es/brouillons ;
+- les cat?gories et r?f?rentiels ;
+- les notifications ;
+- les m?tadonn?es des documents PDF (`kb_documents`) ;
+- les segments de texte extraits (`kb_chunks`) et leurs embeddings.
+
+### R?le de pgvector
+
+**pgvector** est une extension PostgreSQL qui ajoute le type `vector` et des op?rateurs de similarit?. Elle permet de stocker les embeddings (vecteurs num?riques) directement dans PostgreSQL et d'effectuer des recherches de similarit? sans base vectorielle s?par?e.
+
+**Pourquoi pgvector ici :**
+
+- une seule base ? exploiter (m?tier + vecteurs) ;
+- coh?rence transactionnelle avec les donn?es m?tier ;
+- filtrage SQL natif (ex. ne chercher que les chunks de documents **approuv?s**) ;
+- d?ploiement simple en environnement local/on-premise.
+
+### Mod?le de donn?es (vue logique)
+
+```text
+users / roles / privileges / refresh_tokens
+   ?
+   ??? questions (saisies usager, statut, cat?gorie, owner)
+   ?
+   ??? qa_pairs (r?ponses officielles, publi?e/brouillon, FR/AR, sources)
+   ?
+   ??? notifications (destinataire, type, ref, lu/non lu)
+   ?
+   ??? categories
+   ?
+   ??? kb_documents (PDF import?, statut ingestion, approbation)
+          ?
+          ??? kb_chunks (texte extrait, page, index, embedding vector)
+```
+
+### Donn?es vectorielles (RAG)
+
+| Table | Contenu | R?le |
+|---|---|---|
+| `kb_documents` | M?tadonn?es du PDF (nom, hash, statut, approbation, langue, etc.) | Gouvernance du document. Un document non approuv? n'est jamais utilis? par le chat. |
+| `kb_chunks` | Segments de texte + num?ro de page + embedding (`vector`) | Unit? de recherche s?mantique. |
+
+**Principe de recherche :**
+
+- la question utilisateur est transform?e en embedding ;
+- PostgreSQL/pgvector calcule la similarit? (distance cosinus / produit scalaire selon requ?te) avec les embeddings des chunks ;
+- la requ?te filtre sur les documents approuv?s ;
+- les meilleurs extraits sont renvoy?s au service de r?ponse, avec leurs m?tadonn?es (document, page).
+
+### Migrations
+
+Les migrations SQL sont versionn?es via **Flyway** (`chatbot-backend/src/main/resources/db/migration/`), notamment :
+
+- `V2__gin_trgm_search.sql` : recherche textuelle (trigrammes)
+- `V3__kb_documents_chunks.sql` : tables base documentaire
+- `V4__kb_hybrid_search.sql` : recherche hybride (texte + vecteur)
+- `V5__qa_official_answer_ar.sql` : r?ponse officielle arabe
+
+---
+
+## RAG ? Retrieval-Augmented Generation
+
+### D?finition
+
+Le **RAG (Retrieval-Augmented Generation)** est une architecture qui combine :
+
+1. **Retrieval (r?cup?ration)** : rechercher les passages pertinents dans une base de connaissances fiable ;
+2. **Augmented (augmentation)** : fournir ces passages comme contexte factuel ;
+3. **Generation (g?n?ration/composition)** : produire une r?ponse fond?e sur ce contexte, avec sources.
+
+Dans ce projet, l'objectif du RAG est de fournir des r?ponses **fiables, tra?ables et non hallucin?es** aux agents CNAS.
+
+### Pourquoi le RAG dans ce projet
+
+- Les r?ponses doivent provenir de sources officielles CNAS.
+- Les documents ?voluent (nouvelles notes, proc?dures PDF) : la base documentaire peut ?tre mise ? jour sans r?entra?ner un mod?le.
+- Chaque r?ponse doit pouvoir ?tre justifi?e par une source (Q/R publi?e ou extrait PDF approuv?).
+- En absence de source, le syst?me doit refuser de r?pondre plut?t qu'inventer.
+
+### Pipeline d'ingestion (offline / administration)
+
+```text
+PDF import? (admin)
+   ?
+   ?? 1. Extraction texte (PDFBox)
+   ?     ?? si scan/image : OCR (Tesseract / Tess4J, fra+ara)
+   ?
+   ?? 2. Nettoyage / normalisation du texte
+   ?
+   ?? 3. Chunking (d?coupage en segments exploitables)
+   ?
+   ?? 4. Embedding de chaque chunk (Ollama, mod?le d'embedding)
+   ?
+   ?? 5. Stockage en base (kb_documents + kb_chunks + vecteur pgvector)
+   ?
+   ?? 6. Validation / approbation admin
+         ?? seuls les documents APPROUV?S sont interrogeables par le chat
+```
+
+### Pipeline de r?ponse (en ligne / utilisateur)
+
+```text
+Question utilisateur
+   ?
+   ?? 1. Contr?les (authentification, rate limit, garde DLP/entr?e)
+   ?
+   ?? 2. D?tection de langue (FR/AR)
+   ?
+   ?? 3. Recherche de Q/R officielle publi?e pertinente
+   ?     ?? matching/pertinence sur les r?ponses officielles
+   ?
+   ?? 4. Recherche documentaire (si n?cessaire)
+   ?     ?? embedding de la question
+   ?     ?? recherche hybride/s?mantique dans pgvector (chunks approuv?s)
+   ?     ?? filtrage par pertinence/couverture
+   ?
+   ?? 5. D?cision de r?ponse
+   ?     ?? source Q/R fiable      -> OFFICIAL_QA
+   ?     ?? extrait doc fiable     -> EXTRACTIVE
+   ?     ?? aucune source fiable   -> NO_ANSWER (refus explicite)
+   ?
+   ?? 6. Composition de la r?ponse + citations (sources, pages)
+   ?
+   ?? 7. Audit (m?tadonn?es, hash de question, mode, sources) sans PII
+```
+
+### Garde-fous anti-hallucination
+
+- **P?rim?tre des sources** : uniquement Q/R publi?es et documents approuv?s.
+- **Pas de g?n?ration libre non sourc?e** : la r?ponse doit s'appuyer sur des sources r?cup?r?es.
+- **Filtrage de pertinence** : les chunks peu pertinents sont ?cart?s (seuils/couverture).
+- **Mode explicite** : le front affiche le mode (`OFFICIAL_QA`, `EXTRACTIVE`, `NO_ANSWER`).
+- **Refus clair** : si aucune source officielle ne correspond, l'assistant indique qu'il ne peut pas r?pondre.
+- **DLP** : les donn?es personnelles ne doivent pas ?tre inject?es dans les questions.
+- **Audit sans PII** : journalisation par identifiants/hashes, pas de texte sensible en clair.
+
+---
+
+## BPMN ? Processus fonctionnels fondamentaux
+
+Le diagramme ci-dessous repr?sente le processus m?tier principal (saisie, traitement, validation, publication et r?ponse assist?e).
+
+```mermaid
+flowchart LR
+    classDef event fill:#fff,stroke:#333,stroke-width:1.5px;
+    classDef task fill:#eff6ff,stroke:#2563eb,stroke-width:1px;
+    classDef gateway fill:#fff7ed,stroke:#ea580c,stroke-width:1px;
+    classDef endok fill:#ecfdf5,stroke:#16a34a,stroke-width:1.5px;
+    classDef endno fill:#fef2f2,stroke:#dc2626,stroke-width:1.5px;
+
+    subgraph L1[Agent / Guichet]
+        A1((D?but)):::event --> A2[Recevoir la question usager]:::task
+        A2 --> A3[Saisir la question dans le portail]:::task
+        A3 --> A4{Donn?e personnelle d?tect?e ?}:::gateway
+        A4 -- Oui --> A5[Corriger / anonymiser la saisie]:::task --> A3
+        A4 -- Non --> A6[Enregistrer la question]:::task
+        A6 --> A7[Consulter r?ponses officielles / assistant]:::task
+        A7 --> A8{R?ponse officielle disponible ?}:::gateway
+        A8 -- Oui --> A9[Communiquer la r?ponse sourc?e]:::task --> A10((Fin)):::endok
+        A8 -- Non --> A11[Marquer pour traitement]:::task
+    end
+
+    subgraph L2[Superviseur / Admin]
+        A11 --> B1[Analyser et classer la question]:::task
+        B1 --> B2[Contr?ler qualit? et cat?gorie]:::task
+        B2 --> B3{R?ponse officielle ? cr?er / mettre ? jour ?}:::gateway
+        B3 -- Oui --> B4[R?diger la r?ponse officielle]:::task
+        B4 --> B5[Valider et publier la Q/R]:::task
+        B5 --> B6[Notifier les utilisateurs concern?s]:::task --> B7((Q/R publi?e)):::endok
+        B3 -- Non --> B8[Cl?turer / suivre dans le pipeline]:::task --> B9((Fin traitement)):::event
+    end
+
+    subgraph L3[Syst?me / Back-end]
+        A6 -.-> S1[Stocker question + audit]:::task
+        A7 -.-> S2[Recherche Q/R + RAG vectoriel]:::task
+        S2 -.-> S3{Source fiable trouv?e ?}:::gateway
+        S3 -- Oui --> S4[R?ponse sourc?e OFFICIAL_QA / EXTRACTIVE]:::task
+        S3 -- Non --> S5[Refus explicite NO_ANSWER]:::task
+        B5 -.-> S6[Indexation / disponibilit? pour recherche]:::task
+    end
+```
+
+### BPMN ? Processus d'ingestion documentaire (PDF)
+
+```mermaid
+flowchart LR
+    classDef event fill:#fff,stroke:#333,stroke-width:1.5px;
+    classDef task fill:#eff6ff,stroke:#2563eb,stroke-width:1px;
+    classDef gateway fill:#fff7ed,stroke:#ea580c,stroke-width:1px;
+    classDef endok fill:#ecfdf5,stroke:#16a34a,stroke-width:1.5px;
+    classDef endno fill:#fef2f2,stroke:#dc2626,stroke-width:1.5px;
+
+    subgraph P1[Administrateur]
+        D1((D?but)):::event --> D2[Importer le PDF]:::task
+        D2 --> D3[Lancer extraction / indexation]:::task
+        D3 --> D4[Contr?ler le r?sultat]:::task
+        D4 --> D5{Document valide ?}:::gateway
+        D5 -- Oui --> D6[Approuver le document]:::task --> D7((Disponible pour RAG)):::endok
+        D5 -- Non --> D8[Rejeter / corriger / r?importer]:::task --> D9((Non expos?)):::endno
+    end
+
+    subgraph P2[Syst?me / Back-end]
+        D3 -.-> X1[Extraction texte PDF]:::task
+        X1 -.-> X2{PDF scann? ?}:::gateway
+        X2 -- Oui --> X3[OCR Tesseract fra/ara]:::task --> X4[Nettoyage texte]:::task
+        X2 -- Non --> X4
+        X4 -.-> X5[Chunking]:::task
+        X5 -.-> X6[G?n?ration embeddings]:::task
+        X6 -.-> X7[Stockage kb_chunks + vecteurs pgvector]:::task
+        X7 -.-> X8[Statut index?]:::task
+        D6 -.-> X9[Flag approuv? = autoris? pour le chat]:::task
+    end
+```
 
 ---
 
 ## Stack technique
 
 ### Front-end
-
 - React 18
 - TypeScript
 - Vite
@@ -310,7 +506,6 @@ L'assistant CNAS est conçu pour répondre de manière fiable et traçable.
 - ESLint / TypeScript strict
 
 ### Back-end
-
 - Java 17
 - Spring Boot 4.0.1
 - Spring Security 7
@@ -325,56 +520,58 @@ L'assistant CNAS est conçu pour répondre de manière fiable et traçable.
 
 ---
 
-## Structure du dépôt
+## Structure du d?p?t
 
 ```text
 .
-├── README.md                              # Présent document (vue globale)
-├── chatbot-frontend/                               # Front-end
-│   ├── README.md
-│   ├── docs/
-│   │   ├── README.md
-│   │   ├── screenshots/
-│   │   ├── notifications.md
-│   │   ├── roadmap.md
-│   │   └── performance/
-│   └── src/
-│       ├── components/
-│       ├── config/
-│       ├── design/
-│       ├── features/
-│       └── lib/
-└── chatbot-backend/     # Back-end
-    ├── readme.md
-    ├── pom.xml
-    └── src/
-        ├── main/java/dz/benkadourkhaled/security/
-        │   ├── config/
-        │   ├── controller/
-        │   ├── entities/
-        │   ├── payload/
-        │   ├── repository/
-        │   └── service/
-        ├── main/resources/
-        │   ├── application.yml
-        │   └── db/migration/
-        └── test/
+??? README.md                              # Documentation principale (ce fichier)
+??? .gitignore
+??? chatbot-frontend/                      # Front-end
+?   ??? README.md
+?   ??? docs/
+?   ?   ??? README.md
+?   ?   ??? screenshots/
+?   ?   ??? notifications.md
+?   ?   ??? roadmap.md
+?   ?   ??? performance/
+?   ??? src/
+?       ??? components/
+?       ??? config/
+?       ??? design/
+?       ??? features/
+?       ??? lib/
+??? chatbot-backend/                       # Back-end
+    ??? readme.md
+    ??? pom.xml
+    ??? src/
+        ??? main/java/dz/benkadourkhaled/security/
+        ?   ??? config/
+        ?   ??? controller/
+        ?   ??? entities/
+        ?   ??? payload/
+        ?   ??? repository/
+        ?   ??? service/
+        ??? main/resources/
+        ?   ??? application.yml
+        ?   ??? db/migration/
+        ??? test/
 ```
 
 ---
 
-## Installation et démarrage
+## Installation et d?marrage
 
-### Prérequis
+### Pr?requis
 
-- Node.js 18+ (recommandé 20+)
+- Node.js 18+ (recommand? 20+)
 - npm
 - JDK 17+
 - Maven 3.9+ (ou wrapper Maven)
-- PostgreSQL (avec `pgvector` pour les fonctions RAG)
+- PostgreSQL (avec extension `pgvector`)
 - Tesseract OCR (optionnel, pour OCR PDF)
+- Ollama (optionnel selon configuration, pour embeddings/chat local)
 
-### 1) Démarrer le back-end
+### 1) D?marrer le back-end
 
 ```powershell
 cd ".\chatbot-backend"
@@ -384,19 +581,19 @@ mvn spring-boot:run
 
 API disponible sur : `http://localhost:8086`
 
-### 2) Démarrer le front-end
+### 2) D?marrer le front-end
 
 ```powershell
-cd ".\project"
+cd ".\chatbot-frontend"
 npm install
 npm run dev
 ```
 
 Application disponible sur : `http://localhost:5173`
 
-### Comptes de démonstration
+### Comptes de d?monstration
 
-| Rôle | Email | Mot de passe |
+| R?le | Email | Mot de passe |
 |---|---|---|
 | Agent | `agent@cnas.dz` | `agent123` |
 | Superviseur | `superviseur@cnas.dz` | `super123` |
@@ -408,13 +605,13 @@ Application disponible sur : `http://localhost:5173`
 
 ### Back-end (`application.yml`)
 
-Paramètres principaux :
+Param?tres principaux :
 
-- **Base de données** : `spring.datasource.*`
-- **JWT** : `application.security.jwt.*` (clé secrète, expiration, cookies)
-- **Flyway** : migrations SQL au démarrage
-- **CORS** : origines autorisées pour le front local
-- **Chat/Ollama** : `application.ai.ollama.*` (modèle, URL, timeouts)
+- **Base de donn?es** : `spring.datasource.*`
+- **JWT** : `application.security.jwt.*` (cl? secr?te, expiration, cookies)
+- **Flyway** : migrations SQL au d?marrage
+- **CORS** : origines autoris?es pour le front local
+- **IA / Ollama** : `application.ai.ollama.*` (mod?le, URL, timeouts)
 
 Variable sensible :
 
@@ -424,7 +621,7 @@ $env:POSTGRES_PASSWORD="votre_mot_de_passe"
 
 ### Front-end
 
-- API cible configurée côté client (`http://localhost:8086` en local).
+- API cible configur?e c?t? client (`http://localhost:8086` en local).
 - Les captures et la documentation sont dans `chatbot-frontend/docs/`.
 
 ---
@@ -433,49 +630,49 @@ $env:POSTGRES_PASSWORD="votre_mot_de_passe"
 
 ### Authentification
 
-| Méthode | Endpoint | Description |
+| M?thode | Endpoint | Description |
 |---|---|---|
 | POST | `/api/v1/auth/register` | Inscription |
 | POST | `/api/v1/auth/authenticate` | Connexion |
 | POST | `/api/v1/auth/refresh-token` | Renouvellement du jeton |
-| POST | `/api/v1/auth/logout` | Déconnexion |
+| POST | `/api/v1/auth/logout` | D?connexion |
 | GET | `/api/v1/auth/info` | Informations d'authentification |
 
-### Domaines métier
+### Domaines m?tier
 
 | Domaine | Base | Exemples de fonctions |
 |---|---|---|
-| Utilisateurs admin | `/api/v1/admin/users` | Liste, création, mise à jour, réinitialisation mot de passe |
-| Catégories | `/api/v1/categories` | CRUD catégories |
-| Questions | `/api/v1/questions` | Recherche paginée, création, mise à jour, statistiques |
-| Réponses officielles | `/api/v1/qa` | Recherche, publication, consultation, statistiques |
+| Utilisateurs admin | `/api/v1/admin/users` | Liste, cr?ation, mise ? jour, r?initialisation mot de passe |
+| Cat?gories | `/api/v1/categories` | CRUD cat?gories |
+| Questions | `/api/v1/questions` | Recherche pagin?e, cr?ation, mise ? jour, statistiques |
+| R?ponses officielles | `/api/v1/qa` | Recherche, publication, consultation, statistiques |
 | Signalements | `/api/v1/reports` | Signalement de Q/R |
 | Notifications | `/api/v1/notifications` | Lecture, compteur non lu, marquage lu |
 | Base documentaire | `/api/v1/kb` | Import PDF, listing, approbation, indexation |
-| Chat | `/api/v1/chat` | Réponse sourcée à une question |
+| Chat | `/api/v1/chat` | R?ponse sourc?e ? une question |
 
-> Les endpoints sont protégés par JWT et soumis aux rôles/privilèges.
+> Les endpoints sont prot?g?s par JWT et soumis aux r?les/privil?ges.
 
 ---
 
-## Sécurité et confidentialité
+## S?curit? et confidentialit?
 
 - **Authentification** : JWT + refresh token.
-- **Autorisations** : rôles `ADMIN` / `USER` et privilèges.
-- **DLP** : contrôle côté saisie pour éviter l'introduction de données personnelles.
+- **Autorisations** : r?les `ADMIN` / `USER` et privil?ges.
+- **DLP** : contr?le c?t? saisie pour ?viter l'introduction de donn?es personnelles.
 - **Journalisation** : les audits chat ne stockent pas la question en clair (identifiant + hash).
-- **Documents** : seuls les PDF approuvés sont exposés à l'assistant.
-- **Secrets** : ne pas versionner les mots de passe, clés JWT ou jetons.
-- **CORS** : origines explicitement configurées.
+- **Documents** : seuls les PDF approuv?s sont expos?s ? l'assistant.
+- **Secrets** : ne pas versionner les mots de passe, cl?s JWT ou jetons.
+- **CORS** : origines explicitement configur?es.
 
 ---
 
-## Vérification
+## V?rification
 
 ### Front-end
 
 ```powershell
-cd ".\project"
+cd ".\chatbot-frontend"
 npm run verify
 ```
 
@@ -488,7 +685,7 @@ mvn test
 
 ---
 
-## Documentation associée
+## Documentation associ?e
 
 - Front-end : [`chatbot-frontend/README.md`](chatbot-frontend/README.md)
 - Index documentation front : [`chatbot-frontend/docs/README.md`](chatbot-frontend/docs/README.md)
@@ -496,7 +693,3 @@ mvn test
 - Performance : [`chatbot-frontend/docs/performance/README.md`](chatbot-frontend/docs/performance/README.md)
 - Feuille de route : [`chatbot-frontend/docs/roadmap.md`](chatbot-frontend/docs/roadmap.md)
 - Back-end : [`chatbot-backend/readme.md`](chatbot-backend/readme.md)
-=======
-# chatbot-project
-
->>>>>>> c84acdba62d7764829fd991f08d09281347c8ba1
