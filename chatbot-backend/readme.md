@@ -1,6 +1,8 @@
 # CNAS — API Back-End (Sécurité & Gestion)
 
-API REST Spring Boot assurant l'authentification, la gestion des utilisateurs/référentiels et les services métier du portail agent/guichet CNAS (questions, réponses officielles, notifications, base documentaire et assistant de réponse sourcée).
+API REST Spring Boot assurant l'authentification, la gestion des utilisateurs et référentiels, et les services métier du portail agent/guichet CNAS : questions, réponses officielles, notifications, base documentaire et assistant de réponse sourcée.
+
+> Documentation d'architecture, de la base PostgreSQL/pgvector, du RAG et des processus BPMN : [README racine](../README.md).
 
 ## Fonctionnalités
 
@@ -30,7 +32,8 @@ API REST Spring Boot assurant l'authentification, la gestion des utilisateurs/r�
 
 - JDK 17+
 - Maven 3.9+ (ou wrapper `mvnw`)
-- PostgreSQL 12+ (extension `pgvector` requise pour la base documentaire)
+- PostgreSQL 12+ avec les extensions `vector` (pgvector) et `pg_trgm`
+- Ollama avec le modèle d'embedding `bge-m3` (indexation et recherche vectorielle)
 - Tesseract OCR (optionnel, pour l'OCR des PDF scannés ; données `tessdata/` fournies)
 
 ## Configuration
@@ -101,15 +104,26 @@ http://localhost:8086/swagger-ui.html
 | Domaine | Base de route | Description |
 |---|---|---|
 | Utilisateurs (admin) | `/api/v1/admin/users` | Gestion des comptes |
-| Catégories | `/api/v1/categories` | Référentiel des catégories |
+| Catégories (admin) | `/api/v1/admin/categories` | Référentiel des catégories |
 | Questions | `/api/v1/questions` | Questions usagers (recherche, création, mise à jour) |
 | Réponses officielles | `/api/v1/qa` | Q/R publiées et recherche |
 | Signalements | `/api/v1/reports` | Signalements de Q/R |
 | Notifications | `/api/v1/notifications` | Notifications utilisateur |
-| Documents KB | `/api/v1/kb` | Import/gestion des PDF (admin) |
-| Chat | `/api/v1/chat` | Réponse assistée sourcée |
+| Documents KB (admin) | `/api/v1/admin/kb/documents` | Import, indexation, approbation des PDF |
+| Chat | `/api/v1/chat` | `POST /answer`, `GET /search` |
 
 > Les routes sont protégées par JWT et par rôles/privilèges selon le domaine.
+
+## Assistant documentaire (RAG)
+
+- **Sources** : Q/R publiées et documents PDF approuvés uniquement.
+- **Modes de réponse** : `OFFICIAL_QA`, `EXTRACTIVE`, `LLM` (optionnel), `NO_ANSWER`.
+- **Indexation** : pgvector (`vector(1024)`, index HNSW cosinus) et recherche plein texte français/arabe.
+- **Ingestion** : PDFBox, OCR Tesseract `fra+ara`, découpage 700/120, embeddings `bge-m3` via Ollama.
+- **Garde-fous** : seuils de pertinence, refus explicite sans source, audit sans donnée personnelle.
+- **Limite de débit** : 20 requêtes par minute et par utilisateur.
+
+Détail complet : [README racine — RAG](../README.md#rag).
 
 ## Structure du projet
 
