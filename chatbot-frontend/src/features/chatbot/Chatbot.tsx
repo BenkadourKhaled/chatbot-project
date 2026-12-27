@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    Agent chatbot screen.
 
    An authenticated agent asks one question at a time. The backend
@@ -42,7 +42,7 @@ import {
 } from 'lucide-react';
 import { useI18n } from '@/config/I18nProvider';
 import { useConfig } from '@/config/ConfigProvider';
-import { askChat } from '@/lib/api/chat';
+import { askChatStream } from '@/lib/api/chat';
 import { ApiError } from '@/lib/api/client';
 import type { ChatAnswer, ChatLanguage, ChatSource } from '@/lib/api/types';
 import { checkDlp } from '@/lib/dlp';
@@ -84,6 +84,7 @@ export function Chatbot() {
   const [draft, setDraft] = useState('');
   const [chatLang, setChatLang] = useState<ChatLanguage>('auto');
   const [pending, setPending] = useState(false);
+  const [streamingId, setStreamingId] = useState<string | null>(null);
   const [error, setError] = useState<ChatError | null>(null);
   const [suggestions, setSuggestions] = useState<string[]>([]);
 
@@ -134,17 +135,86 @@ export function Chatbot() {
 
   const requestAnswer = useCallback(
     async (question: string) => {
-      setPending(true);
-      setError(null);
+      abortRef.current?.abort();
       const controller = new AbortController();
       abortRef.current = controller;
+      setPending(true);
+      setError(null);
+
+      const turnId = nextId();
+      const startedAt = performance.now();
+      let seeded = false;
+      setStreamingId(turnId);
+      const seed = (patch: Partial<ChatAnswer>) => {
+        setTurns((prev) => {
+          const idx = prev.findIndex((x) => x.id === turnId);
+          const base: ChatAnswer = idx >= 0 && prev[idx].role === 'assistant'
+            ? (prev[idx] as Extract<ChatTurn, { role: 'assistant' }>).response
+            : {
+                answer: '',
+                answerMode: 'PENDING',
+                detectedLang: chatLang === 'ar' ? 'ar' : 'fr',
+                sources: [],
+                officialAnswers: [],
+                followUpQuestions: [],
+                disclaimer: '',
+                latencyMs: 0,
+              };
+          const nextTurn: Extract<ChatTurn, { role: 'assistant' }> = {
+            id: turnId,
+            role: 'assistant',
+            response: { ...base, ...patch },
+          };
+          if (idx >= 0) {
+            const copy = prev.slice();
+            copy[idx] = nextTurn;
+            return copy;
+          }
+          return [...prev, nextTurn];
+        });
+        seeded = true;
+      };
 
       try {
-        const response = await askChat({ question, lang: chatLang, topK: TOP_K }, controller.signal);
+        const response = await askChatStream(
+          { question, lang: chatLang, topK: TOP_K },
+          {
+            onMeta: (meta) => {
+              if (controller.signal.aborted) return;
+              setPending(false);
+              seed({ ...meta, answer: '' });
+            },
+            onDelta: (text) => {
+              if (controller.signal.aborted) return;
+              setPending(false);
+              setTurns((prev) => {
+                const idx = prev.findIndex((x) => x.id === turnId);
+                if (idx < 0) return prev;
+                const cur = prev[idx];
+                if (cur.role !== 'assistant') return prev;
+                const copy = prev.slice();
+                copy[idx] = { ...cur, response: { ...cur.response, answer: cur.response.answer + text } };
+                return copy;
+              });
+              if (!seeded) seed({});
+            },
+            onDone: (finalAnswer) => {
+              if (controller.signal.aborted) return;
+              setPending(false);
+              setStreamingId(null);
+              seed({ ...finalAnswer, latencyMs: finalAnswer.latencyMs || Math.round(performance.now() - startedAt) });
+            },
+          },
+          controller.signal
+        );
         if (controller.signal.aborted) return;
-        setTurns((prev) => [...prev, { id: nextId(), role: 'assistant', response }]);
+        setPending(false);
+        setStreamingId(null);
+        seed({ ...response, latencyMs: response.latencyMs || Math.round(performance.now() - startedAt) });
       } catch (err) {
         if (controller.signal.aborted) return;
+        setStreamingId(null);
+        setTurns((prev) => prev.filter((x) => !(x.id === turnId && x.role === 'assistant' && !x.response.answer)));
         const status = err instanceof ApiError ? err.status : 0;
         setError({
           kind: status === 429 ? 'rate' : 'network',
@@ -155,6 +225,7 @@ export function Chatbot() {
         if (abortRef.current === controller) abortRef.current = null;
         if (!controller.signal.aborted) {
           setPending(false);
+          setStreamingId((cur) => (cur === turnId ? null : cur));
           window.setTimeout(() => inputRef.current?.focus(), 0);
         }
       }
@@ -165,7 +236,7 @@ export function Chatbot() {
   const submitQuestion = useCallback(
     (raw: string) => {
       const question = raw.trim();
-      if (!question || pending) return;
+      if (!question || pending || streamingId) return;
 
       const dlp = checkDlp(question, config.dlpRules);
       if (!dlp.passed || dlp.warnings.length > 0) {
@@ -180,7 +251,7 @@ export function Chatbot() {
       setTurns((prev) => [...prev, { id: nextId(), role: 'user', text: question }]);
       void requestAnswer(question);
     },
-    [config.dlpRules, nextId, pending, requestAnswer, t]
+    [config.dlpRules, nextId, pending, requestAnswer, streamingId, t]
   );
 
   const handleSend = useCallback(() => submitQuestion(draft), [draft, submitQuestion]);
@@ -218,6 +289,32 @@ export function Chatbot() {
   };
 
   const answerFrame = (mode: string) => {
+    if (mode === 'PENDING') {
+      return {
+        label: t('chatbot.sending'),
+        icon: <Loader2 size={14} className="animate-spin" />,
+        accent: 'border-s-4 border-s-primary-400',
+        labelColor: 'text-primary-600',
+        badge: (
+          <Badge color="primary" icon={<Loader2 size={12} className="animate-spin" />}>
+            {t('chatbot.sending')}
+          </Badge>
+        ),
+      };
+    }
+    if (mode === 'SMALLTALK') {
+      return {
+        label: 'Assistant',
+        icon: <Bot size={14} />,
+        accent: 'border-s-4 border-s-secondary-400',
+        labelColor: 'text-secondary-700',
+        badge: (
+          <Badge color="secondary" icon={<Bot size={12} />}>
+            Assistant
+          </Badge>
+        ),
+      };
+    }
     if (mode === 'OFFICIAL_QA') {
       return {
         label: t('chatbot.answer-official-title'),
@@ -283,6 +380,7 @@ export function Chatbot() {
 
   const renderSource = (source: ChatSource, index: number) => {
     const title = source.title || source.fileName || t('chatbot.untitled');
+    const isQa = source.type === 'QA';
     return (
       <li
         key={`${source.type}-${source.id}-${source.page ?? 'na'}-${index}`}
@@ -296,7 +394,7 @@ export function Chatbot() {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
               {sourceTypeBadge(source)}
-              {source.type === 'QA' && (
+              {isQa && (
                 <Badge color="success" icon={<ShieldCheck size={11} />}>
                   {t('chatbot.verified')}
                 </Badge>
@@ -304,11 +402,13 @@ export function Chatbot() {
               {source.ocr && <Badge color="warning">{t('chatbot.source-ocr')}</Badge>}
             </div>
 
-            <p dir="auto" className="mt-1.5 break-words text-sm font-medium leading-snug text-neutral-800">
-              {title}
-            </p>
+            {!isQa && (
+              <p dir="auto" className="mt-1.5 break-words text-sm font-medium leading-snug text-neutral-800">
+                {title}
+              </p>
+            )}
 
-            {source.snippet && (
+            {!isQa && source.snippet && (
               <p
                 dir="auto"
                 className="mt-1 line-clamp-4 whitespace-pre-wrap break-words text-xs leading-relaxed text-neutral-600"
@@ -325,7 +425,7 @@ export function Chatbot() {
                   <span dir="auto" className="break-all">
                     {source.fileName}
                   </span>
-                  {source.page != null && <span>· {t('chatbot.source-page', { page: source.page })}</span>}
+                  {source.page != null && <span>Â· {t('chatbot.source-page', { page: source.page })}</span>}
                 </span>
               )}
               {source.legalReference && (
@@ -373,7 +473,7 @@ export function Chatbot() {
             <span className="text-[11px] text-neutral-400">
               {response.detectedLang === 'ar' ? t('chatbot.lang-ar') : t('chatbot.lang-fr')}
             </span>
-            <span className="text-[11px] text-neutral-300">·</span>
+            <span className="text-[11px] text-neutral-300">Â·</span>
             <span className="tnum text-[11px] text-neutral-400">{latency}</span>
             <div className="flex-1" />
             <button
@@ -399,10 +499,17 @@ export function Chatbot() {
               </p>
 
               <div dir="auto" className="text-[15px] leading-7 text-neutral-800">
-                <RichText text={response.answer} />
+                {response.answer ? (
+                  <RichText text={response.answer} />
+                ) : (
+                  <span className="text-neutral-400">{t('chatbot.sending')}</span>
+                )}
+                {streamingId === turn.id && (
+                  <span className="ms-1 inline-block h-4 w-1.5 animate-pulse rounded-sm bg-primary-500 align-middle" aria-hidden="true" />
+                )}
               </div>
 
-              {response.sources.length > 0 && (
+              {false && response.sources.length > 0 && (
                 <div className="mt-4 border-t border-neutral-100 pt-3">
                   <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-neutral-500">
                     <BookOpen size={13} className="text-neutral-400" />
@@ -425,7 +532,7 @@ export function Chatbot() {
                         key={`${turn.id}-follow-${index}`}
                         type="button"
                         onClick={() => submitQuestion(question)}
-                        disabled={pending}
+                        disabled={pending || !!streamingId}
                         className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-start text-xs text-neutral-600 transition-colors hover:border-primary-300 hover:bg-primary-50/50 hover:text-primary-700 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <ArrowUpRight size={12} className="flex-shrink-0 text-neutral-400" />
@@ -493,7 +600,7 @@ export function Chatbot() {
                 size="sm"
                 icon={<RotateCcw size={14} />}
                 onClick={handleReset}
-                disabled={pending}
+                disabled={pending || !!streamingId}
               >
                 {t('chatbot.new-conversation')}
               </Button>
@@ -613,7 +720,7 @@ export function Chatbot() {
                       size="sm"
                       icon={<RotateCcw size={14} />}
                       onClick={handleRetry}
-                      disabled={pending}
+                      disabled={pending || !!streamingId}
                       className="mt-2.5 border-error-500 text-error-700 hover:bg-error-100"
                     >
                       {t('chatbot.error-retry')}
@@ -638,7 +745,7 @@ export function Chatbot() {
                   value={draft}
                   onChange={(event) => setDraft(event.target.value)}
                   onKeyDown={onKeyDown}
-                  disabled={pending}
+                  disabled={pending || !!streamingId}
                   dir="auto"
                   placeholder={t('chatbot.placeholder')}
                   className="max-h-36 min-h-[56px] w-full resize-none rounded-xl border border-neutral-300 bg-white px-3 py-2.5 pe-14 text-sm text-neutral-800 transition-all duration-fast placeholder:text-neutral-500 focus:border-primary-500 focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--app-primary-600)] focus:outline-none disabled:bg-neutral-100 disabled:text-neutral-400"
@@ -652,7 +759,7 @@ export function Chatbot() {
               <button
                 type="button"
                 onClick={handleSend}
-                disabled={pending || draft.trim().length === 0}
+                disabled={pending || !!streamingId || draft.trim().length === 0}
                 title={t('chatbot.send')}
                 aria-label={t('chatbot.send')}
                 className="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary-600 to-primary-700 text-white shadow-sm transition-all hover:from-primary-700 hover:to-primary-800 active:from-primary-800 active:to-primary-900 focus:outline-none focus-visible:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--app-primary-600)] disabled:cursor-not-allowed disabled:opacity-50"

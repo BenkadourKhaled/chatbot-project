@@ -52,6 +52,9 @@ public class ChatServiceImpl implements ChatService {
         String lang = languageDetector.resolve(request.lang(), question);
         int topK = request.topK() == null ? 5 : Math.min(Math.max(request.topK(), 1), 10);
 
+        ChatAnswerResponse smallTalk = smallTalkAnswer(question, lang, started);
+        if (smallTalk != null) return smallTalk;
+
         List<QaHit> official = officialHits(question);
         int contextLimit = Math.min(aiProperties.getMaxContextChunks(), Math.max(topK, 3));
 
@@ -412,6 +415,43 @@ public class ChatServiceImpl implements ChatService {
 
         if (french != null) return french;
         return arabic == null ? "" : "Réponse officielle (en arabe) :\n" + arabic;
+    }
+
+    private static ChatAnswerResponse smallTalkAnswer(String question, String lang, long startedNanos) {
+        String q = question == null ? "" : question.trim().toLowerCase(Locale.ROOT);
+        String normalized = q
+                .replaceAll("[!?.،؛,:;\\s]+", " ")
+                .trim();
+        if (normalized.isEmpty() || normalized.length() > 80) return null;
+
+        boolean greeting = normalized.matches("(?iu)^(bonjour|bonsoir|salut|hello+|hi+|hey+|coucou|salam|slm|marhba|ahla|السلام عليكم|وعليكم السلام|مرحبا|أهلا|اهلا|صباح الخير|مساء الخير)(\\s+(tout le monde|à tous|a tous|cv|ca va|ça va))?$")
+                || normalized.matches("(?iu)^(merci+|thanks?|thank you|chokran|shokran|شكرا+)(\\s+(beaucoup|bcp))?$")
+                || normalized.matches("(?iu)^(ça va|ca va|cv|comment allez vous|comment vas tu|كيف الحال|كيفك|لاباس|لا باس)$");
+
+        if (!greeting) return null;
+
+        String detected = "ar".equals(lang) ? "ar" : "fr";
+        String answer;
+        if (normalized.matches("(?iu)^(merci+|thanks?|thank you|chokran|shokran|شكرا+)(\\s+(beaucoup|bcp))?$")) {
+            answer = "ar".equals(detected)
+                    ? "على الرحب والسعة. إذا كان لديك سؤال حول إجراء أو خدمة أو وثيقة، أنا هنا لمساعدتك."
+                    : "Avec plaisir. Si vous avez une question sur une démarche, un service ou un document, je suis là pour vous aider.";
+        } else {
+            answer = "ar".equals(detected)
+                    ? "مرحباً! كيف يمكنني مساعدتك اليوم؟ اطرح سؤالك حول خدمة أو إجراء أو وثيقة، وسأجيبك بناءً على المصادر الرسمية المتاحة."
+                    : "Bonjour ! Comment puis-je vous aider aujourd’hui ? Posez-moi une question sur un service, une démarche ou un document, et je vous répondrai à partir des sources officielles disponibles.";
+        }
+
+        long latencyMs = (System.nanoTime() - startedNanos) / 1_000_000;
+        return new ChatAnswerResponse(
+                answer,
+                "SMALLTALK",
+                detected,
+                List.of(),
+                List.of(),
+                List.of(),
+                "",
+                latencyMs);
     }
 
     private static String noAnswer(String lang) {
