@@ -377,6 +377,7 @@ Playwright construit le front-end, démarre `vite preview` sur `http://127.0.0.1
 ## Documentation
 
 - [README racine](../README.md) — architecture globale, base de données, RAG, BPMN, API.
+- [Décisions d'architecture (ADR)](../docs/adr/README.md) — choix structurants et alternatives écartées.
 - [Back-end](../chatbot-backend/readme.md) — API Spring Boot.
 - [Docs front-end](docs/README.md) — index de la documentation.
 - [Notifications](docs/notifications.md) — spécification du centre de notifications.

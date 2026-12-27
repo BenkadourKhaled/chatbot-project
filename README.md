@@ -982,6 +982,7 @@ Tous les endpoints sont protégés par JWT et soumis aux rôles et privilèges. 
 ├── docker-compose.yml            Stack complète en une commande (PostgreSQL, backend, frontend, seed, profil IA optionnel)
 ├── .env.example                  Variables d'environnement (Docker)
 ├── .github/workflows/ci.yml      CI : backend, frontend, E2E
+├── docs/adr/                     Décisions d'architecture (ADR-0001 à ADR-0007)
 ├── chatbot-frontend/
 │   ├── README.md
 │   ├── Dockerfile · nginx.conf   Build de production + reverse proxy /api (SSE sans buffering)
@@ -1212,6 +1213,7 @@ Le workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) exécute troi
 | [`chatbot-frontend/docs/performance/README.md`](chatbot-frontend/docs/performance/README.md) | Méthode et outils de performance. |
 | [`chatbot-frontend/docs/performance/budgets.md`](chatbot-frontend/docs/performance/budgets.md) | Budgets de poids et de Web Vitals. |
 | [`chatbot-backend/readme.md`](chatbot-backend/readme.md) | Documentation de l'API back-end. |
+| [`docs/adr/README.md`](docs/adr/README.md) | Décisions d'architecture (ADR) : RAG sourcé, pgvector, SSE, sécurité, approbation documentaire, licence, E2E/CI. |
 
 ---
 
