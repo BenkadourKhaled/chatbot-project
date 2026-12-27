@@ -1,10 +1,10 @@
 <div align="center">
 
-# Portail Agent & Guichet
+# Front-End — Portail Agent & Guichet
 
-**Application web interne de gestion des questions usagers, des réponses officielles et de l'assistance documentaire.**
+**Interface web React/TypeScript pour la gestion des questions usagers, des réponses officielles et de l'assistance documentaire sourcée.**
 
-`React 18 · TypeScript · Vite · Tailwind CSS · FR / AR`
+`React 18 · TypeScript · Vite · Tailwind CSS · FR / AR (RTL)`
 
 </div>
 
@@ -12,17 +12,17 @@
 
 ## Présentation
 
-Le **Portail Agent & Guichet** centralise le traitement des questions posées au guichet :
+Ce module constitue le **front-end** du monorepo *Portail Agent & Guichet*. Il fournit une interface opérationnelle pour les agents, superviseurs et administrateurs :
 
-- saisie rapide des questions usagers ;
-- consultation des réponses officielles publiées ;
-- assistant documentaire sourcé (Q/R publiées et documents PDF approuvés) ;
-- classement, pipeline de validation et contrôle qualité ;
-- administration (utilisateurs, catégories, documents PDF, DLP, paramètres).
+- **Saisie rapide** des questions usagers, avec contrôle DLP côté interface et suggestions ;
+- **Assistant Q/R** (chatbot) sourcé sur les réponses officielles publiées et les documents PDF approuvés, avec streaming, refus sans source et mode smalltalk ;
+- **Réponses officielles** : consultation, recherche, détail, publication et signalement ;
+- **Pilotage** : classement, pipeline, tableau de bord, qualité des données ;
+- **Administration** : utilisateurs, catégories, documents PDF (KB), formulaires, DLP, seuils, raccourcis, et **configuration du chatbot** (nom, accueil FR/AR, suggestions, comportement).
 
-L'interface est **bilingue français / arabe** avec prise en charge complète du sens de lecture **RTL**.
+L'interface est **bilingue français/arabe** avec bascule à chaud et mise en page **RTL** complète.
 
-> **Architecture** : ce dossier contient le **front-end** du monorepo. L'API Spring Boot, la base PostgreSQL/pgvector et le moteur RAG sont documentés dans le [README racine](../README.md) et dans [`../chatbot-backend/readme.md`](../chatbot-backend/readme.md).
+> **Périmètre** : ce dossier contient uniquement le front-end. L'API Spring Boot, PostgreSQL/pgvector, le RAG et les BPMN sont documentés dans le [README racine](../README.md) et dans [`../chatbot-backend/readme.md`](../chatbot-backend/readme.md).
 
 ---
 
@@ -249,29 +249,30 @@ La boîte de bienvenue s'affiche uniquement lors de la première arrivée sur l'
 
 | Domaine | Détails |
 |---|---|
-| **Saisie rapide** | Enregistrement structuré des questions usagers au guichet. |
-| **Réponses officielles** | Consultation des Q/R publiées, recherche et vue détaillée. |
-| **Assistant Q/R** | Réponse fondée uniquement sur les sources officielles (Q/R publiées et PDF approuvés). Sources citées, mode de réponse explicite (`OFFICIAL_QA`, `EXTRACTIVE`, `LLM`, `NO_ANSWER`), refus en l'absence de source. |
-| **Classement et pipeline** | Regroupement des questions, conversion en Q/R, suivi du cycle de validation. |
-| **Qualité des données** | Indicateurs et contrôles de complétude et de cohérence. |
-| **Administration** | Formulaires, utilisateurs, catégories, documents PDF (import, OCR, indexation, approbation avant exposition au chatbot), DLP, seuils, configuration import/export. |
-| **Notifications** | Centre de notifications in-app pour les événements métier. |
-| **Sécurité et confidentialité** | Authentification JWT, contrôle d'accès par rôle, garde DLP côté saisie (aucune donnée personnelle dans les questions). |
-| **Internationalisation** | Français / Arabe, interface RTL, bascule de langue. |
+| **Authentification** | Connexion e-mail/mot de passe, session JWT, rafraîchissement de jeton, déconnexion. |
+| **Saisie rapide** | Formulaire structuré, catégorisation, contrôle DLP à la saisie, suggestions, historique des saisies. |
+| **Assistant Q/R (chatbot)** | Réponses sourcées (Q/R publiées + PDF approuvés), citations, refus explicite sans source, smalltalk (salutations), affichage en streaming (SSE), FR/AR. Configurable par l'admin : nom, message d'accueil FR/AR, suggestions, badges de confiance, avertissement. |
+| **Réponses officielles** | Recherche, filtres, détail, cycle brouillon/publié, signalement. |
+| **Classement & pipeline** | Regroupement des questions, tendances, conversion en réponse officielle. |
+| **Tableau de bord & qualité** | Indicateurs d'activité/couverture, détection d'anomalies et de questions à corriger. |
+| **Notifications** | Centre de notifications, compteur non-lus, marquage lu / tout marquer lu. |
+| **Administration** | Formulaires, utilisateurs, catégories, documents PDF (import, OCR, indexation, approbation), DLP, seuils, raccourcis, configuration (import/export), **paramétrage du chatbot**. |
+| **Internationalisation** | Français/arabe, bascule à chaud, mise en page RTL complète. |
+| **Accessibilité & UI** | Composants cohérents, navigation clavier, contrastes, responsive (mobile/tablette/desktop). |
 
 ---
 
 ## Stack technique
 
-| Composant | Technologie |
-|---|---|
-| UI | React 18, TypeScript |
-| Build | Vite |
-| Styles | Tailwind CSS, design tokens CSS |
-| Routage | Navigation par hash (SPA) |
-| Données | Appels API typés, cache client |
-| Qualité | ESLint, TypeScript strict, budgets de performance |
-| i18n | Dictionnaire FR/AR intégré |
+| Composant | Technologie | Rôle |
+|---|---|---|
+| Framework | React 18 | Interface utilisateur |
+| Langage | TypeScript (strict) | Typage statique |
+| Build | Vite | Développement et bundling |
+| Styles | Tailwind CSS + design tokens | Design system |
+| Routage | Hash routing (`src/router.tsx`) | Navigation sans dépendance serveur |
+| Données | Client API typé (`src/lib/api/`) | Appels REST authentifiés |
+| Qualité | ESLint, `tsc --noEmit`, budgets de performance | Vérification et non-régression |
 
 ---
 
@@ -279,27 +280,28 @@ La boîte de bienvenue s'affiche uniquement lors de la première arrivée sur l'
 
 ### Prérequis
 
-- Node.js 18 ou supérieur (recommandé : 20 ou supérieur).
-- npm.
-- API back-end accessible (par défaut `http://localhost:8086`).
+- Node.js 18+ (recommandé : 20+)
+- npm
+- API back-end disponible sur `http://localhost:8086` (voir [`../chatbot-backend/readme.md`](../chatbot-backend/readme.md))
 
 ### Installation
 
-```bash
+```powershell
+cd ".\chatbot-frontend"
 npm install
 ```
 
-### Lancement en développement
+### Lancer en développement
 
-```bash
+```powershell
 npm run dev
 ```
 
-Application disponible sur `http://localhost:5173`.
+Application : `http://localhost:5173` (proxy `/api` → `http://localhost:8086`).
 
 ### Build de production
 
-```bash
+```powershell
 npm run build
 npm run preview
 ```
@@ -308,33 +310,32 @@ npm run preview
 
 ## Comptes de démonstration
 
-| Rôle | Adresse e-mail | Mot de passe | Accès |
+| Rôle | E-mail | Mot de passe | Périmètre |
 |---|---|---|---|
 | Agent | `agent@demo.example` | `agent123` | Saisie, chatbot, réponses officielles, mes saisies, raccourcis |
-| Superviseur | `superviseur@demo.example` | `super123` | Accès agent, plus classement, pipeline, tableau de bord et qualité |
-| Administrateur | `admin@demo.example` | `admin123` | Accès complet, plus import, paramétrage et administration |
+| Superviseur | `superviseur@demo.example` | `super123` | Périmètre agent + classement, pipeline, tableau de bord, qualité |
+| Administrateur | `admin@demo.example` | `admin123` | Périmètre complet + administration et paramétrage |
 
-> Ces comptes sont destinés aux environnements de développement et de démonstration.
+> Comptes de démonstration uniquement (environnement local/démo).
 
 ---
 
 ## Structure du projet
 
 ```text
-src/
-  components/        Composants transverses (Header, Sidebar, Onboarding...)
-  config/            Configuration, i18n, providers
-  design/            Composants UI (Button, Dialog, Toast, Badge...)
-  features/          Écrans métier (chatbot, admin-settings, dashboard...)
-  lib/
-    api/             Clients API typés
-    ...              Utilitaires (auth, routes, cache, format, DLP)
-  mocks/             Données et handlers MSW (développement)
-docs/
-  screenshots/       Captures d'interface
-  performance/       Budgets, baseline et journal de performance
-  notifications.md   Spécification du centre de notifications
-  roadmap.md         Feuille de route
+chatbot-frontend/
+  docs/                  Documentation, captures, performance
+  public/                Ressources statiques
+  scripts/               Vérifications (budgets, tailles, etc.)
+  src/
+    components/          Composants UI réutilisables
+    config/              Schéma de config, valeurs par défaut, i18n, labels
+    design/              Tokens et styles globaux
+    features/            Écrans métier (chatbot, admin-settings, dashboard...)
+    lib/                 API client, auth, utilitaires
+    app/                 Shell applicatif
+    router.tsx           Routage
+    main.tsx             Point d'entrée
 ```
 
 ---
@@ -343,30 +344,21 @@ docs/
 
 | Commande | Description |
 |---|---|
-| `npm run dev` | Démarre le serveur de développement Vite. |
-| `npm run build` | Génère le build de production. |
-| `npm run preview` | Prévisualise le build de production. |
-| `npm run typecheck` | Vérifie les types TypeScript. |
-| `npm run lint` | Analyse ESLint. |
-| `npm run verify` | Vérification complète (typecheck, lint, build et budgets). |
+| `npm run dev` | Serveur de développement Vite |
+| `npm run build` | Build de production |
+| `npm run preview` | Prévisualisation du build |
+| `npm run typecheck` | Vérification TypeScript (`tsc --noEmit`) |
+| `npm run lint` | ESLint |
+| `npm run size:check` | Contrôle des budgets de taille |
+| `npm run verify` | Chaîne complète : typecheck + lint + build + size:check |
 
 ---
 
 ## Documentation
 
-- [README racine du monorepo](../README.md)
-- [Index de la documentation](docs/README.md)
-- [Notifications](docs/notifications.md)
-- [Performance](docs/performance/README.md)
-- [Budgets de performance](docs/performance/budgets.md)
-- [Feuille de route](docs/roadmap.md)
-- [Documentation back-end](../chatbot-backend/readme.md)
-
----
-
-## Sécurité
-
-- Ne pas versionner de secrets (`.env`, clés, jetons).
-- Les questions saisies ne doivent contenir **aucune donnée personnelle** (NIR, numéro de sécurité sociale, coordonnées personnelles).
-- Les documents PDF exposés à l'assistant doivent être validés et approuvés côté administration.
-- Le front-end applique les règles d'interface, mais la sécurité est garantie par le back-end.
+- [README racine](../README.md) — architecture globale, base de données, RAG, BPMN, API.
+- [Back-end](../chatbot-backend/readme.md) — API Spring Boot.
+- [Docs front-end](docs/README.md) — index de la documentation.
+- [Notifications](docs/notifications.md) — spécification du centre de notifications.
+- [Feuille de route](docs/roadmap.md) — plan et avancement.
+- [Performance](docs/performance/README.md) — méthode, budgets, baseline, journal.
