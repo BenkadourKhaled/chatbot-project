@@ -21,6 +21,17 @@
 
 > **Vous découvrez le projet ?** Suivez la [démo guidée pas à pas](docs/demo.md) (10 minutes : comptes, questions à poser, résultats attendus et preuves automatisées).
 
+<details>
+<summary><strong>Pour un recruteur (aperçu en 60 s)</strong></summary>
+
+- **Ce que ça prouve** : un assistant qui ne répond qu'à partir de sources officielles (Q/R publiées + PDF approuvés), refuse hors source, cite ses sources, gère FR/AR (RTL), DLP, RBAC et audit sans PII.
+- **Voir la démo** : [GIF (parcours réel Playwright)](chatbot-frontend/docs/screenshots/demo-chatbot.gif) · [démo guidée pas à pas](docs/demo.md).
+- **Preuves qualité** : [CI GitHub Actions](https://github.com/BenkadourKhaled/chatbot-project/actions) (49 tests backend + 8 E2E + évaluation RAG) · [rapport RAG 19/19](docs/evaluation/rag-eval-report.md) · [ADR](docs/adr/README.md).
+- **Lancer en local** : `docker compose up -d --build` puis `http://localhost:8080` (comptes de démo dans la [démo guidée](docs/demo.md)).
+- **Version** : [notes de version v1.0-demo](docs/releases/v1.0-demo.md).
+
+</details>
+
 | | |
 |---|---|
 | **Version** | 1.0 |
@@ -1254,6 +1265,7 @@ Le workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) exécute troi
 | [`chatbot-frontend/docs/performance/budgets.md`](chatbot-frontend/docs/performance/budgets.md) | Budgets de poids et de Web Vitals. |
 | [`chatbot-backend/readme.md`](chatbot-backend/readme.md) | Documentation de l'API back-end. |
 | [`docs/demo.md`](docs/demo.md) | Démo guidée pas à pas : comptes, parcours agent/superviseur/admin, résultats attendus, dépannage. |
+| [`docs/releases/v1.0-demo.md`](docs/releases/v1.0-demo.md) | Notes de version `v1.0-demo` (périmètre, preuves, limites, démarrage). |
 | [`docs/evaluation/rag-eval-report.md`](docs/evaluation/rag-eval-report.md) | Rapport de référence de l'évaluation RAG (19 questions, 100 %, latences). |
 | [`scripts/rag-eval/README.md`](scripts/rag-eval/README.md) | Harnais d'évaluation RAG : options, format du jeu de questions, cadence. |
 | [`docs/adr/README.md`](docs/adr/README.md) | Décisions d'architecture (ADR-0001 à ADR-0009) : RAG sourcé, pgvector, SSE, sécurité, approbation documentaire, licence, E2E/CI, observabilité/OpenAPI, évaluation RAG. |
