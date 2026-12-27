@@ -251,7 +251,7 @@ La boîte de bienvenue s'affiche uniquement lors de la première arrivée sur l'
 |---|---|
 | **Authentification** | Connexion e-mail/mot de passe, session JWT, rafraîchissement de jeton, déconnexion. |
 | **Saisie rapide** | Formulaire structuré, catégorisation, contrôle DLP à la saisie, suggestions, historique des saisies. |
-| **Assistant Q/R (chatbot)** | Réponses sourcées (Q/R publiées + PDF approuvés), citations, refus explicite sans source, smalltalk (salutations), affichage en streaming (SSE), FR/AR. Configurable par l'admin : nom, message d'accueil FR/AR, suggestions, badges de confiance, avertissement. |
+| **Assistant Q/R (chatbot)** | Réponses sourcées (Q/R publiées + PDF approuvés), citations, refus explicite sans source, smalltalk (salutations), affichage en streaming (SSE), FR/AR. Configurable par l'admin : nom, message d'accueil FR/AR, suggestions, badges de confiance, avertissement, bloc sources (masqué par défaut). |
 | **Réponses officielles** | Recherche, filtres, détail, cycle brouillon/publié, signalement. |
 | **Classement & pipeline** | Regroupement des questions, tendances, conversion en réponse officielle. |
 | **Tableau de bord & qualité** | Indicateurs d'activité/couverture, détection d'anomalies et de questions à corriger. |

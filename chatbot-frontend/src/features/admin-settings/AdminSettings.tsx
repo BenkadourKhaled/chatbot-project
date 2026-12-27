@@ -710,6 +710,10 @@ function ChatbotSettingsTab() {
           <input type="checkbox" checked={c.showDisclaimer} onChange={(e) => update({ showDisclaimer: e.target.checked })} />
           {lang === 'ar' ? 'إظهار التنبيه' : 'Afficher l’avertissement'}
         </label>
+        <label className="flex items-center gap-2 text-sm text-neutral-700">
+          <input type="checkbox" checked={c.showSources} onChange={(e) => update({ showSources: e.target.checked })} />
+          {lang === 'ar' ? 'إظهار كتلة المصادر' : 'Afficher le bloc sources'}
+        </label>
         <div className="max-w-xs">
           <Input label={lang === 'ar' ? 'عدد الاقتراحات' : 'Nombre de suggestions'} type="number" min={1} max={8} value={String(c.maxSuggestions)} onChange={(e) => update({ maxSuggestions: Math.max(1, Math.min(8, Number(e.target.value) || 4)) })} />
         </div>

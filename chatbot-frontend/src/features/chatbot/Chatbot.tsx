@@ -518,7 +518,7 @@ export function Chatbot() {
                 )}
               </div>
 
-              {false && response.sources.length > 0 && (
+              {chatbotCfg.showSources && response.sources.length > 0 && (
                 <div className="mt-4 border-t border-neutral-100 pt-3">
                   <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-neutral-500">
                     <BookOpen size={13} className="text-neutral-400" />

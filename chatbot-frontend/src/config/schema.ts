@@ -141,6 +141,7 @@ export const chatbotConfigSchema = z.object({
   showSuggestions: z.boolean().default(true),
   showTrustBadges: z.boolean().default(true),
   showDisclaimer: z.boolean().default(true),
+  showSources: z.boolean().default(false),
   maxSuggestions: z.number().default(4),
   suggestions: z.array(chatbotSuggestionSchema).default([]),
 });
@@ -201,6 +202,7 @@ export const uiConfigSchema = z.object({
     showSuggestions: true,
     showTrustBadges: true,
     showDisclaimer: true,
+    showSources: false,
     maxSuggestions: 4,
     suggestions: [],
   }),

@@ -104,6 +104,7 @@ export const defaultConfig: UIConfig = {
     showSuggestions: true,
     showTrustBadges: true,
     showDisclaimer: true,
+    showSources: false,
     maxSuggestions: 4,
     suggestions: [
       { id: 'cs1', fr: 'Comment créer mon compte client en ligne ?', ar: 'كيف أنشئ حسابي على الإنترنت؟', active: true },

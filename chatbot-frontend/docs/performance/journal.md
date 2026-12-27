@@ -1484,7 +1484,7 @@ budgets inchangés, harnais 11/11 / 11/11 / 9/9 (0 refetch) / 17/17.
 **Périmètre** : UI/UX du chatbot (accueil modernisé, suggestions configurables, en-tête/nom configurable, badges/avertissement affichables), configuration admin dédiée, captures professionnelles, mise à jour README.
 
 **Front** (pas de changement backend RAG) :
-- `config/schema.ts` + `config/defaults.ts` : nouveau bloc `chatbot` (nom FR/AR, message d’accueil FR/AR, suggestions actives, `showSuggestions/showTrustBadges/showDisclaimer`, `maxSuggestions`) avec valeurs par défaut (rétrocompatible via Zod defaults).
+- `config/schema.ts` + `config/defaults.ts` : nouveau bloc `chatbot` (nom FR/AR, message d’accueil FR/AR, suggestions actives, `showSuggestions/showTrustBadges/showDisclaimer/showSources`, `maxSuggestions`) avec valeurs par défaut (rétrocompatible via Zod defaults). `showSources` vaut `false` par défaut : le bloc sources reste masqué dans l’UI sauf activation explicite par l’admin.
 - `features/chatbot/Chatbot.tsx` : lecture de la config ; accueil modernisé (avatar gradient, cartes suggestions arrondies, hover) ; suggestions configurées puis repli sur les dernières Q/R publiées ; toggles badges/avertissement ; nom affiché dans l’en-tête. Flux de réponse sourcée/streaming et masquage du bloc sources conservés.
 - `features/admin-settings/AdminSettings.tsx` : onglet admin **Chatbot** (identité, accueil FR/AR, suggestions, comportement).
 

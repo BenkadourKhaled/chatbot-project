@@ -204,7 +204,7 @@ Ce dépôt n'est pas un simple chatbot : c'est un produit métier complet, conç
 - Modes de réponse explicites : `OFFICIAL_QA`, `EXTRACTIVE`, `LLM` (optionnel), `NO_ANSWER`, `SMALLTALK` (salutations/politesse, sans source).
 - Refus explicite en l'absence de source fiable.
 - Réponse en français ou en arabe selon la langue détectée ; diffusion en streaming (SSE) pour un affichage progressif.
-- Assistant configurable côté administration : nom, message d’accueil FR/AR, suggestions, badges de confiance, avertissement.
+- Assistant configurable côté administration : nom, message d’accueil FR/AR, suggestions, badges de confiance, avertissement, bloc sources (masqué par défaut).
 - Limitation de débit : **20 requêtes par minute et par utilisateur**.
 
 ### 3.5 Base documentaire
