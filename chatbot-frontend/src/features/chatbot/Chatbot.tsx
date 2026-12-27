@@ -79,6 +79,8 @@ function TrustChip({ icon, label }: { icon: ReactNode; label: string }) {
 export function Chatbot() {
   const { t, lang } = useI18n();
   const { config } = useConfig();
+  const chatbotCfg = config.chatbot;
+  const chatbotName = lang === 'ar' ? chatbotCfg.nameAr : chatbotCfg.nameFr;
 
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [draft, setDraft] = useState('');
@@ -98,12 +100,20 @@ export function Chatbot() {
     return `turn-${seqRef.current}`;
   }, []);
 
-  /* Suggested questions: recent published Q/R only, so a click always
-     probes a real official answer instead of a hard-coded example. */
+  /* Suggested questions: configured suggestions first, then recent published Q/R. */
   useEffect(() => {
+    const configured = (chatbotCfg.suggestions || [])
+      .filter((s) => s.active && (s.fr.trim() || s.ar.trim()))
+      .map((s) => (lang === 'ar' ? (s.ar || s.fr) : (s.fr || s.ar)))
+      .filter(Boolean)
+      .slice(0, Math.max(1, chatbotCfg.maxSuggestions || 4));
+    if (configured.length > 0) {
+      setSuggestions(configured);
+      return;
+    }
+
     const controller = new AbortController();
     let active = true;
-
     searchPublishedQa({ page: 0, size: 4, sort: 'recent', dir: 'desc' }, controller.signal)
       .then((page) => {
         if (!active) return;
@@ -112,17 +122,16 @@ export function Chatbot() {
           const value = lang === 'ar' ? qa.questionAr || qa.questionFr : qa.questionFr;
           if (value && !values.includes(value)) values.push(value);
         }
-        setSuggestions(values.slice(0, 4));
+        setSuggestions(values.slice(0, Math.max(1, chatbotCfg.maxSuggestions || 4)));
       })
       .catch(() => {
         if (active && !controller.signal.aborted) setSuggestions([]);
       });
-
     return () => {
       active = false;
       controller.abort();
     };
-  }, [lang]);
+  }, [lang, chatbotCfg.suggestions, chatbotCfg.maxSuggestions]);
 
   // Scroll only the message pane; the page itself must not jump.
   useEffect(() => {
@@ -468,7 +477,7 @@ export function Chatbot() {
 
         <div className="min-w-0 flex-1">
           <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="text-xs font-semibold text-neutral-700">{t('chatbot.title')}</span>
+            <span className="text-xs font-semibold text-neutral-700">{chatbotName}</span>
             {frame.badge}
             <span className="text-[11px] text-neutral-400">
               {response.detectedLang === 'ar' ? t('chatbot.lang-ar') : t('chatbot.lang-fr')}
@@ -545,7 +554,7 @@ export function Chatbot() {
                 </div>
               )}
 
-              {response.disclaimer && (
+              {chatbotCfg.showDisclaimer && response.disclaimer && (
                 <div className="mt-3 flex items-start gap-2 rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2">
                   <ShieldCheck size={13} className="mt-0.5 flex-shrink-0 text-neutral-400" />
                   <p className="text-[11px] leading-relaxed text-neutral-500">
@@ -582,7 +591,7 @@ export function Chatbot() {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-xl font-semibold tracking-tight text-neutral-900">
-                    {t('chatbot.title')}
+                    {chatbotName}
                   </h1>
                   <Badge color="success" icon={<ShieldCheck size={12} />}>
                     {t('chatbot.official-badge')}
@@ -607,12 +616,14 @@ export function Chatbot() {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 border-t border-neutral-100 bg-white px-4 py-2 sm:px-5">
-            <TrustChip icon={<BadgeCheck size={12} />} label={t('chatbot.trust-official')} />
-            <TrustChip icon={<BookOpen size={12} />} label={t('chatbot.trust-cited')} />
-            <TrustChip icon={<LockKeyhole size={12} />} label={t('chatbot.trust-private')} />
-            <TrustChip icon={<Languages size={12} />} label={t('chatbot.trust-bilingual')} />
-          </div>
+          {chatbotCfg.showTrustBadges && (
+            <div className="flex flex-wrap items-center gap-1.5 border-t border-neutral-100 bg-white px-4 py-2 sm:px-5">
+              <TrustChip icon={<BadgeCheck size={12} />} label={t('chatbot.trust-official')} />
+              <TrustChip icon={<BookOpen size={12} />} label={t('chatbot.trust-cited')} />
+              <TrustChip icon={<LockKeyhole size={12} />} label={t('chatbot.trust-private')} />
+              <TrustChip icon={<Languages size={12} />} label={t('chatbot.trust-bilingual')} />
+            </div>
+          )}
         </header>
 
         <section className="flex h-[calc(100vh-17rem)] min-h-[440px] flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm">
@@ -621,29 +632,31 @@ export function Chatbot() {
             role="log"
             aria-live="polite"
             aria-busy={pending}
-            aria-label={t('chatbot.title')}
+            aria-label={chatbotName}
             className="flex-1 space-y-5 overflow-y-auto bg-neutral-50/70 p-4 sm:p-5"
           >
             {emptyConversation && (
-              <div className="flex flex-col items-center justify-center px-2 py-6 text-center sm:py-10">
+              <div className="flex flex-col items-center justify-center px-2 py-8 text-center sm:py-12">
                 <div className="relative">
-                  <div className="absolute inset-0 rounded-full bg-primary-200/60 blur-xl" />
-                  <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-600 to-primary-800 text-white shadow-lg shadow-primary-900/15">
-                    <Bot size={30} />
+                  <div className="absolute inset-0 rounded-full bg-primary-200/60 blur-2xl scale-150" />
+                  <div className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-primary-500 via-primary-600 to-primary-800 text-white shadow-xl shadow-primary-900/20 ring-4 ring-white">
+                    <Bot size={36} />
                   </div>
                 </div>
 
-                <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-600">
-                  {t('chatbot.welcome-eyebrow')}
+                <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-600">
+                  {lang === 'ar' ? chatbotCfg.welcomeEyebrowAr : chatbotCfg.welcomeEyebrowFr}
                 </p>
-                <h2 className="mt-1 text-xl font-semibold text-neutral-800">{t('chatbot.welcome-title')}</h2>
-                <p className="mt-2 max-w-xl text-sm leading-relaxed text-neutral-500">
-                  {t('chatbot.welcome-desc')}
+                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-neutral-900">
+                  {lang === 'ar' ? chatbotCfg.welcomeTitleAr : chatbotCfg.welcomeTitleFr}
+                </h2>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-neutral-500">
+                  {lang === 'ar' ? chatbotCfg.welcomeDescAr : chatbotCfg.welcomeDescFr}
                 </p>
 
-                {suggestions.length > 0 && (
-                  <div className="mt-6 w-full max-w-2xl text-start">
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-neutral-400">
+                {chatbotCfg.showSuggestions && suggestions.length > 0 && (
+                  <div className="mt-8 w-full max-w-2xl text-start">
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-neutral-400">
                       {t('chatbot.suggestions')}
                     </p>
                     <div className="grid gap-2 sm:grid-cols-2">
@@ -652,17 +665,17 @@ export function Chatbot() {
                           key={question}
                           type="button"
                           onClick={() => submitQuestion(question)}
-                          className="group flex items-start gap-2.5 rounded-lg border border-neutral-200 bg-white p-3 text-start shadow-sm transition-all hover:border-primary-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                          className="group flex items-start gap-3 rounded-xl border border-neutral-200/80 bg-white p-3.5 text-start shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                         >
-                          <span className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md bg-primary-50 text-primary-600 transition-colors group-hover:bg-primary-100">
-                            <MessageSquare size={14} />
+                          <span className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600 transition-colors group-hover:bg-primary-100">
+                            <MessageSquare size={15} />
                           </span>
                           <span dir="auto" className="min-w-0 flex-1 text-start text-sm leading-snug text-neutral-700 line-clamp-2">
                             {question}
                           </span>
                           <ArrowUpRight
                             size={14}
-                            className="mt-0.5 flex-shrink-0 text-neutral-300 transition-colors group-hover:text-primary-500"
+                            className="mt-1 flex-shrink-0 text-neutral-300 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary-500"
                           />
                         </button>
                       ))}
@@ -670,8 +683,8 @@ export function Chatbot() {
                   </div>
                 )}
 
-                <div className="mt-5 flex max-w-xl items-start gap-2 rounded-lg border border-neutral-200 bg-white px-3 py-2 text-start">
-                  <LockKeyhole size={14} className="mt-0.5 flex-shrink-0 text-neutral-400" />
+                <div className="mt-6 inline-flex max-w-xl items-center gap-2 rounded-full border border-neutral-200 bg-white/80 px-4 py-2 text-start shadow-sm backdrop-blur">
+                  <LockKeyhole size={14} className="flex-shrink-0 text-primary-500" />
                   <p className="text-[11px] leading-relaxed text-neutral-500">{t('chatbot.privacy')}</p>
                 </div>
               </div>

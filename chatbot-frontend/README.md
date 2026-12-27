@@ -73,7 +73,7 @@ La boîte de bienvenue s'affiche uniquement lors de la première arrivée sur l'
 
 ![Agent — Assistant Q/R (discussion vide)](docs/screenshots/agent-chatbot-empty.png)
 
-**Assistant Q/R — réponse sourcée**
+**Assistant Q/R — réponse sourcée (streaming)**
 
 ![Agent — Assistant Q/R (réponse sourcée)](docs/screenshots/agent-chatbot-answer.png)
 
@@ -210,6 +210,10 @@ La boîte de bienvenue s'affiche uniquement lors de la première arrivée sur l'
 **Catégories**
 
 ![Administrateur — Catégories](docs/screenshots/admin-admin-tab-categories.png)
+
+**Administration — chatbot (configurable)**
+
+![Administrateur — Configuration du chatbot](docs/screenshots/admin-admin-tab-chatbot.png)
 
 **Documents PDF**
 

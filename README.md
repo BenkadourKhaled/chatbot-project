@@ -94,6 +94,10 @@ Le **Portail Agent & Guichet** centralise le traitement des questions posées pa
 
 ![Administration des documents PDF](chatbot-frontend/docs/screenshots/admin-admin-tab-documents.png)
 
+### Administration — configuration du chatbot
+
+![Administration du chatbot](chatbot-frontend/docs/screenshots/admin-admin-tab-chatbot.png)
+
 ### Administration — utilisateurs
 
 ![Administration des utilisateurs](chatbot-frontend/docs/screenshots/admin-admin-tab-users.png)
@@ -130,14 +134,15 @@ Le **Portail Agent & Guichet** centralise le traitement des questions posées pa
 
 ### 3.4 Assistant Q/R
 
-- Interface de dialogue intégrée au portail.
+- Interface de dialogue intégrée au portail, avec accueil configurable et suggestions de questions.
 - Réponses fondées **uniquement** sur des sources officielles :
   - questions/réponses publiées ;
   - extraits de documents PDF approuvés.
 - Citations numérotées avec document et page.
-- Modes de réponse explicites : `OFFICIAL_QA`, `EXTRACTIVE`, `LLM` (optionnel), `NO_ANSWER`.
+- Modes de réponse explicites : `OFFICIAL_QA`, `EXTRACTIVE`, `LLM` (optionnel), `NO_ANSWER`, `SMALLTALK` (salutations/politesse, sans source).
 - Refus explicite en l'absence de source fiable.
-- Réponse en français ou en arabe selon la langue détectée.
+- Réponse en français ou en arabe selon la langue détectée ; diffusion en streaming (SSE) pour un affichage progressif.
+- Assistant configurable côté administration : nom, message d’accueil FR/AR, suggestions, badges de confiance, avertissement.
 - Limitation de débit : **20 requêtes par minute et par utilisateur**.
 
 ### 3.5 Base documentaire
@@ -492,9 +497,82 @@ sequenceDiagram
 
 ## 8. BPMN — Processus fondamentaux
 
-Les diagrammes ci-dessous décrivent les processus métier essentiels au format BPMN (événements, tâches, passerelles et couloirs), rendus nativement par GitLab via Mermaid.
+Les diagrammes ci-dessous décrivent les processus métier de la solution au format BPMN (événements de début/fin, tâches, passerelles, couloirs par acteur), rendus en Mermaid. Ils couvrent l'ensemble des fonctionnalités du portail.
 
-### 8.1 Traitement d'une question usager
+### 8.1 Authentification et session
+
+```mermaid
+flowchart LR
+    classDef startEvent fill:#ffffff,stroke:#1f2937,stroke-width:2px
+    classDef endEvent fill:#ecfdf5,stroke:#16a34a,stroke-width:2px
+    classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
+    classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
+    classDef err fill:#fef2f2,stroke:#dc2626,stroke-width:1px
+
+    subgraph U["Utilisateur"]
+        A0(("Début")):::startEvent
+        A1["Saisir e-mail / mot de passe"]:::task
+        A6["Utiliser le portail"]:::task
+        A7["Demander la déconnexion"]:::task
+        A8(("Fin")):::endEvent
+    end
+
+    subgraph SYS["Système / API"]
+        S1["Vérifier les identifiants"]:::task
+        S2{"Identifiants valides ?"}:::gate
+        S3["Émettre JWT d'accès + refresh token"]:::task
+        S4["Créer la session"]:::task
+        S5{"Jeton d'accès expiré ?"}:::gate
+        S6["Renouveler via refresh token"]:::task
+        S7{"Refresh valide ?"}:::gate
+        S8["Révoquer la session"]:::task
+        S9["Refuser l'accès"]:::err
+    end
+
+    A0 --> A1 --> S1 --> S2
+    S2 -->|"Oui"| S3 --> S4 --> A6
+    S2 -->|"Non"| S9 --> A1
+    A6 --> S5
+    S5 -->|"Non"| A6
+    S5 -->|"Oui"| S6 --> S7
+    S7 -->|"Oui"| A6
+    S7 -->|"Non"| S9
+    A6 --> A7 --> S8 --> A8
+```
+
+### 8.2 Saisie rapide d'une question usager
+
+```mermaid
+flowchart LR
+    classDef startEvent fill:#ffffff,stroke:#1f2937,stroke-width:2px
+    classDef endEvent fill:#ecfdf5,stroke:#16a34a,stroke-width:2px
+    classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
+    classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
+    classDef err fill:#fef2f2,stroke:#dc2626,stroke-width:1px
+
+    subgraph AGENT["Agent / Guichet"]
+        A0(("Début")):::startEvent
+        A1["Recevoir la question de l'usager"]:::task
+        A2["Saisir la question (FR/AR, catégorie)"]:::task
+        A3["Corriger / anonymiser la saisie"]:::task
+        A4(("Fin")):::endEvent
+    end
+
+    subgraph SYS["Système"]
+        S1["Contrôle DLP (données personnelles)"]:::task
+        S2{"Donnée personnelle détectée ?"}:::gate
+        S3["Bloquer l'enregistrement"]:::err
+        S4["Enregistrer la question"]:::task
+        S5["Notifier les superviseurs"]:::task
+        S6["Afficher l'historique / confirmation"]:::task
+    end
+
+    A0 --> A1 --> A2 --> S1 --> S2
+    S2 -->|"Oui"| S3 --> A3 --> A2
+    S2 -->|"Non"| S4 --> S5 --> S6 --> A4
+```
+
+### 8.3 Cycle de vie d'une réponse officielle
 
 ```mermaid
 flowchart LR
@@ -503,39 +581,76 @@ flowchart LR
     classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
     classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
 
-    subgraph AGENT["Agent / Guichet"]
-        A0(("Début")):::startEvent
-        A1["Recevoir la question"]:::task
-        A2{"Données personnelles détectées ?"}:::gate
-        A3["Corriger ou anonymiser"]:::task
-        A4["Enregistrer la question"]:::task
-        A0 --> A1 --> A2
-        A2 -->|"Oui"| A3 --> A1
-        A2 -->|"Non"| A4
+    subgraph SUP["Superviseur / Administrateur"]
+        B0(("Début")):::startEvent
+        B1["Analyser la question / le signalement"]:::task
+        B2{"Réponse existante ?"}:::gate
+        B3["Créer un brouillon de réponse"]:::task
+        B4["Mettre à jour la réponse"]:::task
+        B5["Compléter FR/AR, catégorie, références"]:::task
+        B6{"Validation métier ?"}:::gate
+        B7["Publier la réponse officielle"]:::task
+        B8(("Fin")):::endEvent
     end
 
     subgraph SYS["Système"]
-        S1["Contrôle DLP et persistance"]:::task
-        S2["Notification des superviseurs"]:::task
-        A4 --> S1 --> S2
+        S1["Enregistrer le brouillon"]:::task
+        S2["Indexer la Q/R publiée"]:::task
+        S3["Notifier les agents concernés"]:::task
     end
 
-    subgraph SUP["Superviseur / Administrateur"]
-        B1["Analyser et classer"]:::task
-        B2{"Réponse existante ?"}:::gate
-        B3["Mettre à jour la réponse"]:::task
-        B4["Rédiger la réponse officielle"]:::task
-        B5["Valider et publier"]:::task
-        B6["Notifier les agents"]:::task
-        B7(("Fin")):::endEvent
-        S2 --> B1 --> B2
-        B2 -->|"Oui"| B3 --> B5
-        B2 -->|"Non"| B4 --> B5
-        B5 --> B6 --> B7
-    end
+    B0 --> B1 --> B2
+    B2 -->|"Non"| B3 --> S1 --> B5
+    B2 -->|"Oui"| B4 --> B5
+    B5 --> B6
+    B6 -->|"Non"| B3
+    B6 -->|"Oui"| B7 --> S2 --> S3 --> B8
 ```
 
-### 8.2 Ingestion et approbation d'un document
+### 8.4 Assistant Q/R — réponse sourcée (chatbot)
+
+```mermaid
+flowchart LR
+    classDef startEvent fill:#ffffff,stroke:#1f2937,stroke-width:2px
+    classDef endEvent fill:#ecfdf5,stroke:#16a34a,stroke-width:2px
+    classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
+    classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
+    classDef refusal fill:#fef2f2,stroke:#dc2626,stroke-width:1.5px
+
+    subgraph U["Utilisateur"]
+        U0(("Question")):::startEvent
+        U1["Saisir la question"]:::task
+        U2["Recevoir la réponse en streaming"]:::task
+        U3(("Fin")):::endEvent
+    end
+
+    subgraph API["Système / API"]
+        S1["Auth JWT + contrôle débit (20/min)"]:::task
+        S2["Détecter langue / salutation"]:::task
+        S3{"Smalltalk (bonjour/merci) ?"}:::gate
+        S4["Réponse de politesse (SMALLTALK)"]:::task
+        S5["Rechercher Q/R publiées"]:::task
+        S6{"Q/R pertinente ?"}:::gate
+        S7["Composer réponse OFFICIAL_QA"]:::task
+        S8["Recherche hybride documents approuvés"]:::task
+        S9{"Extraits pertinents ?"}:::gate
+        S10["Composer réponse EXTRACTIVE / LLM"]:::task
+        S11["Refus explicite NO_ANSWER"]:::refusal
+        S12["Ajouter sources + audit SHA-256"]:::task
+        S13["Diffuser SSE (meta/delta/done)"]:::task
+    end
+
+    U0 --> U1 --> S1 --> S2 --> S3
+    S3 -->|"Oui"| S4 --> S12
+    S3 -->|"Non"| S5 --> S6
+    S6 -->|"Oui"| S7 --> S12
+    S6 -->|"Non"| S8 --> S9
+    S9 -->|"Oui"| S10 --> S12
+    S9 -->|"Non"| S11 --> S12
+    S12 --> S13 --> U2 --> U3
+```
+
+### 8.5 Ingestion et approbation d'un document PDF
 
 ```mermaid
 flowchart LR
@@ -550,30 +665,30 @@ flowchart LR
         D2["Suivre l'ingestion"]:::task
         D3{"Document conforme ?"}:::gate
         D4["Approuver"]:::task
-        D5["Rejeter ou corriger"]:::task
-        D6["Document disponible pour le RAG"]:::task
-        D7(("Fin")):::endEvent
-        D0 --> D1 --> D2 --> D3
-        D3 -->|"Oui"| D4 --> D6 --> D7
-        D3 -->|"Non"| D5 --> D1
+        D5["Rejeter / corriger"]:::task
+        D6(("Fin")):::endEvent
     end
 
     subgraph SYS["Traitement automatique"]
-        X1["Extraction PDFBox"]:::task
-        X2{"Texte suffisant ?"}:::gate
-        X3["OCR Tesseract fra+ara"]:::task
-        X4["Nettoyage"]:::task
-        X5["Découpage"]:::task
-        X6["Embeddings bge-m3"]:::task
-        X7["Stockage pgvector et indexation"]:::task
-        D1 --> X1 --> X2
-        X2 -->|"Non"| X3 --> X4
-        X2 -->|"Oui"| X4
-        X4 --> X5 --> X6 --> X7 --> D2
+        X1["Contrôle type/taille/SHA-256"]:::task
+        X2["Extraction PDFBox"]:::task
+        X3{"Texte suffisant ?"}:::gate
+        X4["OCR Tesseract fra+ara"]:::task
+        X5["Nettoyage + découpage"]:::task
+        X6["Embeddings bge-m3 (1024)"]:::task
+        X7["Stockage pgvector + indexation"]:::task
+        X8["Document exposé au RAG"]:::task
     end
+
+    D0 --> D1 --> X1 --> X2 --> X3
+    X3 -->|"Non"| X4 --> X5
+    X3 -->|"Oui"| X5
+    X5 --> X6 --> X7 --> D2 --> D3
+    D3 -->|"Oui"| D4 --> X8 --> D6
+    D3 -->|"Non"| D5 --> D1
 ```
 
-### 8.3 Réponse assistée à une question
+### 8.6 Classement, pipeline et conversion en réponse officielle
 
 ```mermaid
 flowchart LR
@@ -581,29 +696,126 @@ flowchart LR
     classDef endEvent fill:#ecfdf5,stroke:#16a34a,stroke-width:2px
     classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
     classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
-    classDef refusal fill:#fef2f2,stroke:#dc2626,stroke-width:1.5px
 
-    E0(("Question")):::startEvent
-    E1["Authentification et contrôle du débit"]:::task
-    E2["Détection de langue"]:::task
-    E3["Recherche Q/R publiées"]:::task
-    E4{"Q/R pertinente ?"}:::gate
-    E5["Composer la réponse officielle"]:::task
-    E6["Recherche vectorielle<br/>documents approuvés"]:::task
-    E7{"Segments pertinents ?"}:::gate
-    E8["Composer la réponse extractive"]:::task
-    E9["Refus explicite"]:::refusal
-    E10["Citer les sources"]:::task
-    E11(("Réponse")):::endEvent
+    subgraph SUP["Superviseur / Administrateur"]
+        P0(("Début")):::startEvent
+        P1["Consulter le classement des questions"]:::task
+        P2["Regrouper par thème / volume"]:::task
+        P3{"Groupe prêt à convertir ?"}:::gate
+        P4["Convertir en brouillon de Q/R"]:::task
+        P5["Compléter et publier"]:::task
+        P6(("Fin")):::endEvent
+    end
 
-    E0 --> E1 --> E2 --> E3 --> E4
-    E4 -->|"Oui"| E5 --> E10
-    E4 -->|"Non"| E6 --> E7
-    E7 -->|"Oui"| E8 --> E10
-    E7 -->|"Non"| E9
-    E10 --> E11
-    E9 --> E11
+    subgraph SYS["Système"]
+        S1["Calculer volume / tendances"]:::task
+        S2["Mettre à jour le pipeline"]:::task
+        S3["Lier les questions sources"]:::task
+        S4["Publier et notifier"]:::task
+    end
+
+    P0 --> P1 --> S1 --> P2 --> S2 --> P3
+    P3 -->|"Non"| P1
+    P3 -->|"Oui"| P4 --> S3 --> P5 --> S4 --> P6
 ```
+
+### 8.7 Pilotage qualité et tableau de bord
+
+```mermaid
+flowchart LR
+    classDef startEvent fill:#ffffff,stroke:#1f2937,stroke-width:2px
+    classDef endEvent fill:#ecfdf5,stroke:#16a34a,stroke-width:2px
+    classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
+    classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
+
+    subgraph SUP["Superviseur / Administrateur"]
+        Q0(("Début")):::startEvent
+        Q1["Ouvrir le tableau de bord"]:::task
+        Q2["Analyser volumes, couverture, lacunes"]:::task
+        Q3{"Anomalie / question à corriger ?"}:::gate
+        Q4["Traiter la question / réponse"]:::task
+        Q5(("Fin")):::endEvent
+    end
+
+    subgraph SYS["Système"]
+        S1["Agréger statistiques et indicateurs"]:::task
+        S2["Signaler questions sans réponse / incohérences"]:::task
+        S3["Mettre à jour les indicateurs"]:::task
+    end
+
+    Q0 --> Q1 --> S1 --> Q2 --> S2 --> Q3
+    Q3 -->|"Oui"| Q4 --> S3 --> Q1
+    Q3 -->|"Non"| Q5
+```
+
+### 8.8 Notifications
+
+```mermaid
+flowchart LR
+    classDef startEvent fill:#ffffff,stroke:#1f2937,stroke-width:2px
+    classDef endEvent fill:#ecfdf5,stroke:#16a34a,stroke-width:2px
+    classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
+    classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
+
+    subgraph SYS["Système"]
+        N0(("Événement métier")):::startEvent
+        N1["Créer la notification"]:::task
+        N2["Cibler les destinataires (rôle/utilisateur)"]:::task
+        N3["Stocker + exposer le compteur non-lus"]:::task
+    end
+
+    subgraph U["Utilisateur"]
+        U1["Consulter le centre de notifications"]:::task
+        U2{"Action ?"}:::gate
+        U3["Marquer une notification comme lue"]:::task
+        U4["Tout marquer comme lu"]:::task
+        U5["Ouvrir l'élément concerné"]:::task
+        U6(("Fin")):::endEvent
+    end
+
+    N0 --> N1 --> N2 --> N3 --> U1 --> U2
+    U2 -->|"Lire"| U3 --> U6
+    U2 -->|"Tout lire"| U4 --> U6
+    U2 -->|"Ouvrir"| U5 --> U6
+```
+
+### 8.9 Administration et configuration (dont chatbot)
+
+```mermaid
+flowchart LR
+    classDef startEvent fill:#ffffff,stroke:#1f2937,stroke-width:2px
+    classDef endEvent fill:#ecfdf5,stroke:#16a34a,stroke-width:2px
+    classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
+    classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
+
+    subgraph ADM["Administrateur"]
+        A0(("Début")):::startEvent
+        A1["Ouvrir l'administration"]:::task
+        A2{"Action ?"}:::gate
+        A3["Gérer utilisateurs / rôles"]:::task
+        A4["Gérer catégories / référentiels"]:::task
+        A5["Gérer documents PDF"]:::task
+        A6["Configurer le chatbot (nom, accueil, suggestions, comportement)"]:::task
+        A7["Configurer formulaires / DLP / seuils"]:::task
+        A8(("Fin")):::endEvent
+    end
+
+    subgraph SYS["Système"]
+        S1["Valider et persister la configuration"]:::task
+        S2["Appliquer côté interface / API"]:::task
+        S3["Journaliser / contrôler les accès"]:::task
+    end
+
+    A0 --> A1 --> A2
+    A2 -->|"Utilisateurs"| A3 --> S1
+    A2 -->|"Catégories"| A4 --> S1
+    A2 -->|"Documents"| A5 --> S1
+    A2 -->|"Chatbot"| A6 --> S1
+    A2 -->|"Paramètres"| A7 --> S1
+    S1 --> S2 --> S3 --> A8
+```
+
+---
 
 ---
 

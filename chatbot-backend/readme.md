@@ -12,7 +12,7 @@ API REST Spring Boot assurant l'authentification, la gestion des utilisateurs et
 - **Questions / Réponses officielles** : saisie des questions, recherche paginée, publication de réponses officielles (Q/R), signalements.
 - **Notifications** : flux de notifications in-app par utilisateur.
 - **Base documentaire (RAG)** : import de PDF, extraction de texte/OCR, découpage, indexation vectorielle (pgvector) et approbation avant exposition.
-- **Assistant (chat)** : réponse fondée sur les Q/R publiées et les documents approuvés, avec sources citées et refus explicite en l'absence de source officielle.
+- **Assistant (chat)** : réponse fondée sur les Q/R publiées et les documents approuvés, avec sources citées, refus explicite en l'absence de source officielle, et diffusion en streaming (SSE).
 
 ## Stack technique
 
@@ -120,7 +120,7 @@ La configuration OpenAPI est définie dans `config/OpenAPIConfiguration.java` (S
 | Signalements | `/api/v1/reports` | Signalements de Q/R |
 | Notifications | `/api/v1/notifications` | Notifications utilisateur |
 | Documents KB (admin) | `/api/v1/admin/kb/documents` | Import, indexation, approbation des PDF |
-| Chat | `/api/v1/chat` | `POST /answer`, `GET /search` |
+| Chat | `/api/v1/chat` | `POST /answer`, `POST /answer/stream` (SSE), `GET /search` |
 
 > Les routes sont protégées par JWT et par rôles/privilèges selon le domaine.
 

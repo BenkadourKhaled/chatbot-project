@@ -1477,3 +1477,20 @@ budgets inchangés, harnais 11/11 / 11/11 / 9/9 (0 refetch) / 17/17.
 1. Mesurer (baseline). 2. Un chantier à la fois. 3. Remesurer pareil.
 4. Conserver seulement si le gain tient (≥ 10 % de l'indicateur, ou budget).
 5. Consigner ici.
+---
+
+## Chatbot modernisé + configurable + BPMN/docs (27/12)
+
+**Périmètre** : UI/UX du chatbot (accueil modernisé, suggestions configurables, en-tête/nom configurable, badges/avertissement affichables), configuration admin dédiée, captures professionnelles, mise à jour README.
+
+**Front** (pas de changement backend RAG) :
+- `config/schema.ts` + `config/defaults.ts` : nouveau bloc `chatbot` (nom FR/AR, message d’accueil FR/AR, suggestions actives, `showSuggestions/showTrustBadges/showDisclaimer`, `maxSuggestions`) avec valeurs par défaut (rétrocompatible via Zod defaults).
+- `features/chatbot/Chatbot.tsx` : lecture de la config ; accueil modernisé (avatar gradient, cartes suggestions arrondies, hover) ; suggestions configurées puis repli sur les dernières Q/R publiées ; toggles badges/avertissement ; nom affiché dans l’en-tête. Flux de réponse sourcée/streaming et masquage du bloc sources conservés.
+- `features/admin-settings/AdminSettings.tsx` : onglet admin **Chatbot** (identité, accueil FR/AR, suggestions, comportement).
+
+**Docs / captures** :
+- `README.md` (racine) : section 3.4 mise à jour (configurable + streaming + SMALLTALK) ; capture admin chatbot ajoutée ; section 8 remplacée par 9 BPMN Mermaid couvrant toutes les fonctionnalités (auth/session, saisie+DLP, cycle de vie Q/R, chatbot sourcé, ingestion PDF, classement/pipeline, pilotage qualité, notifications, administration/config chatbot).
+- `chatbot-frontend/README.md` : capture admin chatbot + libellé réponse sourcée (streaming).
+- Captures régénérées (Playwright, 1440×900, deviceScaleFactor 2) : `00-login.png`, `01-login-filled.png`, `agent-00-home.png`, `agent-01-chatbot.png`, `agent-chatbot-answer.png`, `agent-chatbot-no-answer.png`, `agent-chatbot-streaming.png`, `admin-dashboard.png`, `admin-official-answers.png`, `admin-admin-tab-chatbot.png`, `admin-admin-tab-documents.png`, `admin-admin-tab-users.png`.
+
+**Vérification** : `npm.cmd run typecheck` OK ; `npm.cmd run build` OK. Parcours Playwright réel (localhost:5173/8086) : accueil chatbot, question sourcée en streaming, refus hors source, onglet Admin > Chatbot. Non vérifié : mobile réel, capture AR, migration manuelle d’un ancien localStorage sans clé `chatbot` (couvert par défaut Zod).

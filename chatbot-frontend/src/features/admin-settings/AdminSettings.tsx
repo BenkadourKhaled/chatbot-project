@@ -16,10 +16,10 @@ import { UsersTab } from './UsersTab';
 import { CategoriesTab } from './CategoriesTab';
 import { DocumentsTab } from './DocumentsTab';
 
-type AdminTab = 'forms' | 'users' | 'categories' | 'documents' | 'workflow' | 'dlp' | 'thresholds' | 'dashboard' | 'shortcuts' | 'config';
+type AdminTab = 'forms' | 'users' | 'categories' | 'documents' | 'chatbot' | 'workflow' | 'dlp' | 'thresholds' | 'dashboard' | 'shortcuts' | 'config';
 
 export function AdminSettings() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [tab, setTab] = useState<AdminTab>('forms');
 
   const tabs: { id: AdminTab; label: string }[] = [
@@ -27,6 +27,7 @@ export function AdminSettings() {
     { id: 'users', label: t('admin.tab-users') },
     { id: 'categories', label: t('admin.tab-categories') },
     { id: 'documents', label: t('admin.tab-documents') },
+    { id: 'chatbot', label: (lang === 'ar' ? 'المساعد' : 'Chatbot') },
     { id: 'workflow', label: t('admin.tab-workflow') },
     { id: 'dlp', label: t('admin.tab-dlp') },
     { id: 'thresholds', label: t('admin.tab-thresholds') },
@@ -63,6 +64,7 @@ export function AdminSettings() {
       {tab === 'users' && <UsersTab />}
       {tab === 'categories' && <CategoriesTab />}
       {tab === 'documents' && <DocumentsTab />}
+      {tab === 'chatbot' && <ChatbotSettingsTab />}
       {tab === 'workflow' && <WorkflowTab />}
       {tab === 'dlp' && <DlpTab />}
       {tab === 'thresholds' && <ThresholdsTab />}
@@ -617,6 +619,101 @@ function ConfigTab() {
           {lang === 'fr' ? 'Tous les paramètres reviendront aux valeurs par défaut. Cette action est irréversible.' : 'ستعود جميع الإعدادات إلى القيم الافتراضية. هذا الإجراء لا رجعة فيه.'}
         </p>
       </Dialog>
+    </div>
+  );
+}
+function ChatbotSettingsTab() {
+  const { lang } = useI18n();
+  const { config, setConfig } = useConfig();
+  const c = config.chatbot;
+
+  const update = (patch: Partial<typeof c>) => setConfig({ ...config, chatbot: { ...c, ...patch } });
+  const updateSuggestion = (id: string, patch: Partial<typeof c.suggestions[number]>) => {
+    update({ suggestions: c.suggestions.map((s) => (s.id === id ? { ...s, ...patch } : s)) });
+  };
+  const addSuggestion = () => {
+    const id = 'cs-' + Date.now().toString(36);
+    update({ suggestions: [...c.suggestions, { id, fr: '', ar: '', active: true }] });
+  };
+  const removeSuggestion = (id: string) => update({ suggestions: c.suggestions.filter((s) => s.id !== id) });
+
+  return (
+    <div className="space-y-6">
+      <div className="bg-white border border-neutral-200 rounded-lg p-4 space-y-4">
+        <h3 className="text-sm font-semibold text-neutral-800">{lang === 'ar' ? 'هوية المساعد' : 'Identité du chatbot'}</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <Input label={lang === 'ar' ? 'الاسم (FR)' : 'Nom (FR)'} value={c.nameFr} onChange={(e) => update({ nameFr: e.target.value })} />
+          <Input label={lang === 'ar' ? 'الاسم (AR)' : 'Nom (AR)'} value={c.nameAr} onChange={(e) => update({ nameAr: e.target.value })} dir="rtl" />
+        </div>
+      </div>
+
+      <div className="bg-white border border-neutral-200 rounded-lg p-4 space-y-4">
+        <h3 className="text-sm font-semibold text-neutral-800">{lang === 'ar' ? 'رسالة الترحيب' : "Message d'accueil"}</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <Input label="Eyebrow (FR)" value={c.welcomeEyebrowFr} onChange={(e) => update({ welcomeEyebrowFr: e.target.value })} />
+          <Input label="Eyebrow (AR)" value={c.welcomeEyebrowAr} onChange={(e) => update({ welcomeEyebrowAr: e.target.value })} dir="rtl" />
+          <Input label={lang === 'ar' ? 'العنوان (FR)' : 'Titre (FR)'} value={c.welcomeTitleFr} onChange={(e) => update({ welcomeTitleFr: e.target.value })} />
+          <Input label={lang === 'ar' ? 'العنوان (AR)' : 'Titre (AR)'} value={c.welcomeTitleAr} onChange={(e) => update({ welcomeTitleAr: e.target.value })} dir="rtl" />
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label className="block text-sm font-medium text-neutral-700 mb-1">Description (FR)</label>
+            <Textarea value={c.welcomeDescFr} onChange={(e) => update({ welcomeDescFr: e.target.value })} rows={3} />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-neutral-700 mb-1">Description (AR)</label>
+            <Textarea value={c.welcomeDescAr} onChange={(e) => update({ welcomeDescAr: e.target.value })} rows={3} dir="rtl" />
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-white border border-neutral-200 rounded-lg p-4 space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h3 className="text-sm font-semibold text-neutral-800">{lang === 'ar' ? 'اقتراحات الأسئلة' : 'Suggestions de questions'}</h3>
+            <p className="text-xs text-neutral-500 mt-0.5">{lang === 'ar' ? 'تظهر في شاشة الترحيب. إذا كانت فارغة، سيستخدم النظام أحدث الأسئلة الرسمية.' : "Affichées sur l'accueil du chatbot. Si vide, le système utilise les dernières Q/R publiées."}</p>
+          </div>
+          <Button variant="outline" size="sm" icon={<Plus size={14} />} onClick={addSuggestion}>{lang === 'ar' ? 'إضافة' : 'Ajouter'}</Button>
+        </div>
+        <div className="space-y-3">
+          {c.suggestions.map((s, idx) => (
+            <div key={s.id} className="border border-neutral-200 rounded-lg p-3 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-neutral-500">#{idx + 1}</span>
+                <div className="flex items-center gap-2">
+                  <label className="inline-flex items-center gap-1.5 text-xs text-neutral-600">
+                    <input type="checkbox" checked={s.active} onChange={(e) => updateSuggestion(s.id, { active: e.target.checked })} />
+                    {lang === 'ar' ? 'مفعل' : 'Actif'}
+                  </label>
+                  <button type="button" onClick={() => removeSuggestion(s.id)} className="p-1 text-neutral-400 hover:text-error-600"><Trash2 size={14} /></button>
+                </div>
+              </div>
+              <Input label="FR" value={s.fr} onChange={(e) => updateSuggestion(s.id, { fr: e.target.value })} />
+              <Input label="AR" value={s.ar} onChange={(e) => updateSuggestion(s.id, { ar: e.target.value })} dir="rtl" />
+            </div>
+          ))}
+          {c.suggestions.length === 0 && <p className="text-sm text-neutral-400">{lang === 'ar' ? 'لا توجد اقتراحات مخصصة.' : 'Aucune suggestion personnalisée.'}</p>}
+        </div>
+      </div>
+
+      <div className="bg-white border border-neutral-200 rounded-lg p-4 space-y-3">
+        <h3 className="text-sm font-semibold text-neutral-800">{lang === 'ar' ? 'السلوك والعرض' : 'Comportement et affichage'}</h3>
+        <label className="flex items-center gap-2 text-sm text-neutral-700">
+          <input type="checkbox" checked={c.showSuggestions} onChange={(e) => update({ showSuggestions: e.target.checked })} />
+          {lang === 'ar' ? 'إظهار الاقتراحات' : 'Afficher les suggestions'}
+        </label>
+        <label className="flex items-center gap-2 text-sm text-neutral-700">
+          <input type="checkbox" checked={c.showTrustBadges} onChange={(e) => update({ showTrustBadges: e.target.checked })} />
+          {lang === 'ar' ? 'إظهار شارات الثقة' : 'Afficher les badges de confiance'}
+        </label>
+        <label className="flex items-center gap-2 text-sm text-neutral-700">
+          <input type="checkbox" checked={c.showDisclaimer} onChange={(e) => update({ showDisclaimer: e.target.checked })} />
+          {lang === 'ar' ? 'إظهار التنبيه' : 'Afficher l’avertissement'}
+        </label>
+        <div className="max-w-xs">
+          <Input label={lang === 'ar' ? 'عدد الاقتراحات' : 'Nombre de suggestions'} type="number" min={1} max={8} value={String(c.maxSuggestions)} onChange={(e) => update({ maxSuggestions: Math.max(1, Math.min(8, Number(e.target.value) || 4)) })} />
+        </div>
+      </div>
     </div>
   );
 }

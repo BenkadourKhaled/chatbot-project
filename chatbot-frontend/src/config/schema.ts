@@ -122,6 +122,29 @@ export const publishedAnswersSchema = z.object({
   reportReasons: z.array(reportReasonSchema).default(defaultReportReasons),
 });
 
+export const chatbotSuggestionSchema = z.object({
+  id: z.string(),
+  fr: z.string(),
+  ar: z.string(),
+  active: z.boolean().default(true),
+});
+
+export const chatbotConfigSchema = z.object({
+  nameFr: z.string().default('Assistant Q/R'),
+  nameAr: z.string().default('مساعد س/ج'),
+  welcomeEyebrowFr: z.string().default('Assistant documentaire officiel'),
+  welcomeEyebrowAr: z.string().default('المساعد الوثائقي الرسمي'),
+  welcomeTitleFr: z.string().default('Une question sur nos services ?'),
+  welcomeTitleAr: z.string().default('هل لديك سؤال حول خدماتنا؟'),
+  welcomeDescFr: z.string().default("Je cherche la réponse dans les réponses officielles publiées et les documents approuvés. Chaque réponse est citée ; sans source, je vous le dis clairement."),
+  welcomeDescAr: z.string().default('أبحث عن الجواب في الأجوبة الرسمية المنشورة والوثائق المعتمدة. كل جواب مرفق بمصدره، وإذا لم أجد مصدراً رسمياً أقول ذلك بوضوح.'),
+  showSuggestions: z.boolean().default(true),
+  showTrustBadges: z.boolean().default(true),
+  showDisclaimer: z.boolean().default(true),
+  maxSuggestions: z.number().default(4),
+  suggestions: z.array(chatbotSuggestionSchema).default([]),
+});
+
 export const labelSuggestionSchema = z.object({
   id: z.string(),
   labelFr: z.string(),
@@ -165,6 +188,21 @@ export const uiConfigSchema = z.object({
     detailFields: { variants: true, legalReference: true, teleservice: true, dates: true, department: true },
     columns: defaultAnswerColumns,
     reportReasons: defaultReportReasons,
+  }),
+  chatbot: chatbotConfigSchema.default({
+    nameFr: 'Assistant Q/R',
+    nameAr: 'مساعد س/ج',
+    welcomeEyebrowFr: 'Assistant documentaire officiel',
+    welcomeEyebrowAr: 'المساعد الوثائقي الرسمي',
+    welcomeTitleFr: 'Une question sur nos services ?',
+    welcomeTitleAr: 'هل لديك سؤال حول خدماتنا؟',
+    welcomeDescFr: "Je cherche la réponse dans les réponses officielles publiées et les documents approuvés. Chaque réponse est citée ; sans source, je vous le dis clairement.",
+    welcomeDescAr: 'أبحث عن الجواب في الأجوبة الرسمية المنشورة والوثائق المعتمدة. كل جواب مرفق بمصدره، وإذا لم أجد مصدراً رسمياً أقول ذلك بوضوح.',
+    showSuggestions: true,
+    showTrustBadges: true,
+    showDisclaimer: true,
+    maxSuggestions: 4,
+    suggestions: [],
   }),
   thresholds: z.object({
     similarityThreshold: z.number().default(0.85),
