@@ -45,7 +45,8 @@ Le back-end est la source de vérité du système. Il :
 | Migrations | Flyway | Versionnement du schéma |
 | PDF / OCR | Apache PDFBox, Tess4J / Tesseract | Extraction texte et OCR (fra/ara) |
 | Embeddings | Ollama (`bge-m3`, 1024 dims) | Vectorisation des segments |
-| Doc API | SpringDoc OpenAPI | Swagger UI / spec (voir remarque) |
+| Doc API | SpringDoc OpenAPI 3.3.1 | Swagger UI + spécification `/v3/api-docs` (compatible Spring Boot 4) |
+| Observabilité | Spring Boot Actuator | Santé publique, sondes liveness/readiness, info admin |
 | Build | Maven | Compilation, tests, packaging |
 
 ---
@@ -76,6 +77,7 @@ La configuration principale se trouve dans `src/main/resources/application.yml`.
 | `OLLAMA_EMBEDDING_MODEL` | `bge-m3` | Modèle d'embedding (vecteurs 1024 dimensions) |
 | `AI_CHAT_ENABLED` | `false` | Active la reformulation par LLM (mode `LLM`, optionnel) |
 | `OLLAMA_CHAT_MODEL` | `llama3.2:1b` | Modèle de chat Ollama lorsque `AI_CHAT_ENABLED=true` |
+| `CORS_ALLOWED_ORIGINS` | voir `application.yml` | Origines navigateur autorisées (séparées par des virgules) |
 
 Exemple (PowerShell) :
 
@@ -115,12 +117,23 @@ L'API est disponible sur `http://localhost:8086`.
 
 ## Documentation API
 
-La configuration OpenAPI est définie dans `config/OpenAPIConfiguration.java` (SpringDoc). Une fois l'API démarrée :
+La configuration OpenAPI est définie dans `config/OpenAPIConfiguration.java` (springdoc-openapi 3.3.1, compatible Spring Framework 7 / Spring Boot 4). Une fois l'API démarrée :
 
 - Swagger UI : `http://localhost:8086/swagger-ui.html`
-- Spécification OpenAPI : `http://localhost:8086/v3/api-docs`
+- Spécification OpenAPI 3.1 : `http://localhost:8086/v3/api-docs`
 
-> Remarque : `springdoc-openapi` 2.2.0 n'est pas compatible avec Spring Framework 7 / Spring Boot 4 (`NoSuchMethodError` sur `ControllerAdviceBean`) ; `/v3/api-docs` peut répondre `500`. Les endpoints restent documentés ci-dessous et dans le [README racine](../README.md#api).
+---
+
+## Observabilité
+
+| Endpoint | Accès | Contenu |
+|---|---|---|
+| `GET /actuator/health` | public | État global (`{"status":"UP"}`) ; utilisé par le healthcheck Docker et la CI. |
+| `GET /actuator/health/liveness` · `/readiness` | public | Sondes de vivacité et de disponibilité. |
+| `GET /actuator/health` (jeton `ADMIN`) | `ADMIN` | Détail des composants (base de données, espace disque). |
+| `GET /actuator/info` | `ADMIN` | Métadonnées applicatives et de build (`build-info`). |
+
+Seuls `health` et `info` sont exposés (`management.endpoints.web.exposure.include`). Les journaux d'audit `CHAT_AUDIT` restent sans PII (identifiant utilisateur, empreinte SHA-256 de la question, mode, latence).
 
 ---
 
@@ -200,7 +213,7 @@ src/
 mvn test
 ```
 
-La suite couvre notamment la sécurité, la détection de langue, la pertinence des Q/R, le découpage documentaire, le filtrage anti-hallucination et la recherche hybride.
+La suite (48 tests) couvre notamment la sécurité, la détection de langue, la pertinence des Q/R, le découpage documentaire, le filtrage anti-hallucination, la recherche hybride, ainsi que l'exposition contrôlée d'Actuator et la publication de la spécification OpenAPI (`PlatformEndpointsTest`).
 
 ---
 

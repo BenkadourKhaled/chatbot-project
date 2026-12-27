@@ -73,3 +73,29 @@ logging:
   level:
     web: INFO
     org.springframework.web: INFO
+
+# ---------------------------------------------------------------------------
+# Observabilité : seuls health et info sont exposés (pas de /env, /beans, …).
+# /actuator/health est public (Docker, CI, sondes) ; le détail des composants
+# et /actuator/info sont réservés au rôle ADMIN.
+# ---------------------------------------------------------------------------
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+      roles: ADMIN
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: Portail Agent & Guichet — API
+    description: Assistant Q/R sourcé et anti-hallucination (Spring Boot 4)
+    version: 0.0.1-SNAPSHOT

@@ -55,6 +55,8 @@ public class SecurityConfiguration {
                         request
                                 .requestMatchers(
                                         "/api/v1/auth/**",
+                                        "/actuator/health",
+                                        "/actuator/health/**",
                                         "/v2/api-docs",
                                         "/v3/api-docs",
                                         "/v3/api-docs/**",
@@ -68,6 +70,7 @@ public class SecurityConfiguration {
                                         "/error"
 
                                 ).permitAll()
+                                .requestMatchers("/actuator/**").hasRole("ADMIN")
                                 .requestMatchers(HttpMethod.POST,"/api/v1/resource").hasRole("ADMIN")
                                 .requestMatchers("/api/v1/chat/**").authenticated()
                                 .anyRequest().authenticated())

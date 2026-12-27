@@ -5,7 +5,7 @@
 **Réponses uniquement sourcées** sur les Q/R officielles publiées et les documents PDF approuvés — citations, refus explicite hors source, streaming, bilingue FR/AR, sécurité et gouvernance documentaire.
 
 ![CI](https://github.com/BenkadourKhaled/chatbot-project/actions/workflows/ci.yml/badge.svg?branch=main)
-![Tests](https://img.shields.io/badge/tests-44%20backend%20%C2%B7%208%20E2E-brightgreen?style=flat-square&logo=checkmarx&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-48%20backend%20%C2%B7%208%20E2E-brightgreen?style=flat-square&logo=checkmarx&logoColor=white)
 ![Frontend](https://img.shields.io/badge/frontend-React%2018%20%2B%20TypeScript-0F766E?style=flat-square&logo=react&logoColor=white)
 ![Backend](https://img.shields.io/badge/backend-Spring%20Boot%204-4338CA?style=flat-square&logo=springboot&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-336791?style=flat-square&logo=postgresql&logoColor=white)
@@ -45,7 +45,7 @@ Les assistants IA classiques inventent, ne tracent pas leurs sources et exposent
 
 | Indicateur | Valeur |
 |---|---|
-| Tests back-end | **44** tests JUnit, 0 échec |
+| Tests back-end | **48** tests JUnit, 0 échec |
 | Tests E2E | **8** scénarios Playwright sur la stack réelle (auth, assistant, DLP, administration) |
 | Processus BPMN documentés | **9** |
 | Captures d'interface | **58** captures (1440×900) |
@@ -120,8 +120,9 @@ Ce dépôt n'est pas un simple chatbot : c'est un produit métier complet, conç
 | **Ingestion documentaire** | Upload PDF (20 Mo), extraction PDFBox, OCR Tesseract `fra+ara`, découpage 700/120, embeddings `bge-m3` via Ollama, statuts et approbation. |
 | **Streaming** | Endpoint SSE `POST /api/v1/chat/answer/stream` (`meta` / `delta` / `done`) et rendu progressif côté React. |
 | **Sécurité** | JWT + refresh tokens, RBAC, contrôle DLP à la saisie, rate limiting, audit SHA-256 sans PII, CORS, secrets par variables d'environnement. |
+| **Observabilité & API** | Spring Boot Actuator (`/actuator/health` public, sondes liveness/readiness, détail réservé à l'admin), OpenAPI 3.1 + Swagger UI (springdoc 3). |
 | **UX / Produit** | Interface bilingue FR/AR RTL, onboarding, notifications, tableau de bord, classement, pipeline, centre d'administration et chatbot configurable (nom, accueil, suggestions, comportement). |
-| **Qualité & documentation** | 44 tests backend, 8 tests E2E Playwright, CI GitHub Actions (backend, frontend, E2E), `npm run verify` (typecheck + lint + build + budgets), Docker Compose en une commande, 9 BPMN, architecture, READMEs modules, 58 captures. |
+| **Qualité & documentation** | 48 tests backend, 8 tests E2E Playwright, CI GitHub Actions (backend, frontend, E2E), `npm run verify` (typecheck + lint + build + budgets), Docker Compose en une commande, 9 BPMN, architecture, READMEs modules, 58 captures. |
 
 ---
 
@@ -937,6 +938,18 @@ Principes complémentaires :
 
 Tous les endpoints sont protégés par JWT et soumis aux rôles et privilèges. Les erreurs suivent un format JSON uniforme.
 
+### 10.3 Documentation interactive et observabilité
+
+| Endpoint | Accès | Description |
+|---|---|---|
+| `/v3/api-docs` | public | Spécification OpenAPI 3.1 générée par springdoc 3 (36 chemins documentés). |
+| `/swagger-ui.html` | public | Console Swagger UI pour explorer et tester l'API. |
+| `/actuator/health` | public | État global (`{"status":"UP"}`) ; sondes `/actuator/health/liveness` et `/actuator/health/readiness` ; sert de healthcheck Docker et de sonde CI. |
+| `/actuator/health` (jeton ADMIN) | `ADMIN` | Détail des composants (base de données, espace disque). |
+| `/actuator/info` | `ADMIN` | Métadonnées applicatives et de build (`build-info`). |
+
+Seuls `health` et `info` sont exposés ; les autres endpoints Actuator sont masqués.
+
 ---
 
 <a id="stack"></a>
@@ -967,7 +980,8 @@ Tous les endpoints sont protégés par JWT et soumis aux rôles et privilèges. 
 | Migrations | Flyway |
 | PDF et OCR | Apache PDFBox, Tess4J / Tesseract |
 | Embeddings | Ollama, modèle `bge-m3` |
-| Documentation API | SpringDoc OpenAPI |
+| Documentation API | SpringDoc OpenAPI 3.3.1 (Swagger UI, `/v3/api-docs`) |
+| Observabilité | Spring Boot Actuator (`/actuator/health`, `/actuator/info`, sondes liveness/readiness) |
 
 ---
 
@@ -982,7 +996,7 @@ Tous les endpoints sont protégés par JWT et soumis aux rôles et privilèges. 
 ├── docker-compose.yml            Stack complète en une commande (PostgreSQL, backend, frontend, seed, profil IA optionnel)
 ├── .env.example                  Variables d'environnement (Docker)
 ├── .github/workflows/ci.yml      CI : backend, frontend, E2E
-├── docs/adr/                     Décisions d'architecture (ADR-0001 à ADR-0007)
+├── docs/adr/                     Décisions d'architecture (ADR-0001 à ADR-0008)
 ├── chatbot-frontend/
 │   ├── README.md
 │   ├── Dockerfile · nginx.conf   Build de production + reverse proxy /api (SSE sans buffering)
@@ -1130,6 +1144,8 @@ Application : `http://localhost:5173`
 | `application.kb.chunk-size` | `700` | Taille des segments. |
 | `application.kb.chunk-overlap` | `120` | Chevauchement des segments. |
 | `application.ai.embedding-dimensions` | `1024` | Dimension des vecteurs. |
+| `management.endpoints.web.exposure.include` | `health,info` | Endpoints Actuator exposés (les autres sont masqués). |
+| `management.endpoint.health.show-details` | `when_authorized` (rôle `ADMIN`) | Détail des composants de santé réservé aux administrateurs. |
 | `application.security.cors.allowed-origins` | `localhost:4200`, `localhost:5173`, `localhost:5174`, `localhost:4173`, `127.0.0.1:4173`, `localhost:8080`, `127.0.0.1:8080` | Origines CORS acceptées (le navigateur envoie `Origin` même derrière le reverse proxy). |
 
 > La clé JWT fournie dans la configuration de développement doit être remplacée dans tout environnement partagé ou de production.
@@ -1156,7 +1172,7 @@ cd ".\chatbot-backend"
 mvn test
 ```
 
-La suite couvre notamment la sécurité, la détection de langue, la pertinence des Q/R, le découpage documentaire, le filtrage anti-hallucination et la recherche hybride.
+La suite (48 tests) couvre notamment la sécurité, la détection de langue, la pertinence des Q/R, le découpage documentaire, le filtrage anti-hallucination, la recherche hybride, et l'exposition contrôlée des endpoints Actuator et OpenAPI (`PlatformEndpointsTest`).
 
 ### Tests E2E (Playwright)
 
@@ -1194,7 +1210,7 @@ Options utiles : `npm run e2e:headed` (navigateur visible), `npm run e2e:report`
 
 Le workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) exécute trois jobs à chaque push sur `main` et sur chaque pull request :
 
-- **Backend** : PostgreSQL/pgvector en service + `mvn test` (44 tests) ;
+- **Backend** : PostgreSQL/pgvector en service + `mvn test` (48 tests) ;
 - **Frontend** : `npm ci` + `npm run verify` ;
 - **E2E** : build du jar, démarrage du backend, seed des comptes et Q/R, `npx playwright test` et publication du rapport Playwright en artefact.
 
@@ -1228,13 +1244,12 @@ Le workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) exécute troi
 - La politique de données personnelles et la liste blanche doivent être formalisées avec les métiers.
 - Le schéma est actuellement maintenu par Hibernate (`ddl-auto: update`) ; une validation stricte des migrations est prévue.
 - La génération de réponse par LLM est désactivée par défaut ; le mode extractif reste la référence.
-- La spécification OpenAPI (`springdoc-openapi` 2.2.0) est incompatible avec Spring Boot 4 : `/v3/api-docs` répond `500` (`NoSuchMethodError`). Les endpoints restent documentés dans ce README et dans les contrôleurs.
 
 ### Évolutions prévues
 
 - Industrialisation du déploiement (déploiement hébergé, sauvegardes, supervision).
 - Enrichissement du corpus et calibration continue des seuils.
-- Renforcement de l'observabilité et des tableaux de bord d'exploitation.
+- Tableaux de bord d'exploitation (métriques Prometheus, traces distribuées).
 - Extension progressive des contrôles de qualité et de couverture documentaire.
 
 ---

@@ -13,6 +13,7 @@ Ce dossier consigne les décisions d'architecture structurantes du **Portail Age
 | [ADR-0005](0005-approbation-documents-rag.md) | Approbation humaine des PDF avant exposition au RAG | Acceptée | 2026-12-27 |
 | [ADR-0006](0006-licence-proprietaire.md) | Licence propriétaire « All Rights Reserved » | Acceptée | 2026-12-27 |
 | [ADR-0007](0007-tests-e2e-playwright-ci.md) | Tests E2E Playwright sur stack réelle, CI à la racine et Docker Compose | Acceptée | 2026-12-27 |
+| [ADR-0008](0008-observabilite-actuator-openapi.md) | Observabilité Actuator et OpenAPI 3 avec springdoc 3 | Acceptée | 2026-12-27 |
 
 ## Format
 
