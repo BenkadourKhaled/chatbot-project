@@ -1,0 +1,121 @@
+# Portail Agent & Guichet — stack de démonstration complète.
+#
+#   docker compose up -d --build
+#   Front-end : http://localhost:8080   (comptes de démo : voir .env.example)
+#
+# Services : PostgreSQL/pgvector, API Spring Boot, front-end React (nginx),
+# et un conteneur d'initialisation qui charge les données de démonstration
+# (utilisateurs, questions et Q/R publiées) dès que l'API est prête.
+name: portail-agent-guichet
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-db_security}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-db_security}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    ports:
+      # 5433 côté hôte pour ne pas entrer en conflit avec un PostgreSQL local.
+      - "${POSTGRES_PORT:-5433}:5432"
+
+  backend:
+    build:
+      context: ./chatbot-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-db_security}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      KB_STORAGE_DIR: /data/kb-documents
+      KB_OCR_ENABLED: ${KB_OCR_ENABLED:-true}
+      KB_OCR_LANGUAGES: fra+ara
+      # Désactivé par défaut : les embeddings exigent Ollama (`bge-m3`).
+      # Mettre KB_EMBEDDING_ENABLED=true et lancer Ollama (hôte ou profil ai).
+      KB_EMBEDDING_ENABLED: ${KB_EMBEDDING_ENABLED:-false}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_EMBEDDING_MODEL: ${OLLAMA_EMBEDDING_MODEL:-bge-m3}
+      AI_CHAT_ENABLED: ${AI_CHAT_ENABLED:-false}
+      LOGGING_FILE_NAME: /tmp/backend.log
+    volumes:
+      - kbdata:/data/kb-documents
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${BACKEND_PORT:-8086}:8086"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8086' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
+
+  frontend:
+    build:
+      context: ./chatbot-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+
+  # Initialisation idempotente des données de démonstration (hors migrations).
+  seed:
+    image: postgres:17-alpine
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - ./chatbot-backend/src/main/resources/db:/seed:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        psql -h postgres -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-db_security} -v ON_ERROR_STOP=1 -f /seed/seed-test-users.sql &&
+        psql -h postgres -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-db_security} -v ON_ERROR_STOP=1 -f /seed/seed-questions.sql &&
+        echo "Seed de démonstration terminé."
+    restart: "no"
+
+  # Optionnel : `docker compose --profile ai up -d --build` ajoute Ollama et
+  # télécharge le modèle d'embedding bge-m3 (puis KB_EMBEDDING_ENABLED=true).
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ai"]
+    restart: unless-stopped
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  ollama-pull:
+    image: ollama/ollama:latest
+    profiles: ["ai"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "bge-m3"]
+    restart: "no"
+
+volumes:
+  pgdata:
+  kbdata:
+  ollama:

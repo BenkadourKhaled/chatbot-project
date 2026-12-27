@@ -1,0 +1,7 @@
+node_modules/
+dist/
+docs/
+target/
+.github/
+*.log
+.env.msw

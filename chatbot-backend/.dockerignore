@@ -1,0 +1,7 @@
+target/
+tessdata/
+.idea/
+.github/
+*.log
+hs_err_pid*
+replay_pid*

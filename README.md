@@ -4,6 +4,7 @@
 
 **Réponses uniquement sourcées** sur les Q/R officielles publiées et les documents PDF approuvés — citations, refus explicite hors source, streaming, bilingue FR/AR, sécurité et gouvernance documentaire.
 
+![CI](https://github.com/BenkadourKhaled/chatbot-project/actions/workflows/ci.yml/badge.svg?branch=main)
 ![Tests](https://img.shields.io/badge/tests-44%20passing-brightgreen?style=flat-square&logo=checkmarx&logoColor=white)
 ![Frontend](https://img.shields.io/badge/frontend-React%2018%20%2B%20TypeScript-0F766E?style=flat-square&logo=react&logoColor=white)
 ![Backend](https://img.shields.io/badge/backend-Spring%20Boot%204-4338CA?style=flat-square&logo=springboot&logoColor=white)
@@ -1014,7 +1015,27 @@ Tous les endpoints sont protégés par JWT et soumis aux rôles et privilèges. 
 
 ## 13. Installation et démarrage
 
-### 13.1 Prérequis
+### 13.1 Démarrage rapide avec Docker (démo complète)
+
+Prérequis : Docker avec le plugin Compose. Aucune installation locale de Java, Node, PostgreSQL ou Tesseract n'est nécessaire.
+
+```bash
+docker compose up -d --build
+```
+
+| Service | Rôle | Accès |
+|---|---|---|
+| `frontend` | Build React servi par nginx, reverse proxy `/api` (streaming SSE sans buffering) | `http://localhost:8080` |
+| `backend` | API Spring Boot 4 (image multi-stage, OCR Tesseract `fra+ara`) | `http://localhost:8086` |
+| `postgres` | PostgreSQL 17 + pgvector, volume persistant `pgdata` | `localhost:5433` (hôte) |
+| `seed` | Charge les comptes, questions et Q/R de démonstration (idempotent) | — |
+
+- Les PDF importés sont persistés dans le volume `kbdata` (`/data/kb-documents`).
+- Attendre la fin du chargement initial (`docker compose logs -f seed`), puis ouvrir `http://localhost:8080` avec les comptes de démonstration ci-dessous.
+- **Embeddings vectoriels (optionnel)** : copier `.env.example` en `.env`, y mettre `KB_EMBEDDING_ENABLED=true` et `OLLAMA_BASE_URL=http://ollama:11434`, puis lancer `docker compose --profile ai up -d --build` (télécharge `bge-m3`).
+- Arrêt : `docker compose down` (ajouter `-v` pour effacer les volumes et repartir d'une base vierge).
+
+### 13.2 Prérequis
 
 - Node.js 18 ou supérieur (recommandé : 20 ou supérieur).
 - npm.
@@ -1024,7 +1045,7 @@ Tous les endpoints sont protégés par JWT et soumis aux rôles et privilèges. 
 - Tesseract OCR avec les données `fra` et `ara` (OCR des documents scannés).
 - Ollama avec le modèle d'embedding `bge-m3` (indexation et recherche vectorielle).
 
-### 13.2 Préparation de la base
+### 13.3 Préparation de la base
 
 ```sql
 CREATE DATABASE db_security;
@@ -1035,7 +1056,7 @@ CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
 Les tables et index sont créés au démarrage par Hibernate et Flyway.
 
-### 13.3 Back-end
+### 13.4 Back-end
 
 ```powershell
 cd ".\chatbot-backend"
@@ -1045,7 +1066,7 @@ mvn spring-boot:run
 
 API : `http://localhost:8086`
 
-### 13.4 Front-end
+### 13.5 Front-end
 
 ```powershell
 cd ".\chatbot-frontend"
@@ -1055,7 +1076,7 @@ npm run dev
 
 Application : `http://localhost:5173`
 
-### 13.5 Comptes de démonstration
+### 13.6 Comptes de démonstration
 
 | Rôle | Adresse e-mail | Mot de passe |
 |---|---|---|
