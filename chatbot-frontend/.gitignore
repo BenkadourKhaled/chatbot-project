@@ -31,3 +31,9 @@ dist-ssr
 # Artefacts d'exécution : journaux du backend de recette (logback écrit dans
 # `target/` lorsque le backend est lancé depuis la racine du front)
 target/
+
+# Tests E2E Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/

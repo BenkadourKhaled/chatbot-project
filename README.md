@@ -5,7 +5,7 @@
 **Réponses uniquement sourcées** sur les Q/R officielles publiées et les documents PDF approuvés — citations, refus explicite hors source, streaming, bilingue FR/AR, sécurité et gouvernance documentaire.
 
 ![CI](https://github.com/BenkadourKhaled/chatbot-project/actions/workflows/ci.yml/badge.svg?branch=main)
-![Tests](https://img.shields.io/badge/tests-44%20passing-brightgreen?style=flat-square&logo=checkmarx&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-44%20backend%20%C2%B7%208%20E2E-brightgreen?style=flat-square&logo=checkmarx&logoColor=white)
 ![Frontend](https://img.shields.io/badge/frontend-React%2018%20%2B%20TypeScript-0F766E?style=flat-square&logo=react&logoColor=white)
 ![Backend](https://img.shields.io/badge/backend-Spring%20Boot%204-4338CA?style=flat-square&logo=springboot&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-336791?style=flat-square&logo=postgresql&logoColor=white)
@@ -46,6 +46,7 @@ Les assistants IA classiques inventent, ne tracent pas leurs sources et exposent
 | Indicateur | Valeur |
 |---|---|
 | Tests back-end | **44** tests JUnit, 0 échec |
+| Tests E2E | **8** scénarios Playwright sur la stack réelle (auth, assistant, DLP, administration) |
 | Processus BPMN documentés | **9** |
 | Captures d'interface | **58** captures (1440×900) |
 | Composants React | **40** fichiers TSX |
@@ -120,7 +121,7 @@ Ce dépôt n'est pas un simple chatbot : c'est un produit métier complet, conç
 | **Streaming** | Endpoint SSE `POST /api/v1/chat/answer/stream` (`meta` / `delta` / `done`) et rendu progressif côté React. |
 | **Sécurité** | JWT + refresh tokens, RBAC, contrôle DLP à la saisie, rate limiting, audit SHA-256 sans PII, CORS, secrets par variables d'environnement. |
 | **UX / Produit** | Interface bilingue FR/AR RTL, onboarding, notifications, tableau de bord, classement, pipeline, centre d'administration et chatbot configurable (nom, accueil, suggestions, comportement). |
-| **Qualité & documentation** | 44 tests backend, `npm run verify` (typecheck + lint + build + budgets), 9 BPMN, architecture, READMEs modules, 58 captures. |
+| **Qualité & documentation** | 44 tests backend, 8 tests E2E Playwright, CI GitHub Actions (backend, frontend, E2E), `npm run verify` (typecheck + lint + build + budgets), Docker Compose en une commande, 9 BPMN, architecture, READMEs modules, 58 captures. |
 
 ---
 
@@ -951,6 +952,7 @@ Tous les endpoints sont protégés par JWT et soumis aux rôles et privilèges. 
 | Build | Vite |
 | Styles | Tailwind CSS |
 | Qualité | ESLint, budgets de performance |
+| Tests E2E | Playwright (Chromium, stack réelle) |
 | Internationalisation | Dictionnaire FR/AR, RTL |
 
 ### Back-end
@@ -976,10 +978,15 @@ Tous les endpoints sont protégés par JWT et soumis aux rôles et privilèges. 
 ```text
 .
 ├── README.md
-├── .gitattributes
-├── .gitignore
+├── LICENSE
+├── docker-compose.yml            Stack complète en une commande (PostgreSQL, backend, frontend, seed, profil IA optionnel)
+├── .env.example                  Variables d'environnement (Docker)
+├── .github/workflows/ci.yml      CI : backend, frontend, E2E
 ├── chatbot-frontend/
 │   ├── README.md
+│   ├── Dockerfile · nginx.conf   Build de production + reverse proxy /api (SSE sans buffering)
+│   ├── playwright.config.ts
+│   ├── e2e/                      Tests E2E Playwright : auth, assistant, DLP, administration
 │   ├── docs/
 │   │   ├── README.md
 │   │   ├── notifications.md
@@ -994,6 +1001,7 @@ Tous les endpoints sont protégés par JWT et soumis aux rôles et privilèges. 
 │       └── lib/
 └── chatbot-backend/
     ├── readme.md
+    ├── Dockerfile                Build multi-stage Maven, Tesseract fra+ara, utilisateur non-root
     ├── pom.xml
     └── src/
         ├── main/java/dz/benkadourkhaled/security/
@@ -1106,6 +1114,7 @@ Application : `http://localhost:5173`
 | `OLLAMA_EMBEDDING_MODEL` | Modèle d'embedding. | `bge-m3` |
 | `AI_CHAT_ENABLED` | Active la génération de réponse par LLM. | `false` |
 | `OLLAMA_CHAT_MODEL` | Modèle de génération. | `llama3.2:1b` |
+| `CORS_ALLOWED_ORIGINS` | Origines navigateur autorisées par le backend (séparées par des virgules). | `localhost:4200`, `localhost:5173`, `localhost:5174`, `localhost:4173`, `127.0.0.1:4173`, `localhost:8080`, `127.0.0.1:8080` |
 
 ### 14.2 Paramètres applicatifs
 
@@ -1120,6 +1129,7 @@ Application : `http://localhost:5173`
 | `application.kb.chunk-size` | `700` | Taille des segments. |
 | `application.kb.chunk-overlap` | `120` | Chevauchement des segments. |
 | `application.ai.embedding-dimensions` | `1024` | Dimension des vecteurs. |
+| `application.security.cors.allowed-origins` | `localhost:4200`, `localhost:5173`, `localhost:5174`, `localhost:4173`, `127.0.0.1:4173`, `localhost:8080`, `127.0.0.1:8080` | Origines CORS acceptées (le navigateur envoie `Origin` même derrière le reverse proxy). |
 
 > La clé JWT fournie dans la configuration de développement doit être remplacée dans tout environnement partagé ou de production.
 
@@ -1146,6 +1156,46 @@ mvn test
 ```
 
 La suite couvre notamment la sécurité, la détection de langue, la pertinence des Q/R, le découpage documentaire, le filtrage anti-hallucination et la recherche hybride.
+
+### Tests E2E (Playwright)
+
+Les scénarios E2E s'exécutent contre la vraie stack : build de production du front-end servi par `vite preview` (proxy `/api`), API Spring Boot et PostgreSQL seedé.
+
+Prérequis :
+
+- backend démarré sur `http://localhost:8086` (surchargeable via `E2E_API_URL` et `API_PROXY_TARGET`) ;
+- base initialisée, puis comptes et Q/R de démonstration chargés :
+
+```powershell
+psql -U postgres -d db_security -f .\chatbot-backend\src\main\resources\db\seed-test-users.sql
+psql -U postgres -d db_security -f .\chatbot-backend\src\main\resources\db\seed-questions.sql
+```
+
+- navigateur Playwright installé :
+
+```powershell
+cd ".\chatbot-frontend"
+npx playwright install chromium
+npm run e2e
+```
+
+Playwright construit le front-end, démarre `vite preview` sur `http://127.0.0.1:4173` s'il n'écoute pas déjà, puis exécute les 8 scénarios :
+
+| Fichier | Couverture |
+|---|---|
+| `e2e/auth.spec.ts` | Refus d'identifiants invalides, RBAC agent (pas d'accès au paramétrage), déconnexion. |
+| `e2e/chatbot.spec.ts` | Réponse officielle en streaming SSE avec bloc sources masqué par défaut, refus `NO_ANSWER` hors source, question en arabe rendue en RTL, blocage DLP avant appel réseau. |
+| `e2e/admin.spec.ts` | Chatbot configurable (activation du bloc sources, persistance au rechargement, effet côté assistant) et console Documents PDF. |
+
+Options utiles : `npm run e2e:headed` (navigateur visible), `npm run e2e:report` (rapport HTML), `E2E_API_URL` / `API_PROXY_TARGET` / `E2E_PORT` (cibles alternatives). En cas d'échec, trace, capture et vidéo sont conservées dans `test-results/`.
+
+### Intégration continue
+
+Le workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) exécute trois jobs à chaque push sur `main` et sur chaque pull request :
+
+- **Backend** : PostgreSQL/pgvector en service + `mvn test` (44 tests) ;
+- **Frontend** : `npm ci` + `npm run verify` ;
+- **E2E** : build du jar, démarrage du backend, seed des comptes et Q/R, `npx playwright test` et publication du rapport Playwright en artefact.
 
 ---
 
@@ -1180,7 +1230,7 @@ La suite couvre notamment la sécurité, la détection de langue, la pertinence 
 
 ### Évolutions prévues
 
-- Industrialisation du déploiement (intégration continue, sauvegardes, supervision).
+- Industrialisation du déploiement (déploiement hébergé, sauvegardes, supervision).
 - Enrichissement du corpus et calibration continue des seuils.
 - Renforcement de l'observabilité et des tableaux de bord d'exploitation.
 - Extension progressive des contrôles de qualité et de couverture documentaire.

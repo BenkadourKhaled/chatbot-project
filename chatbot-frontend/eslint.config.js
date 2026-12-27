@@ -7,7 +7,7 @@ import tseslint from 'typescript-eslint';
 export default tseslint.config(
   // `public/` holds build-served assets only: self-hosted fonts and the
   // generated MSW worker script (vendored, not ours to lint).
-  { ignores: ['dist', 'public'] },
+  { ignores: ['dist', 'public', 'playwright-report', 'test-results', 'blob-report'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],
@@ -25,6 +25,13 @@ export default tseslint.config(
         'warn',
         { allowConstantExport: true },
       ],
+    },
+  },
+  {
+    // Tests E2E Playwright et configuration : contexte Node + navigateur.
+    files: ['playwright.config.ts', 'e2e/**/*.ts'],
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.node },
     },
   }
 );

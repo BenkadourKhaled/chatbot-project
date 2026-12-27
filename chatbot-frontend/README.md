@@ -325,6 +325,7 @@ npm run preview
 ```text
 chatbot-frontend/
   docs/                  Documentation, captures, performance
+  e2e/                   Tests E2E Playwright (auth, assistant, administration)
   public/                Ressources statiques
   scripts/               Vérifications (budgets, tailles, etc.)
   src/
@@ -351,8 +352,27 @@ chatbot-frontend/
 | `npm run lint` | ESLint |
 | `npm run size:check` | Contrôle des budgets de taille |
 | `npm run verify` | Chaîne complète : typecheck + lint + build + size:check |
+| `npm run e2e` | Tests E2E Playwright (stack réelle : backend + base seedée requis, voir ci-dessous) |
+| `npm run e2e:headed` | Tests E2E avec navigateur visible |
+| `npm run e2e:report` | Ouvre le dernier rapport HTML Playwright |
 
 ---
+
+## Tests E2E
+
+Les tests E2E (`e2e/`) vérifient l'application déployée de bout en bout avec Playwright (Chromium) : authentification et RBAC, assistant Q/R (réponse officielle en streaming SSE, refus `NO_ANSWER`, réponse arabe RTL, blocage DLP), administration (chatbot configurable, bloc sources, console Documents PDF).
+
+Prérequis :
+
+- backend Spring Boot joignable sur `http://localhost:8086` (surcharge : `E2E_API_URL`, `API_PROXY_TARGET`) ;
+- base initialisée puis seedée avec `chatbot-backend/src/main/resources/db/seed-test-users.sql` et `seed-questions.sql` ;
+- navigateur installé : `npx playwright install chromium`.
+
+```powershell
+npm run e2e
+```
+
+Playwright construit le front-end, démarre `vite preview` sur `http://127.0.0.1:4173` (proxy `/api` vers le backend) si nécessaire, puis exécute les 8 scénarios. Les rapports sont générés dans `playwright-report/` et les artefacts d'échec dans `test-results/` (ignorés par Git).
 
 ## Documentation
 
