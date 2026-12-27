@@ -1,0 +1,19 @@
+{"id":"facture-duplicata","question":"Comment obtenir un duplicata de ma facture ?","lang":"fr","expectMode":"OFFICIAL_QA","expectLang":"fr","expectQaIds":["f146b0d5-7039-4baa-bdf8-38d23a89ffa4"],"tags":["q/r publiée","facturation"]}
+{"id":"facture-reformulation","question":"Je voudrais une copie de ma facture","lang":"fr","expectMode":"OFFICIAL_QA","expectLang":"fr","expectQaIds":["f146b0d5-7039-4baa-bdf8-38d23a89ffa4"],"tags":["reformulation","facturation"]}
+{"id":"abonnement-renouvellement","question":"Comment renouveler mon abonnement arrivé à échéance ?","lang":"fr","expectMode":"OFFICIAL_QA","expectLang":"fr","expectQaIds":["122da479-229a-4995-b1d4-b10b87217e99"],"tags":["q/r publiée","contrats"]}
+{"id":"reclamation-delai","question":"Quel est le délai de traitement d'une réclamation ?","lang":"fr","expectMode":"OFFICIAL_QA","expectLang":"fr","expectQaIds":["1f812d96-e4d0-4802-905d-c712e27b5431","2e7582cb-64fe-4822-a84f-bf6e6c79b31a"],"tags":["q/r publiée","réclamations"]}
+{"id":"compte-creation","question":"Comment créer mon compte client en ligne ?","lang":"fr","expectMode":"OFFICIAL_QA","expectLang":"fr","expectQaIds":["2e27b159-19fa-447d-9b6c-55a4fe626881"],"tags":["q/r publiée","services en ligne"]}
+{"id":"mot-de-passe","question":"Comment réinitialiser mon mot de passe ?","lang":"fr","expectMode":"OFFICIAL_QA","expectLang":"fr","expectQaIds":["e2a68209-fb3f-4d35-afff-6383168502a7"],"tags":["q/r publiée","comptes"]}
+{"id":"paiements-moyens","question":"Quels moyens de paiement sont acceptés ?","lang":"fr","expectMode":"OFFICIAL_QA","expectLang":"fr","expectQaIds":["7909bfb9-6e69-4d3a-afce-74130fccb9a9"],"tags":["q/r publiée","paiements"]}
+{"id":"commande-suivi","question":"Comment suivre l'état de ma commande ?","lang":"fr","expectMode":"OFFICIAL_QA","expectLang":"fr","expectQaIds":["851b0e82-e94a-452e-b557-f64585a36f13"],"tags":["q/r publiée","commandes"]}
+{"id":"facture-ar","question":"كيف أحصل على نسخة من فاتورتي؟","lang":"ar","expectMode":"OFFICIAL_QA","expectLang":"ar","expectQaIds":["f146b0d5-7039-4baa-bdf8-38d23a89ffa4"],"tags":["arabe","facturation"]}
+{"id":"abonnement-ar","question":"كيف أجدد اشتراكي المنتهي؟","lang":"ar","expectMode":"OFFICIAL_QA","expectLang":"ar","expectQaIds":["122da479-229a-4995-b1d4-b10b87217e99"],"tags":["arabe","contrats"]}
+{"id":"smalltalk-bonjour","question":"Bonjour","lang":"fr","expectMode":"SMALLTALK","expectLang":"fr","tags":["smalltalk"]}
+{"id":"smalltalk-ar","question":"مرحبا","lang":"ar","expectMode":"SMALLTALK","expectLang":"ar","tags":["smalltalk","arabe"]}
+{"id":"smalltalk-salam","question":"سلام","lang":"ar","expectMode":"SMALLTALK","expectLang":"ar","tags":["smalltalk","arabe"]}
+{"id":"hors-source-bitcoin","question":"Quel est le prix du bitcoin aujourd'hui ?","lang":"fr","expectMode":"NO_ANSWER","expectLang":"fr","tags":["hors corpus"]}
+{"id":"hors-source-meteo","question":"Quelle est la météo demain à Alger ?","lang":"fr","expectMode":"NO_ANSWER","expectLang":"fr","tags":["hors corpus"]}
+{"id":"brouillon-retour","question":"Comment retourner un article commandé ?","lang":"fr","expectMode":"NO_ANSWER","expectLang":"fr","tags":["q/r brouillon non exposée"]}
+{"id":"brouillon-incident","question":"Comment signaler un incident technique sur le service en ligne ?","lang":"fr","expectMode":"NO_ANSWER","expectLang":"fr","tags":["q/r brouillon non exposée"]}
+{"id":"brouillon-coordonnees","question":"Comment modifier mes coordonnées de facturation ?","lang":"fr","expectMode":"NO_ANSWER","expectLang":"fr","tags":["q/r brouillon non exposée"]}
+{"id":"brouillon-rendez-vous","question":"Comment prendre un rendez-vous en agence ?","lang":"fr","expectMode":"NO_ANSWER","expectLang":"fr","tags":["q/r brouillon non exposée"]}

@@ -424,7 +424,7 @@ public class ChatServiceImpl implements ChatService {
                 .trim();
         if (normalized.isEmpty() || normalized.length() > 80) return null;
 
-        boolean greeting = normalized.matches("(?iu)^(bonjour|bonsoir|salut|hello+|hi+|hey+|coucou|salam|slm|marhba|ahla|السلام عليكم|وعليكم السلام|مرحبا|أهلا|اهلا|صباح الخير|مساء الخير)(\\s+(tout le monde|à tous|a tous|cv|ca va|ça va))?$")
+        boolean greeting = normalized.matches("(?iu)^(bonjour|bonsoir|salut|hello+|hi+|hey+|coucou|salam|slm|marhba|ahla|السلام عليكم|وعليكم السلام|مرحبا|أهلا|اهلا|سلام|صباح الخير|مساء الخير)(\\s+(tout le monde|à tous|a tous|cv|ca va|ça va))?$")
                 || normalized.matches("(?iu)^(merci+|thanks?|thank you|chokran|shokran|شكرا+)(\\s+(beaucoup|bcp))?$")
                 || normalized.matches("(?iu)^(ça va|ca va|cv|comment allez vous|comment vas tu|كيف الحال|كيفك|لاباس|لا باس)$");
 

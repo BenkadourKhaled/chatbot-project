@@ -213,7 +213,9 @@ src/
 mvn test
 ```
 
-La suite (48 tests) couvre notamment la sécurité, la détection de langue, la pertinence des Q/R, le découpage documentaire, le filtrage anti-hallucination, la recherche hybride, ainsi que l'exposition contrôlée d'Actuator et la publication de la spécification OpenAPI (`PlatformEndpointsTest`).
+La suite (49 tests) couvre notamment la sécurité, la détection de langue, la pertinence des Q/R, le découpage documentaire, le filtrage anti-hallucination, la recherche hybride, les salutations FR/AR (`ChatServiceImplTest`), ainsi que l'exposition contrôlée d'Actuator et la publication de la spécification OpenAPI (`PlatformEndpointsTest`).
+
+Pour la non-régression fonctionnelle de bout en bout (mode de réponse, langue, Q/R citée, refus), voir le harnais d'évaluation RAG : [`scripts/rag-eval/run.py`](../scripts/rag-eval/run.py) et son [README](../scripts/rag-eval/README.md).
 
 ---
 

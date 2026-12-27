@@ -5,7 +5,8 @@
 **Réponses uniquement sourcées** sur les Q/R officielles publiées et les documents PDF approuvés — citations, refus explicite hors source, streaming, bilingue FR/AR, sécurité et gouvernance documentaire.
 
 ![CI](https://github.com/BenkadourKhaled/chatbot-project/actions/workflows/ci.yml/badge.svg?branch=main)
-![Tests](https://img.shields.io/badge/tests-48%20backend%20%C2%B7%208%20E2E-brightgreen?style=flat-square&logo=checkmarx&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-49%20backend%20%C2%B7%208%20E2E-brightgreen?style=flat-square&logo=checkmarx&logoColor=white)
+[![Démo guidée](https://img.shields.io/badge/d%C3%A9mo-guid%C3%A9e%20pas%20%C3%A0%20pas-0F766E?style=flat-square)](docs/demo.md)
 ![Frontend](https://img.shields.io/badge/frontend-React%2018%20%2B%20TypeScript-0F766E?style=flat-square&logo=react&logoColor=white)
 ![Backend](https://img.shields.io/badge/backend-Spring%20Boot%204-4338CA?style=flat-square&logo=springboot&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-336791?style=flat-square&logo=postgresql&logoColor=white)
@@ -17,6 +18,8 @@
 </p>
 
 <p align="center"><em>Démo réelle (Playwright) : connexion, saisie rapide, réponse sourcée en streaming, refus hors source, configuration du chatbot et documents PDF.</em></p>
+
+> **Vous découvrez le projet ?** Suivez la [démo guidée pas à pas](docs/demo.md) (10 minutes : comptes, questions à poser, résultats attendus et preuves automatisées).
 
 | | |
 |---|---|
@@ -45,8 +48,9 @@ Les assistants IA classiques inventent, ne tracent pas leurs sources et exposent
 
 | Indicateur | Valeur |
 |---|---|
-| Tests back-end | **48** tests JUnit, 0 échec |
+| Tests back-end | **49** tests JUnit, 0 échec |
 | Tests E2E | **8** scénarios Playwright sur la stack réelle (auth, assistant, DLP, administration) |
+| Évaluation RAG | **19** questions étiquetées · **100 %** (10 Q/R FR/AR, 3 salutations, 6 refus) |
 | Processus BPMN documentés | **9** |
 | Captures d'interface | **58** captures (1440×900) |
 | Composants React | **40** fichiers TSX |
@@ -122,7 +126,7 @@ Ce dépôt n'est pas un simple chatbot : c'est un produit métier complet, conç
 | **Sécurité** | JWT + refresh tokens, RBAC, contrôle DLP à la saisie, rate limiting, audit SHA-256 sans PII, CORS, secrets par variables d'environnement. |
 | **Observabilité & API** | Spring Boot Actuator (`/actuator/health` public, sondes liveness/readiness, détail réservé à l'admin), OpenAPI 3.1 + Swagger UI (springdoc 3). |
 | **UX / Produit** | Interface bilingue FR/AR RTL, onboarding, notifications, tableau de bord, classement, pipeline, centre d'administration et chatbot configurable (nom, accueil, suggestions, comportement). |
-| **Qualité & documentation** | 48 tests backend, 8 tests E2E Playwright, CI GitHub Actions (backend, frontend, E2E), `npm run verify` (typecheck + lint + build + budgets), Docker Compose en une commande, 9 BPMN, architecture, READMEs modules, 58 captures. |
+| **Qualité & documentation** | 49 tests backend, 8 tests E2E Playwright, évaluation RAG étiquetée (19 questions, 100 %), CI GitHub Actions (backend, frontend, E2E & RAG), `npm run verify` (typecheck + lint + build + budgets), Docker Compose en une commande, 9 BPMN, architecture, démo guidée, READMEs modules, 58 captures. |
 
 ---
 
@@ -996,7 +1000,11 @@ Seuls `health` et `info` sont exposés ; les autres endpoints Actuator sont masq
 ├── docker-compose.yml            Stack complète en une commande (PostgreSQL, backend, frontend, seed, profil IA optionnel)
 ├── .env.example                  Variables d'environnement (Docker)
 ├── .github/workflows/ci.yml      CI : backend, frontend, E2E
-├── docs/adr/                     Décisions d'architecture (ADR-0001 à ADR-0008)
+├── docs/
+│   ├── demo.md                   Démo guidée pas à pas (10 min, résultats attendus)
+│   ├── evaluation/               Rapport d'évaluation RAG de référence (Markdown + JSON)
+│   └── adr/                      Décisions d'architecture (ADR-0001 à ADR-0009)
+├── scripts/rag-eval/             Harnais Python et jeu de 19 questions RAG étiquetées
 ├── chatbot-frontend/
 │   ├── README.md
 │   ├── Dockerfile · nginx.conf   Build de production + reverse proxy /api (SSE sans buffering)
@@ -1109,6 +1117,8 @@ Application : `http://localhost:5173`
 
 > Ces comptes sont destinés exclusivement aux environnements de développement et de démonstration.
 
+Pour une visite guidée écran par écran (questions à poser, résultats attendus, preuves automatisées), suivre la [**démo guidée**](docs/demo.md).
+
 ---
 
 <a id="configuration"></a>
@@ -1172,7 +1182,7 @@ cd ".\chatbot-backend"
 mvn test
 ```
 
-La suite (48 tests) couvre notamment la sécurité, la détection de langue, la pertinence des Q/R, le découpage documentaire, le filtrage anti-hallucination, la recherche hybride, et l'exposition contrôlée des endpoints Actuator et OpenAPI (`PlatformEndpointsTest`).
+La suite (49 tests) couvre notamment la sécurité, la détection de langue, la pertinence des Q/R, le découpage documentaire, le filtrage anti-hallucination, la recherche hybride, les salutations FR/AR (`ChatServiceImplTest`) et l'exposition contrôlée des endpoints Actuator et OpenAPI (`PlatformEndpointsTest`).
 
 ### Tests E2E (Playwright)
 
@@ -1206,13 +1216,27 @@ Playwright construit le front-end, démarre `vite preview` sur `http://127.0.0.1
 
 Options utiles : `npm run e2e:headed` (navigateur visible), `npm run e2e:report` (rapport HTML), `E2E_API_URL` / `API_PROXY_TARGET` / `E2E_PORT` (cibles alternatives). En cas d'échec, trace, capture et vidéo sont conservées dans `test-results/`.
 
+### Évaluation RAG
+
+Le harnais [`scripts/rag-eval/run.py`](scripts/rag-eval/run.py) (Python 3, bibliothèque standard uniquement) rejoue **19 questions étiquetées** contre l'API réelle (`POST /api/v1/chat/answer`) et vérifie pour chacune le mode de réponse, la langue détectée, la Q/R officielle citée et l'absence de toute source pour les refus :
+
+- 10 `OFFICIAL_QA` : Q/R publiées en français et en arabe, dont une reformulation ;
+- 3 `SMALLTALK` : salutations FR/AR, dont « سلام » ;
+- 6 `NO_ANSWER` : 2 questions hors corpus et 4 Q/R au statut brouillon (jamais exposées).
+
+```bash
+python3 scripts/rag-eval/run.py --base-url http://localhost:8086
+```
+
+Le script produit un rapport Markdown (et JSON sur demande), avec latences moyenne/p95 et détail par question. **Dernier run local : 19/19 (100 %), latence moyenne ≈ 29 ms, p95 ≈ 40 ms** (embeddings désactivés) — rapport versionné : [`docs/evaluation/rag-eval-report.md`](docs/evaluation/rag-eval-report.md). Format du jeu et options : [`scripts/rag-eval/README.md`](scripts/rag-eval/README.md).
+
 ### Intégration continue
 
 Le workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) exécute trois jobs à chaque push sur `main` et sur chaque pull request :
 
-- **Backend** : PostgreSQL/pgvector en service + `mvn test` (48 tests) ;
+- **Backend** : PostgreSQL/pgvector en service + `mvn test` (49 tests) et rapports Surefire en artefact ;
 - **Frontend** : `npm ci` + `npm run verify` ;
-- **E2E** : build du jar, démarrage du backend, seed des comptes et Q/R, `npx playwright test` et publication du rapport Playwright en artefact.
+- **E2E & RAG** : build du jar, démarrage du backend (sonde `/actuator/health`), seed des comptes et Q/R, **évaluation RAG** (rapport publié en artefact et dans le résumé du run, gate bloquant en fin de job), `npx playwright test` (8 scénarios) et rapport Playwright en artefact.
 
 ---
 
@@ -1229,7 +1253,10 @@ Le workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) exécute troi
 | [`chatbot-frontend/docs/performance/README.md`](chatbot-frontend/docs/performance/README.md) | Méthode et outils de performance. |
 | [`chatbot-frontend/docs/performance/budgets.md`](chatbot-frontend/docs/performance/budgets.md) | Budgets de poids et de Web Vitals. |
 | [`chatbot-backend/readme.md`](chatbot-backend/readme.md) | Documentation de l'API back-end. |
-| [`docs/adr/README.md`](docs/adr/README.md) | Décisions d'architecture (ADR) : RAG sourcé, pgvector, SSE, sécurité, approbation documentaire, licence, E2E/CI. |
+| [`docs/demo.md`](docs/demo.md) | Démo guidée pas à pas : comptes, parcours agent/superviseur/admin, résultats attendus, dépannage. |
+| [`docs/evaluation/rag-eval-report.md`](docs/evaluation/rag-eval-report.md) | Rapport de référence de l'évaluation RAG (19 questions, 100 %, latences). |
+| [`scripts/rag-eval/README.md`](scripts/rag-eval/README.md) | Harnais d'évaluation RAG : options, format du jeu de questions, cadence. |
+| [`docs/adr/README.md`](docs/adr/README.md) | Décisions d'architecture (ADR-0001 à ADR-0009) : RAG sourcé, pgvector, SSE, sécurité, approbation documentaire, licence, E2E/CI, observabilité/OpenAPI, évaluation RAG. |
 
 ---
 
@@ -1244,11 +1271,13 @@ Le workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) exécute troi
 - La politique de données personnelles et la liste blanche doivent être formalisées avec les métiers.
 - Le schéma est actuellement maintenu par Hibernate (`ddl-auto: update`) ; une validation stricte des migrations est prévue.
 - La génération de réponse par LLM est désactivée par défaut ; le mode extractif reste la référence.
+- L'évaluation RAG (19 questions) porte sur le corpus de démonstration et s'exécute sans embeddings vectoriels en CI ; le chemin pgvector est couvert par les tests d'intégration back-end.
 
 ### Évolutions prévues
 
 - Industrialisation du déploiement (déploiement hébergé, sauvegardes, supervision).
 - Enrichissement du corpus et calibration continue des seuils.
+- Extension du jeu d'évaluation RAG (documents PDF approuvés, corpus arabe élargi, seuils de latence).
 - Tableaux de bord d'exploitation (métriques Prometheus, traces distribuées).
 - Extension progressive des contrôles de qualité et de couverture documentaire.
 

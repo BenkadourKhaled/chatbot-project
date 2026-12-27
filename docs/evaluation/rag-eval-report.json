@@ -1,0 +1,446 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-27T14:39:51Z",
+    "baseUrl": "http://localhost:8087",
+    "dataset": "dataset.jsonl",
+    "email": "agent2@demo.example"
+  },
+  "summary": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "accuracy": 1.0,
+    "latencyMs": {
+      "avg": 28.9,
+      "p95": 40.3,
+      "max": 46.1
+    },
+    "byExpectedMode": {
+      "NO_ANSWER": {
+        "total": 6,
+        "passed": 6
+      },
+      "OFFICIAL_QA": {
+        "total": 10,
+        "passed": 10
+      },
+      "SMALLTALK": {
+        "total": 3,
+        "passed": 3
+      }
+    },
+    "byTag": {
+      "q/r publiée": 7,
+      "facturation": 3,
+      "reformulation": 1,
+      "contrats": 2,
+      "réclamations": 1,
+      "services en ligne": 1,
+      "comptes": 1,
+      "paiements": 1,
+      "commandes": 1,
+      "arabe": 4,
+      "smalltalk": 3,
+      "hors corpus": 2,
+      "q/r brouillon non exposée": 4
+    }
+  },
+  "cases": [
+    {
+      "id": "facture-duplicata",
+      "question": "Comment obtenir un duplicata de ma facture ?",
+      "tags": [
+        "q/r publiée",
+        "facturation"
+      ],
+      "expectedMode": "OFFICIAL_QA",
+      "gotMode": "OFFICIAL_QA",
+      "expectedLang": "fr",
+      "gotLang": "fr",
+      "expectedQaIds": [
+        "f146b0d5-7039-4baa-bdf8-38d23a89ffa4"
+      ],
+      "qaIds": [
+        "f146b0d5-7039-4baa-bdf8-38d23a89ffa4"
+      ],
+      "sources": 1,
+      "latencyMs": 40.3,
+      "answerPreview": "Téléchargez votre facture depuis la rubrique « Mes factures » de votre espace client. À défaut, demandez le duplicata à l'accueil de votre agence.\n\n**Référence ",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "facture-reformulation",
+      "question": "Je voudrais une copie de ma facture",
+      "tags": [
+        "reformulation",
+        "facturation"
+      ],
+      "expectedMode": "OFFICIAL_QA",
+      "gotMode": "OFFICIAL_QA",
+      "expectedLang": "fr",
+      "gotLang": "fr",
+      "expectedQaIds": [
+        "f146b0d5-7039-4baa-bdf8-38d23a89ffa4"
+      ],
+      "qaIds": [
+        "f146b0d5-7039-4baa-bdf8-38d23a89ffa4"
+      ],
+      "sources": 1,
+      "latencyMs": 38.5,
+      "answerPreview": "Téléchargez votre facture depuis la rubrique « Mes factures » de votre espace client. À défaut, demandez le duplicata à l'accueil de votre agence.\n\n**Référence ",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "abonnement-renouvellement",
+      "question": "Comment renouveler mon abonnement arrivé à échéance ?",
+      "tags": [
+        "q/r publiée",
+        "contrats"
+      ],
+      "expectedMode": "OFFICIAL_QA",
+      "gotMode": "OFFICIAL_QA",
+      "expectedLang": "fr",
+      "gotLang": "fr",
+      "expectedQaIds": [
+        "122da479-229a-4995-b1d4-b10b87217e99"
+      ],
+      "qaIds": [
+        "122da479-229a-4995-b1d4-b10b87217e99"
+      ],
+      "sources": 1,
+      "latencyMs": 25.7,
+      "answerPreview": "Connectez-vous à votre espace client puis ouvrez la rubrique « Mon abonnement » pour renouveler en ligne. Vous pouvez également vous présenter en agence avec un",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "reclamation-delai",
+      "question": "Quel est le délai de traitement d'une réclamation ?",
+      "tags": [
+        "q/r publiée",
+        "réclamations"
+      ],
+      "expectedMode": "OFFICIAL_QA",
+      "gotMode": "OFFICIAL_QA",
+      "expectedLang": "fr",
+      "gotLang": "fr",
+      "expectedQaIds": [
+        "1f812d96-e4d0-4802-905d-c712e27b5431",
+        "2e7582cb-64fe-4822-a84f-bf6e6c79b31a"
+      ],
+      "qaIds": [
+        "2e7582cb-64fe-4822-a84f-bf6e6c79b31a",
+        "64722fa5-5a26-43ef-97c9-e0ad37965d14"
+      ],
+      "sources": 2,
+      "latencyMs": 22.9,
+      "answerPreview": "Une réclamation est traitée dans un délai de 15 jours ouvrés. Un accusé de réception est envoyé dès l'enregistrement de la demande.\n\n**Référence légale :** Proc",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "compte-creation",
+      "question": "Comment créer mon compte client en ligne ?",
+      "tags": [
+        "q/r publiée",
+        "services en ligne"
+      ],
+      "expectedMode": "OFFICIAL_QA",
+      "gotMode": "OFFICIAL_QA",
+      "expectedLang": "fr",
+      "gotLang": "fr",
+      "expectedQaIds": [
+        "2e27b159-19fa-447d-9b6c-55a4fe626881"
+      ],
+      "qaIds": [
+        "2e27b159-19fa-447d-9b6c-55a4fe626881"
+      ],
+      "sources": 1,
+      "latencyMs": 30.2,
+      "answerPreview": "Rendez-vous sur le portail client et choisissez « Créer un compte ». Munissez-vous de votre adresse e-mail et d'une pièce d'identité pour finaliser l'inscriptio",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "mot-de-passe",
+      "question": "Comment réinitialiser mon mot de passe ?",
+      "tags": [
+        "q/r publiée",
+        "comptes"
+      ],
+      "expectedMode": "OFFICIAL_QA",
+      "gotMode": "OFFICIAL_QA",
+      "expectedLang": "fr",
+      "gotLang": "fr",
+      "expectedQaIds": [
+        "e2a68209-fb3f-4d35-afff-6383168502a7"
+      ],
+      "qaIds": [
+        "e2a68209-fb3f-4d35-afff-6383168502a7"
+      ],
+      "sources": 1,
+      "latencyMs": 23.6,
+      "answerPreview": "Sur la page de connexion, cliquez sur « Mot de passe oublié » et suivez le lien envoyé par e-mail. Le lien de réinitialisation est valable 30 minutes.\n\n**Référe",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "paiements-moyens",
+      "question": "Quels moyens de paiement sont acceptés ?",
+      "tags": [
+        "q/r publiée",
+        "paiements"
+      ],
+      "expectedMode": "OFFICIAL_QA",
+      "gotMode": "OFFICIAL_QA",
+      "expectedLang": "fr",
+      "gotLang": "fr",
+      "expectedQaIds": [
+        "7909bfb9-6e69-4d3a-afce-74130fccb9a9"
+      ],
+      "qaIds": [
+        "7909bfb9-6e69-4d3a-afce-74130fccb9a9"
+      ],
+      "sources": 1,
+      "latencyMs": 23.7,
+      "answerPreview": "Vous pouvez régler par carte bancaire, virement ou prélèvement. Le paiement en espèces est accepté uniquement en agence.\n\n**Démarche en ligne :** https://servic",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "commande-suivi",
+      "question": "Comment suivre l'état de ma commande ?",
+      "tags": [
+        "q/r publiée",
+        "commandes"
+      ],
+      "expectedMode": "OFFICIAL_QA",
+      "gotMode": "OFFICIAL_QA",
+      "expectedLang": "fr",
+      "gotLang": "fr",
+      "expectedQaIds": [
+        "851b0e82-e94a-452e-b557-f64585a36f13"
+      ],
+      "qaIds": [
+        "851b0e82-e94a-452e-b557-f64585a36f13"
+      ],
+      "sources": 1,
+      "latencyMs": 23.6,
+      "answerPreview": "Rendez-vous dans la rubrique « Mes commandes » de votre espace client : l'état de chaque commande et son numéro de suivi y sont affichés.\n\n**Référence légale :*",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "facture-ar",
+      "question": "كيف أحصل على نسخة من فاتورتي؟",
+      "tags": [
+        "arabe",
+        "facturation"
+      ],
+      "expectedMode": "OFFICIAL_QA",
+      "gotMode": "OFFICIAL_QA",
+      "expectedLang": "ar",
+      "gotLang": "ar",
+      "expectedQaIds": [
+        "f146b0d5-7039-4baa-bdf8-38d23a89ffa4"
+      ],
+      "qaIds": [
+        "f146b0d5-7039-4baa-bdf8-38d23a89ffa4"
+      ],
+      "sources": 1,
+      "latencyMs": 25.0,
+      "answerPreview": "الجواب الرسمي (بالفرنسية):\nTéléchargez votre facture depuis la rubrique « Mes factures » de votre espace client. À défaut, demandez le duplicata à l'accueil de ",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "abonnement-ar",
+      "question": "كيف أجدد اشتراكي المنتهي؟",
+      "tags": [
+        "arabe",
+        "contrats"
+      ],
+      "expectedMode": "OFFICIAL_QA",
+      "gotMode": "OFFICIAL_QA",
+      "expectedLang": "ar",
+      "gotLang": "ar",
+      "expectedQaIds": [
+        "122da479-229a-4995-b1d4-b10b87217e99"
+      ],
+      "qaIds": [
+        "122da479-229a-4995-b1d4-b10b87217e99"
+      ],
+      "sources": 1,
+      "latencyMs": 25.0,
+      "answerPreview": "الجواب الرسمي (بالفرنسية):\nConnectez-vous à votre espace client puis ouvrez la rubrique « Mon abonnement » pour renouveler en ligne. Vous pouvez également vous ",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "smalltalk-bonjour",
+      "question": "Bonjour",
+      "tags": [
+        "smalltalk"
+      ],
+      "expectedMode": "SMALLTALK",
+      "gotMode": "SMALLTALK",
+      "expectedLang": "fr",
+      "gotLang": "fr",
+      "expectedQaIds": [],
+      "qaIds": [],
+      "sources": 0,
+      "latencyMs": 20.0,
+      "answerPreview": "Bonjour ! Comment puis-je vous aider aujourd’hui ? Posez-moi une question sur un service, une démarche ou un document, et je vous répondrai à partir des sources",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "smalltalk-ar",
+      "question": "مرحبا",
+      "tags": [
+        "smalltalk",
+        "arabe"
+      ],
+      "expectedMode": "SMALLTALK",
+      "gotMode": "SMALLTALK",
+      "expectedLang": "ar",
+      "gotLang": "ar",
+      "expectedQaIds": [],
+      "qaIds": [],
+      "sources": 0,
+      "latencyMs": 19.9,
+      "answerPreview": "مرحباً! كيف يمكنني مساعدتك اليوم؟ اطرح سؤالك حول خدمة أو إجراء أو وثيقة، وسأجيبك بناءً على المصادر الرسمية المتاحة.",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "smalltalk-salam",
+      "question": "سلام",
+      "tags": [
+        "smalltalk",
+        "arabe"
+      ],
+      "expectedMode": "SMALLTALK",
+      "gotMode": "SMALLTALK",
+      "expectedLang": "ar",
+      "gotLang": "ar",
+      "expectedQaIds": [],
+      "qaIds": [],
+      "sources": 0,
+      "latencyMs": 24.1,
+      "answerPreview": "مرحباً! كيف يمكنني مساعدتك اليوم؟ اطرح سؤالك حول خدمة أو إجراء أو وثيقة، وسأجيبك بناءً على المصادر الرسمية المتاحة.",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "hors-source-bitcoin",
+      "question": "Quel est le prix du bitcoin aujourd'hui ?",
+      "tags": [
+        "hors corpus"
+      ],
+      "expectedMode": "NO_ANSWER",
+      "gotMode": "NO_ANSWER",
+      "expectedLang": "fr",
+      "gotLang": "fr",
+      "expectedQaIds": [],
+      "qaIds": [],
+      "sources": 0,
+      "latencyMs": 46.1,
+      "answerPreview": "Je n'ai pas trouvé de source officielle permettant de répondre à cette question avec certitude. Par souci de fiabilité, je préfère ne rien inventer. Reformulez ",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "hors-source-meteo",
+      "question": "Quelle est la météo demain à Alger ?",
+      "tags": [
+        "hors corpus"
+      ],
+      "expectedMode": "NO_ANSWER",
+      "gotMode": "NO_ANSWER",
+      "expectedLang": "fr",
+      "gotLang": "fr",
+      "expectedQaIds": [],
+      "qaIds": [],
+      "sources": 0,
+      "latencyMs": 31.3,
+      "answerPreview": "Je n'ai pas trouvé de source officielle permettant de répondre à cette question avec certitude. Par souci de fiabilité, je préfère ne rien inventer. Reformulez ",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "brouillon-retour",
+      "question": "Comment retourner un article commandé ?",
+      "tags": [
+        "q/r brouillon non exposée"
+      ],
+      "expectedMode": "NO_ANSWER",
+      "gotMode": "NO_ANSWER",
+      "expectedLang": "fr",
+      "gotLang": "fr",
+      "expectedQaIds": [],
+      "qaIds": [],
+      "sources": 0,
+      "latencyMs": 28.5,
+      "answerPreview": "Je n'ai pas trouvé de source officielle permettant de répondre à cette question avec certitude. Par souci de fiabilité, je préfère ne rien inventer. Reformulez ",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "brouillon-incident",
+      "question": "Comment signaler un incident technique sur le service en ligne ?",
+      "tags": [
+        "q/r brouillon non exposée"
+      ],
+      "expectedMode": "NO_ANSWER",
+      "gotMode": "NO_ANSWER",
+      "expectedLang": "fr",
+      "gotLang": "fr",
+      "expectedQaIds": [],
+      "qaIds": [],
+      "sources": 0,
+      "latencyMs": 36.9,
+      "answerPreview": "Je n'ai pas trouvé de source officielle permettant de répondre à cette question avec certitude. Par souci de fiabilité, je préfère ne rien inventer. Reformulez ",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "brouillon-coordonnees",
+      "question": "Comment modifier mes coordonnées de facturation ?",
+      "tags": [
+        "q/r brouillon non exposée"
+      ],
+      "expectedMode": "NO_ANSWER",
+      "gotMode": "NO_ANSWER",
+      "expectedLang": "fr",
+      "gotLang": "fr",
+      "expectedQaIds": [],
+      "qaIds": [],
+      "sources": 0,
+      "latencyMs": 27.6,
+      "answerPreview": "Je n'ai pas trouvé de source officielle permettant de répondre à cette question avec certitude. Par souci de fiabilité, je préfère ne rien inventer. Reformulez ",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "id": "brouillon-rendez-vous",
+      "question": "Comment prendre un rendez-vous en agence ?",
+      "tags": [
+        "q/r brouillon non exposée"
+      ],
+      "expectedMode": "NO_ANSWER",
+      "gotMode": "NO_ANSWER",
+      "expectedLang": "fr",
+      "gotLang": "fr",
+      "expectedQaIds": [],
+      "qaIds": [],
+      "sources": 0,
+      "latencyMs": 36.6,
+      "answerPreview": "Je n'ai pas trouvé de source officielle permettant de répondre à cette question avec certitude. Par souci de fiabilité, je préfère ne rien inventer. Reformulez ",
+      "ok": true,
+      "failures": []
+    }
+  ]
+}

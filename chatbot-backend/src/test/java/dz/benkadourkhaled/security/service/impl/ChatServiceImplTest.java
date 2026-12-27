@@ -247,6 +247,17 @@ class ChatServiceImplTest {
         assertFalse(response.answer().contains("hhhh"));
     }
 
+    @Test
+    void answersArabicGreetingInArabicSmalltalk() {
+        ChatAnswerResponse response = service.ask(new ChatAskRequest("سلام", "ar", 5), false);
+
+        assertEquals("SMALLTALK", response.answerMode());
+        assertEquals("ar", response.detectedLang());
+        assertTrue(response.answer().contains("مرحباً"));
+        assertTrue(response.sources().isEmpty());
+        verify(retrieval, never()).searchPublishedQa(anyString(), anyInt());
+    }
+
     private static ChunkHit chunk(String fileName, double score) {
         return new ChunkHit(UUID.randomUUID(), UUID.randomUUID(), fileName, "INTERNAL",
                 false, 1, 0,

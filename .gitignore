@@ -12,5 +12,9 @@ Thumbs.db
 # Logs
 *.log
 
+# Évaluation RAG (sortie par défaut du harnais à la racine)
+/rag-eval-report.md
+/rag-eval-report.json
+
 desktop.ini
 

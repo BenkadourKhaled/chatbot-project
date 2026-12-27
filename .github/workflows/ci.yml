@@ -81,7 +81,7 @@ jobs:
         run: npm run verify
 
   e2e:
-    name: E2E (Playwright · stack réelle)
+    name: E2E & RAG (Playwright · stack réelle)
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -147,6 +147,34 @@ jobs:
             psql -h 127.0.0.1 -U postgres -d db_security -v ON_ERROR_STOP=1 \
             -f /seed/seed-questions.sql
 
+      - name: Evaluate RAG (labeled dataset)
+        id: rag-eval
+        # N'interrompt pas les E2E en cas d'écart : le job échoue en fin de course (gate).
+        continue-on-error: true
+        run: |
+          python3 scripts/rag-eval/run.py \
+            --base-url http://localhost:8086 \
+            --report rag-eval-report.md \
+            --json rag-eval-report.json
+
+      - name: Publish RAG evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rag-eval-report
+          path: |
+            rag-eval-report.md
+            rag-eval-report.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Publish RAG evaluation summary
+        if: always()
+        run: |
+          if [ -f rag-eval-report.md ]; then
+            cat rag-eval-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Set up Node.js 20
         uses: actions/setup-node@v4
         with:
@@ -185,3 +213,9 @@ jobs:
           path: /tmp/backend.out.log
           if-no-files-found: ignore
           retention-days: 7
+
+      - name: Enforce RAG evaluation gate
+        if: always() && steps.rag-eval.outcome != 'success'
+        run: |
+          echo "L'évaluation RAG a échoué : voir le rapport publié dans le résumé du run."
+          exit 1
