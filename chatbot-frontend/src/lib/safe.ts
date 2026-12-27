@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Safety helpers: URLs, clipboard, spreadsheet cells.
+   Safety helpers: URLs, clipboard, spreadsheet cells.
    No personal data handling here; callers pass operational text.
    ============================================================ */
 

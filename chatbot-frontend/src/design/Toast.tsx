@@ -62,7 +62,7 @@ export function ToastContainer() {
         <div
           key={t.id}
           className={[
-            'flex items-start gap-2.5 px-4 py-3 rounded-md border shadow-md cnas-animate-slide-up',
+            'flex items-start gap-2.5 px-4 py-3 rounded-md border shadow-md app-animate-slide-up',
             bgMap[t.type],
           ].join(' ')}
         >

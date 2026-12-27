@@ -264,12 +264,12 @@ export function QuickEntry({ prefill }: { prefill?: string }) {
       <div className="flex items-center gap-3 mb-4 text-sm text-neutral-500">
         <span className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-primary-500" />
-          {lang === 'fr' ? 'Wilaya: Alger' : 'الولاية: الجزائر'}
+          {lang === 'fr' ? 'Région: Centre' : 'الجهة: الوسط'}
         </span>
         <span className="text-neutral-300">|</span>
         <span>{lang === 'fr' ? 'Agence: Centre' : 'الوكالة: المركز'}</span>
         <span className="text-neutral-300">|</span>
-        <span>{lang === 'fr' ? 'Poste: Guichet 3' : 'المكتب: شباك 3'}</span>
+        <span>{lang === 'fr' ? 'Poste: Accueil 3' : 'المكتب: استقبال 3'}</span>
         <div className="flex-1" />
         <span className="flex items-center gap-1.5 text-primary-600 font-medium tnum">
           <Clock size={14} />
@@ -293,7 +293,7 @@ export function QuickEntry({ prefill }: { prefill?: string }) {
           onKeyDown={onSearchKeyDown}
           placeholder={t('quick-entry.search-placeholder')}
           autoFocus
-          className="w-full bg-white border border-neutral-300 rounded-lg text-base text-neutral-800 placeholder:text-neutral-500 ps-11 pe-4 transition-all duration-fast focus:border-primary-500 focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--cnas-primary-600)] focus:outline-none"
+          className="w-full bg-white border border-neutral-300 rounded-lg text-base text-neutral-800 placeholder:text-neutral-500 ps-11 pe-4 transition-all duration-fast focus:border-primary-500 focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--app-primary-600)] focus:outline-none"
           style={{ height: '52px' }}
         />
       </div>
@@ -349,7 +349,7 @@ export function QuickEntry({ prefill }: { prefill?: string }) {
         {loading && (
           <div className="space-y-2">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-16 rounded-lg cnas-skeleton" />
+              <div key={i} className="h-16 rounded-lg app-skeleton" />
             ))}
           </div>
         )}
@@ -399,7 +399,7 @@ export function QuickEntry({ prefill }: { prefill?: string }) {
                 </span>
                 <div className="flex-1 min-w-0">
                   {/* FR first (stable target for automation + capture), then
-                      AR / darija variants — each line only when it exists. */}
+                      AR / complementary variants — each line only when it exists. */}
                   <p className="text-sm text-neutral-800 truncate">{question.label}</p>
                   {(hasAr || hasDarija) && (
                     <div className="mt-0.5 space-y-0.5">
@@ -464,7 +464,7 @@ export function QuickEntry({ prefill }: { prefill?: string }) {
                       e.stopPropagation();
                       openAnswer(question);
                     }}
-                    className="flex-shrink-0 inline-flex items-center gap-1 min-h-[48px] px-3 rounded-md border border-secondary-200 bg-secondary-50 text-secondary-700 text-sm font-medium hover:bg-secondary-100 transition-colors duration-fast focus:outline-none focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--cnas-secondary-600)]"
+                    className="flex-shrink-0 inline-flex items-center gap-1 min-h-[48px] px-3 rounded-md border border-secondary-200 bg-secondary-50 text-secondary-700 text-sm font-medium hover:bg-secondary-100 transition-colors duration-fast focus:outline-none focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--app-secondary-600)]"
                   >
                     <BookOpen size={15} />
                     <span className="hidden sm:inline">{t('quick-entry.view-answer')}</span>
@@ -672,8 +672,8 @@ function NewQuestionDrawer({
         volume: 1,
         status: 'NEW',
         agent_name: 'Agent',
-        wilaya: 'Alger',
-        agency: 'Centre',
+        wilaya: 'Région Centre',
+        agency: 'Agence Centre',
       });
       toastSuccess(t('toast.saved'));
       resetForm();
@@ -715,7 +715,7 @@ function NewQuestionDrawer({
         )}
 
         {suggestions.length > 0 && (
-          <div className="rounded-lg border border-neutral-200 bg-[color-mix(in_srgb,var(--cnas-neutral-50)_70%,transparent)] p-3">
+          <div className="rounded-lg border border-neutral-200 bg-[color-mix(in_srgb,var(--app-neutral-50)_70%,transparent)] p-3">
             <div className="flex items-center justify-between gap-2 mb-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-500">
                 <Tags size={14} className="text-neutral-400" />

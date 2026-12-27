@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Centralized HTTP client.
+   Centralized HTTP client.
 
    Single place that talks to the Spring Boot backend:
      - base URL (Vite proxy `/api` -> http://localhost:8086 in dev)

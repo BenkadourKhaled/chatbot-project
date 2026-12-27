@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — "Utilisateurs" tab: accounts served by the admin API.
+   "Utilisateurs" tab: accounts served by the admin API.
 
    Server-side list (search / role / status / pagination); every
    action goes through `/admin/users`. There is no delete button:
@@ -365,7 +365,7 @@ export function UsersTab() {
       {loading && (
         <div className="space-y-2">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-20 rounded-lg cnas-skeleton" />
+            <div key={i} className="h-20 rounded-lg app-skeleton" />
           ))}
         </div>
       )}

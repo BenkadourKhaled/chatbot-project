@@ -1,4 +1,4 @@
-# Journal d'optimisation — CNAS Portail Agent & Guichet
+# Journal d'optimisation — Portail Agent & Guichet
 
 Une ligne par changement **conservé** (gain confirmé par la mesure). Les
 changements sans gain sont annulés et listés en bas.
@@ -117,7 +117,7 @@ portail tirait donc le validateur entier dans le bundle d'entrée.
    (`src/lib/idle.ts` : `requestIdleCallback`, délai de repli de 2,5 s pour les
    moteurs sans API d'inactivité), et **seulement** si la configuration stockée
    n'a pas déjà été validée : un **marqueur de version**
-   (`cnas-ui-config-version`) est écrit après une validation réussie.
+   (`app-ui-config-version`) est écrit après une validation réussie.
    Conséquence : une session courante ne télécharge **jamais** Zod.
 4. `importConfig` devient asynchrone (le schéma est importé à la demande) ;
    seul appelant, `AdminSettings`, mis à jour.
@@ -932,7 +932,7 @@ Warning remonté « ressource préchargée `inter-latin.woff2` jamais utilisée 
 (Vite :5173, réproductible en build de production côté AR) : le
 `<link rel="preload" as="font" href="inter-latin">` statique part en vol
 **avant** le script inline qui l'échange vers cairo-arabic quand
-`cnas-lang = ar` — 20 kB morts à chaque boot AR, console bruitée.
+`app-lang = ar` — 20 kB morts à chaque boot AR, console bruitée.
 
 - **Correctif** (front, commit du jour) : plus de `<link>` statique ; un
   script inline en `<head>`, exécuté **avant toute ressource**, crée le
@@ -993,7 +993,7 @@ toucher aux principes métier.
   colonnes arrondies avec liseré d'accent dégradé par étape (palette
   Badge), badge + compteur `tnum` + `Σ` exacts, état vide propre ;
   cartes avec poignée au survol, micro-élévations, chip `×N`,
-  animations d'entrée en cascade (`cnas-fade-in/cnas-slide-up`,
+  animations d'entrée en cascade (`app-fade-in/app-slide-up`,
   `motion-reduce` géré), teinte permis/interdit pendant le glisser.
 - **Révélation au survol** : couverture verre sombre sur la carte
   (`bg-[#0f172af2]` + `backdrop-blur-sm`) qui affiche le libellé
@@ -1003,7 +1003,7 @@ toucher aux principes métier.
   transitions configurées, `patchQuestion` + `reloadKey`, note
   d'overflow, i18n FR/AR, aucun nouvel appel réseau.
 - **Leçon design system (grave)** : les couleurs tokens sont des
-  `var(--cnas-*)` en couleur complète — Tailwind **ne génère pas** les
+  `var(--app-*)` en couleur complète — Tailwind **ne génère pas** les
   classes à modificateur d'opacité (`bg-primary-50/40`, `ring-…/60`,
   `bg-neutral-900/95`) : elles passent à la trappe *en silence*.
   Seules `white/NN` compilent (hex littéral). Tout alpha doit passer
@@ -1023,12 +1023,12 @@ toucher aux principes métier.
 ## Design system — classes `/alpha` mortes remplacées par `color-mix` (25/10)
 
 Découverte faite pendant la refonte Pipeline : la palette tokens est en
-`var(--cnas-*)` couleur complète — Tailwind **n'assemble pas** l'opacité
+`var(--app-*)` couleur complète — Tailwind **n'assemble pas** l'opacité
 dessus et *abandonne silencieusement* les classes à modificateur
 (`/30`, `/40`…). Seules les couleurs littérales (`white`) passent.
 
 - **Motif officiel** désormais : alpha en valeur arbitraire,
-  `bg-[color-mix(in_srgb,var(--cnas-<shade>)_NN%,transparent)]` — alpha
+  `bg-[color-mix(in_srgb,var(--app-<shade>)_NN%,transparent)]` — alpha
   exact, généré à coup sûr, et **fidèle au thème runtime** (contrairement
   à un hex figé).
 - **14 sites sur 12 fichiers corrigés** : scrims
@@ -1056,12 +1056,11 @@ expriment vraiment la fonction ». La bibliothèque reste **lucide-react**
 (la référence actuelle — tronquée, 0 dépendance en plus) ; c'est la
 **cartographie** qui était générique.
 
-- **Défauts métier réévalués** (config/defaults.ts) : carte-chifa →
-  `IdCard`, remboursement → `HandCoins`, indemnités → `Banknote`
-  (CalendarDays), AT/MP → `HardHat` (AlertTriangle), services en ligne
-  → `MonitorSmartphone` (Globe). Maternité/affiliation/employeurs/
-  réclamations/info étaient déjà justes (Baby/UserPlus/Building2/
-  Scale/Info).
+- **Défauts métier** (config/defaults.ts) : comptes → `UserPlus`,
+  facturation → `Receipt`, paiements → `HandCoins`, commandes →
+  `ClipboardList`, contrats → `FileText`, support → `Wrench`, services en
+  ligne → `MonitorSmartphone`, rendez-vous → `CalendarDays`, réclamations
+  → `Scale`, informations générales → `Info`.
 - **Bibliothèque enrichie** : `IdCard`, `HandCoins`, `HardHat`,
   `HeartPulse`, `Stamp`, `MonitorSmartphone` ajoutées au map et aux
   groupes du sélecteur admin (navigables par famille).
@@ -1072,7 +1071,7 @@ expriment vraiment la fonction ». La bibliothèque reste **lucide-react**
 - **Vérifications** : `npm run verify` vert (shell +0,8 kB pour les
   nouvelles icônes, budgets OK) ; harnais 4/4 suites (pipeline 11/11,
   qa 11/11, quickentry 9/9, ranking 17/17) ; capture : les badges
-  Carte Chifa / Maternité / Remboursements affichent IdCard / Baby /
+  Comptes & accès / Facturation / Paiements affichent UserPlus / Receipt /
   HandCoins.
 
 ---
@@ -1114,27 +1113,31 @@ fichier servi en plus.
 
 ---
 
-## Marque — logo officiel CNAS (25/10)
+## Marque — logo générique et palette (25/10, actualisé)
 
-L'emblème officiel de la CNAS (1272×1272 fourni par l'utilisateur) remplace
-le `Shield` générique de la bibliothèque.
+Un logo générique (bulle de dialogue à trois points, palette sarcelle) remplace
+le `Shield` de la bibliothèque.
 
-- **Dérivés servis** (redimensionnés localement — zéro dépendance) :
-  `public/cnas-logo.png` 128 px (**19,3 kB**, usage UI 24–32 px, marge
-  retina ×2,8) et `public/cnas-logo-32.png` (**2,6 kB**, favicon).
-  Original préservé **hors du dossier servi** (`brand-sources/`).
-- **Emplacements** : chip de marque de la connexion (le dégradé primary +
-  Shield cède la place à un chip blanc bordé avec l'emblème), en-tête de
+- **Dérivés servis** (générés localement — zéro dépendance) :
+  `public/logo.png` 128 px (usage UI 24–32 px, marge retina) et
+  `public/logo-32.png` (favicon). Source conservée **hors du dossier servi**
+  (`brand-sources/logo-source.png`).
+- **Emplacements** : chip de marque de la connexion, en-tête de
   l'application, favicon + apple-touch-icon.
+- **Palette** : couleur primaire sarcelle `#0F766E` (teal) et secondaire
+  indigo `#4338CA`, déclinées dans `tokens.css` et `tailwind.config.js`.
 - **Correction au passage** : le favicon pointait vers `public/vite.svg`
   **inexistant** (404 à chaque session, reliquat du template Vite) —
   remplacé par le logo.
-- Poids ajouté au chemin critique de la connexion : ~19 kB une fois,
-  cache long — remesure Lighthouse (LCP, marge nulle au 24/10) au
-  prochain audit.
 - **Vérifications** : `npm run verify` vert (budgets OK) ; capture de la
-  connexion : emblème rendu dans le chip, favicon HTTP 200 ; harnais
-  4/4 suites (pipeline 11/11, qa 11/11, quickentry 9/9, ranking 17/17).
+  connexion : logo rendu dans le chip, favicon HTTP 200.
+- **Captures (27/12/2026)** : les 51 captures `docs/screenshots/*.png` (1440×900)
+  ont été régénérées sur le front + back locaux (`localhost:5173` / `:8086`)
+  avec l'identité générique (palette teal/indigo, comptes `@demo.example`,
+  catégories/Q-R de démonstration) ; l'onboarding n'apparaît que sur les 3
+  captures dédiées (`*-quick-entry-onboarding.png`). Les vignettes embarquées
+  dans `docs/performance/lighthouse/login-mobile.json` ont été remplacées par
+  la nouvelle page de connexion pour supprimer les anciens artefacts de marque.
 
 ---
 
@@ -1147,7 +1150,7 @@ survol/focus) a été refondue.
 - **Repli desktop persistant** (le vrai gain ergonomique) : bouton
   « Replier le menu » (`PanelLeftClose/Open`, rotation RTL) en pied de
   barre — rail 64 px, icônes centrées, tooltips natifs au survol, choix
-  persisté dans `localStorage` (`cnas-sidebar-collapsed`). Par défaut :
+  persisté dans `localStorage` (`app-sidebar-collapsed`). Par défaut :
   déployé (zéro changement d'apparence pour l'existant).
 - **Items de navigation** : indicateur d'actif à **rail dégradé 3 px**
   côté `start` (logical, RTL-sûr) + fond `color-mix` primaire (motif
@@ -1220,13 +1223,13 @@ connexion : remesure exigée.
 
 ## Service worker — résilience hors-ligne de l'enveloppe (25/10, lot 4.7)
 
-Contexte : les agents CNAS travaillent sur liens lents ; une coupure réseau
+Contexte : les agents travaillent sur liens lents ; une coupure réseau
 ne doit pas transformer l'écran en page blanche. Le lot avait été spécifié
 « pré-cache de l'enveloppe (code/styles/polices) uniquement, **jamais** de
 réponse d'API ».
 
 - **`public/sw.js`** (vanilla, sans workbox — une dépendance de moins) :
-  - cache unique `cnas-shell-v1` ; pré-cache : `/`, `/index.html`,
+  - cache unique `app-shell-v1` ; pré-cache : `/`, `/index.html`,
     les 3 polices auto-hébergées, les 2 logos ;
   - `/assets/*`, `/fonts/*`, logo en **cache-first** — les URLs hachés
     Vite sont immuables, l'entrée peut vivre pour toujours ;
@@ -1292,7 +1295,7 @@ incohérent qu'un agent avait raison de juger non terminé.
 **Constat mesuré** : à 1280 le tableau débordait de **+96 px** (scroll
 horizontal) et, au-delà de 1440, tout l'écran était plafonné par
 `max-w-6xl` (1118 px de table sur un viewport 1920 — ~700 px gaspillés).
-La colonne « Variantes » (texte AR/Darija) n'avait aucune troncature :
+La colonne « Variantes » (texte AR/variante complémentaire) n'avait aucune troncature :
 c'est elle qui repoussait la largeur de la table.
 
 **Correctif (un seul geste, aucune colonne masquée)**
@@ -1313,7 +1316,7 @@ c'est elle qui repoussait la largeur de la table.
    `min-w-0 truncate` (leur couleur pleine et leur infobulle restent).
 4. `overflow-x-auto` conservé sur le wrapper comme filet (<md uniquement).
 
-**Mesures de la sonde** (semis de 3 Q réalistes FR+AR+darija, nettoyage) :
+**Mesures de la sonde** (semis de 3 Q réalistes FR+AR+variante, nettoyage) :
 1280 — conteneur 958, table 958, **overflow +96 → 0** ; 1440 — 1118 = 1118,
 0 ; 1920 — conteneur **1598**, overflow 0. CTA `truncated:false` aux
 trois largeurs ; captures `rank-table-*.png` (artefacts session).
@@ -1353,7 +1356,7 @@ rechargement manuel, l'agrégat `by_status` jamais exploité.
    bouton Réessayer) au lieu d'une erreur avalée en silence ; horodatage « Mise à
    jour à hh:mm » + bouton d'actualisation animé ; squelettes calqués sur
    la grille ; listes Q/R fréquentes avec rangs colorés (1-3) et chevron,
-   toutes les lignes cliquables vers leur écran ; agences/wilayas triées
+   toutes les lignes cliquables vers leur écran ; agences/régions triées
    desc avec top 7 + ligne « +N (Σ vol) ».
 6. **i18n/RTL** : 23 clés ajoutées FR/AR (incl. `dashboard.no-data`) ;
    labels SVG **nettoyés des marques bidi** (U+200F inséré par Intl en
@@ -1362,7 +1365,7 @@ rechargement manuel, l'agrégat `by_status` jamais exploité.
    chevrons inversés via `rtl:rotate-180`.
 
 **Mesures (sonde CDP `probe-dash.mjs`)** : semis 10 Q réalistes
-(5 statuts, agences, wilayas) → KPI 10/85/0/2 cliquables, 6 widgets
+(5 statuts, agences, régions) → KPI 10/85/0/2 cliquables, 6 widgets
 rendus dans le bon ordre, entonnoir 5 lignes, arc du donut posé,
 « Mise à jour à » présent, console **sans erreur** ; capture AR/RTL
 dir=rtl vérifiée ; nettoyage intégral du semis (base CI rendue vide à
@@ -1428,7 +1431,7 @@ courtes), harnais vert sur les 2 dists.
 
 ---
 
-## Suggestions — variantes FR/AR/darija (26/10)
+## Suggestions — variantes FR/AR/variante complémentaire (26/10)
 
 **Fichier** : `src/features/quick-entry/QuickEntry.tsx` seulement — le
 payload paginé retourne déjà les trois formulations
@@ -1436,20 +1439,20 @@ payload paginé retourne déjà les trois formulations
 `formulation_ar`/`formulation_darija`), zéro backend.
 
 **Rendu** : sous le libellé français, la formulation arabe (ligne
-`dir="rtl"`, gris) et la darija (italique) — **uniquement si elles
+`dir="rtl"`, gris) et la variante complémentaire (italique) — **uniquement si elles
 existent** (« ce qui existe ») : une question FR-seule garde une carte
 une ligne. Le français reste le premier `<p>` de la carte (cible stable
-du harnais). Détail typographique : les lignes RTL (arabe ; darija
+du harnais). Détail typographique : les lignes RTL (arabe ; variante
 elles-mêmes écrites en script arabe) sont des paragraphes RTL enveloppés
 dans un bloc shrunk-to-fit — la boîte colle à la pile alignée à gauche
 (page LTR) tout en gardant la vraie direction du paragraphe (bidi
-correct, points de suspension côté RTL si tronqué) ; la darija latine
+correct, points de suspension côté RTL si tronqué) ; la variante latine
 reste un bloc LTR (direction détectée par
 `/[\u0600-\u06ff]/`). Aucune nouvelle clé i18n (pas de libellés visibles).
 
-**Sonde** `probe-qe-variants.mjs` : semis a1 vol 5 = FR+AR+darija,
+**Sonde** `probe-qe-variants.mjs` : semis a1 vol 5 = FR+AR+variante,
 a2 vol 3 = FR+AR, a3 vol 2 = FR-seul → cartes à **3 / 2 / 1** lignes,
-script arabe détecté sur la ligne 2, darija sur la ligne 3 de a1,
+script arabe détecté sur la ligne 2, variante sur la ligne 3 de a1,
 console sans erreur, capture `qe-variants.png`, CI db rendue à 0
 (`items=0` sur le préfixe `qv-`).
 

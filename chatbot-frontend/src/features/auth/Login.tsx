@@ -26,15 +26,15 @@ function RoleIcon({ role, size = 18 }: { role: Role; size?: number }) {
 
 const ROLE_ACCENT: Record<Role, { ring: string; chip: string }> = {
   agent: {
-    ring: 'hover:border-secondary-400 hover:shadow-[0_12px_30px_-12px_var(--cnas-secondary-500)]',
+    ring: 'hover:border-secondary-400 hover:shadow-[0_12px_30px_-12px_var(--app-secondary-500)]',
     chip: 'bg-secondary-50 text-secondary-700 border-secondary-200',
   },
   supervisor: {
-    ring: 'hover:border-accent-400 hover:shadow-[0_12px_30px_-12px_var(--cnas-accent-500)]',
+    ring: 'hover:border-accent-400 hover:shadow-[0_12px_30px_-12px_var(--app-accent-500)]',
     chip: 'bg-accent-50 text-accent-700 border-accent-200',
   },
   admin: {
-    ring: 'hover:border-primary-400 hover:shadow-[0_12px_30px_-12px_var(--cnas-primary-600)]',
+    ring: 'hover:border-primary-400 hover:shadow-[0_12px_30px_-12px_var(--app-primary-600)]',
     chip: 'bg-primary-50 text-primary-700 border-primary-200',
   },
 };
@@ -95,14 +95,14 @@ export function Login() {
         className="pointer-events-none absolute inset-0 opacity-[0.7]"
         style={{
           backgroundImage:
-            'linear-gradient(var(--cnas-neutral-200) 1px, transparent 1px), linear-gradient(90deg, var(--cnas-neutral-200) 1px, transparent 1px)',
+            'linear-gradient(var(--app-neutral-200) 1px, transparent 1px), linear-gradient(90deg, var(--app-neutral-200) 1px, transparent 1px)',
           backgroundSize: '46px 46px',
           maskImage: 'radial-gradient(ellipse at 50% 0%, black 25%, transparent 72%)',
           WebkitMaskImage: 'radial-gradient(ellipse at 50% 0%, black 25%, transparent 72%)',
         }}
       />
-      <div className="pointer-events-none absolute -top-32 -start-24 w-[26rem] h-[26rem] rounded-full bg-[color-mix(in_srgb,var(--cnas-primary-500)_15%,transparent)] blur-3xl cnas-animate-float" />
-      <div className="pointer-events-none absolute -bottom-32 -end-24 w-[24rem] h-[24rem] rounded-full bg-[color-mix(in_srgb,var(--cnas-accent-500)_15%,transparent)] blur-3xl cnas-animate-float-slow" />
+      <div className="pointer-events-none absolute -top-32 -start-24 w-[26rem] h-[26rem] rounded-full bg-[color-mix(in_srgb,var(--app-primary-500)_15%,transparent)] blur-3xl app-animate-float" />
+      <div className="pointer-events-none absolute -bottom-32 -end-24 w-[24rem] h-[24rem] rounded-full bg-[color-mix(in_srgb,var(--app-accent-500)_15%,transparent)] blur-3xl app-animate-float-slow" />
 
       {/* Language toggle */}
       <div className="absolute top-4 end-5 z-20">
@@ -115,11 +115,11 @@ export function Login() {
         </button>
       </div>
 
-      <div className="relative z-10 w-full max-w-[26rem] cnas-animate-rise">
+      <div className="relative z-10 w-full max-w-[26rem] app-animate-rise">
         {/* Brand header (compact, single line) */}
         <div className="flex items-center justify-center gap-3 mb-4">
           <div className="w-11 h-11 rounded-xl bg-white border border-neutral-200 flex items-center justify-center shadow-[0_14px_30px_-12px_rgba(15,23,42,0.18)]">
-            <img src="/cnas-logo.png" alt="Portail" width={32} height={32} className="w-8 h-8" draggable={false} />
+            <img src="/logo.png" alt="Portail" width={32} height={32} className="w-8 h-8" draggable={false} />
           </div>
           <div className="text-start leading-tight">
             <p className="text-base font-bold text-neutral-900 tracking-tight">{t('app.brand')}</p>
@@ -154,7 +154,7 @@ export function Login() {
                   }}
                   placeholder={t('auth.email-placeholder')}
                   className={[
-                    'w-full h-10 ps-9 pe-3 rounded-lg border bg-white text-sm text-neutral-800 placeholder:text-neutral-400 outline-none transition-all duration-fast focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--cnas-primary-600)]',
+                    'w-full h-10 ps-9 pe-3 rounded-lg border bg-white text-sm text-neutral-800 placeholder:text-neutral-400 outline-none transition-all duration-fast focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--app-primary-600)]',
                     emailInvalid ? 'border-error-500' : 'border-neutral-300 focus:border-primary-500',
                   ].join(' ')}
                 />
@@ -191,7 +191,7 @@ export function Login() {
                   }}
                   placeholder="••••••••"
                   className={[
-                    'w-full h-10 ps-9 pe-10 rounded-lg border bg-white text-sm text-neutral-800 placeholder:text-neutral-400 outline-none transition-all duration-fast focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--cnas-primary-600)]',
+                    'w-full h-10 ps-9 pe-10 rounded-lg border bg-white text-sm text-neutral-800 placeholder:text-neutral-400 outline-none transition-all duration-fast focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--app-primary-600)]',
                     passwordInvalid ? 'border-error-500' : 'border-neutral-300 focus:border-primary-500',
                   ].join(' ')}
                 />
@@ -227,7 +227,7 @@ export function Login() {
 
             {/* Error */}
             {error && (
-              <div className="flex items-start gap-2 px-3 py-2 rounded-lg bg-error-50 border border-error-200 cnas-animate-rise">
+              <div className="flex items-start gap-2 px-3 py-2 rounded-lg bg-error-50 border border-error-200 app-animate-rise">
                 <ShieldCheck size={15} className="text-error-600 flex-shrink-0 mt-0.5" />
                 <p className="text-xs text-error-700">
                   {t(error === 'inactive' ? 'auth.inactive' : 'auth.invalid')}
@@ -239,7 +239,7 @@ export function Login() {
             <button
               type="submit"
               disabled={submitting}
-              className="group w-full h-10 inline-flex items-center justify-center gap-2 rounded-lg bg-primary-600 text-white text-sm font-semibold border border-transparent transition-all duration-fast hover:bg-primary-700 active:bg-primary-800 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--cnas-primary-600)]"
+              className="group w-full h-10 inline-flex items-center justify-center gap-2 rounded-lg bg-primary-600 text-white text-sm font-semibold border border-transparent transition-all duration-fast hover:bg-primary-700 active:bg-primary-800 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--app-primary-600)]"
             >
               {submitting ? (
                 <>
@@ -268,7 +268,7 @@ export function Login() {
               <span className="h-px flex-1 bg-neutral-200" />
             </div>
 
-            <div className="mt-3 grid grid-cols-3 gap-2 cnas-stagger">
+            <div className="mt-3 grid grid-cols-3 gap-2 app-stagger">
               {demoUsers.map((u) => {
                 const accent = ROLE_ACCENT[u.role];
                 const busy = pendingUser === u.id && submitting;
@@ -318,7 +318,7 @@ export function Login() {
 
         {/* Footer */}
         <div className="mt-3 flex items-center justify-center gap-3 text-[11px] text-neutral-400">
-          <span>© {new Date().getFullYear()} CNAS</span>
+          <span>© {new Date().getFullYear()} {t('app.brand')}</span>
           <span className="w-1 h-1 rounded-full bg-neutral-300" />
           <span>{t('auth.rights')}</span>
           <span className="w-1 h-1 rounded-full bg-neutral-300" />

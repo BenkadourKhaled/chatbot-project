@@ -26,7 +26,7 @@ import { QaDetailDrawer } from './QaDetailDrawer';
 type ViewMode = 'cards' | 'table';
 type SortMode = 'recent' | 'alpha';
 
-const VIEW_KEY = 'cnas-official-answers-view';
+const VIEW_KEY = 'app-official-answers-view';
 
 /** Server ceiling per page; the CSV export walks that many rows per request. */
 const EXPORT_PAGE_SIZE = 200;
@@ -446,7 +446,7 @@ export function OfficialAnswers({ initialQaId }: OfficialAnswersProps) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('official-answers.search-placeholder')}
           aria-label={t('official-answers.search-placeholder')}
-          className="w-full bg-white border border-neutral-300 rounded-lg text-base text-neutral-800 placeholder:text-neutral-500 ps-11 pe-4 py-3 transition-all duration-fast focus:border-primary-500 focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--cnas-primary-600)] focus:outline-none"
+          className="w-full bg-white border border-neutral-300 rounded-lg text-base text-neutral-800 placeholder:text-neutral-500 ps-11 pe-4 py-3 transition-all duration-fast focus:border-primary-500 focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--app-primary-600)] focus:outline-none"
         />
         {query && (
           <button
@@ -605,7 +605,7 @@ export function OfficialAnswers({ initialQaId }: OfficialAnswersProps) {
           {loading && (
             <div className="space-y-2">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="h-24 rounded-lg cnas-skeleton" />
+                <div key={i} className="h-24 rounded-lg app-skeleton" />
               ))}
             </div>
           )}
@@ -648,7 +648,7 @@ export function OfficialAnswers({ initialQaId }: OfficialAnswersProps) {
                         type="button"
                         data-qa-item
                         onClick={() => setDetailId(qa.id)}
-                        className="group w-full text-start bg-white border border-neutral-200 rounded-lg px-4 py-3 hover:border-primary-300 hover:shadow-sm transition-all duration-fast focus:outline-none focus:border-primary-500 focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--cnas-primary-600)]"
+                        className="group w-full text-start bg-white border border-neutral-200 rounded-lg px-4 py-3 hover:border-primary-300 hover:shadow-sm transition-all duration-fast focus:outline-none focus:border-primary-500 focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--app-primary-600)]"
                       >
                         <p className="text-sm font-medium text-neutral-800">
                           <HighlightedText text={qa.questionFr} tokens={tokens} />

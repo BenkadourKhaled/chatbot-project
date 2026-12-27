@@ -40,9 +40,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         className={[
           'inline-flex items-center justify-center font-medium rounded-md border',
-          'transition-all duration-fast cnas-transition',
+          'transition-all duration-fast app-transition',
           'disabled:opacity-50 disabled:cursor-not-allowed',
-          'focus-visible:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--cnas-primary-600)]',
+          'focus-visible:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--app-primary-600)]',
           variantClasses[variant],
           sizeClasses[size],
           fullWidth ? 'w-full' : '',

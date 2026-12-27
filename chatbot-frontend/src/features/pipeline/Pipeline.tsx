@@ -149,7 +149,7 @@ export function Pipeline() {
                     className="h-3.5 w-3.5 shrink-0 text-neutral-300 rtl:rotate-180"
                   />
                 )}
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-2.5 py-1 text-xs shadow-[var(--cnas-shadow-sm)] transition-transform motion-reduce:transition-none hover:-translate-y-0.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-2.5 py-1 text-xs shadow-[var(--app-shadow-sm)] transition-transform motion-reduce:transition-none hover:-translate-y-0.5">
                   <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-full ${STEP_DOT[col.color]}`} />
                   <span className="font-medium text-neutral-600">
                     {lang === 'fr' ? col.labelFr : col.labelAr}
@@ -179,12 +179,12 @@ export function Pipeline() {
               onDragOver={(e) => e.preventDefault()}
               onDrop={() => handleDrop(col.id)}
               style={{ animationDelay: `${colIndex * 60}ms` }}
-              className={`relative flex flex-col overflow-hidden rounded-2xl border shadow-[var(--cnas-shadow-sm)] transition-all duration-300 motion-reduce:transition-none ${
+              className={`relative flex flex-col overflow-hidden rounded-2xl border shadow-[var(--app-shadow-sm)] transition-all duration-300 motion-reduce:transition-none ${
                 dragged
                   ? allowedTarget
-                    ? 'animate-[cnas-fade-in_.3s_ease-out_both] border-primary-300 bg-primary-50 ring-2 ring-primary-200'
-                    : 'animate-[cnas-fade-in_.3s_ease-out_both] border-neutral-200 bg-neutral-50 opacity-40 saturate-[.15]'
-                  : 'animate-[cnas-fade-in_.3s_ease-out_both] border-neutral-200 bg-neutral-50'
+                    ? 'animate-[app-fade-in_.3s_ease-out_both] border-primary-300 bg-primary-50 ring-2 ring-primary-200'
+                    : 'animate-[app-fade-in_.3s_ease-out_both] border-neutral-200 bg-neutral-50 opacity-40 saturate-[.15]'
+                  : 'animate-[app-fade-in_.3s_ease-out_both] border-neutral-200 bg-neutral-50'
               }`}
             >
               {/* Stage hairline: the only color surface of the column. */}
@@ -192,7 +192,7 @@ export function Pipeline() {
 
               <div className="flex items-center gap-2 px-3.5 pb-2 pt-3">
                 <Badge color={col.color}>{lang === 'fr' ? col.labelFr : col.labelAr}</Badge>
-                <span className="tnum inline-flex h-5 min-w-[1.35rem] items-center justify-center rounded-full border border-neutral-200 bg-white px-1.5 text-xs font-semibold text-neutral-700 shadow-[var(--cnas-shadow-xs,var(--cnas-shadow-sm))]">
+                <span className="tnum inline-flex h-5 min-w-[1.35rem] items-center justify-center rounded-full border border-neutral-200 bg-white px-1.5 text-xs font-semibold text-neutral-700 shadow-[var(--app-shadow-xs,var(--app-shadow-sm))]">
                   {counter.count}
                 </span>
                 {counter.volume > 0 && (
@@ -208,7 +208,7 @@ export function Pipeline() {
                     <div
                       key={i}
                       style={{ animationDelay: `${i * 90}ms` }}
-                      className="cnas-skeleton h-[70px] rounded-xl"
+                      className="app-skeleton h-[70px] rounded-xl"
                     />
                   ))
                 ) : colQuestions.length === 0 ? (
@@ -229,7 +229,7 @@ export function Pipeline() {
                           draggable
                           onDragStart={() => handleDragStart(q.id)}
                           style={{ animationDelay: `${i * 40}ms` }}
-                          className={`group relative cursor-grab rounded-xl border border-neutral-200 bg-white p-3 shadow-[var(--cnas-shadow-xs,var(--cnas-shadow-sm))] transition-[transform,border-color,box-shadow,opacity] duration-200 ease-out hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-[var(--cnas-shadow-md)] active:cursor-grabbing active:scale-[0.99] motion-reduce:transition-none animate-[cnas-slide-up_.35s_ease-out_both] ${
+                          className={`group relative cursor-grab rounded-xl border border-neutral-200 bg-white p-3 shadow-[var(--app-shadow-xs,var(--app-shadow-sm))] transition-[transform,border-color,box-shadow,opacity] duration-200 ease-out hover:-translate-y-0.5 hover:border-primary-200 hover:shadow-[var(--app-shadow-md)] active:cursor-grabbing active:scale-[0.99] motion-reduce:transition-none animate-[app-slide-up_.35s_ease-out_both] ${
                             dragId === q.id ? 'opacity-40 ring-2 ring-primary-300' : ''
                           }`}
                         >
@@ -259,7 +259,7 @@ export function Pipeline() {
                               innerText, so the harness label order is exact. */}
                           <div
                             aria-hidden
-                            className="pointer-events-none invisible absolute inset-0 z-10 flex break-words items-center justify-center overflow-hidden rounded-xl bg-[color-mix(in_srgb,var(--cnas-neutral-900)_95%,transparent)] p-3 text-center backdrop-blur-sm opacity-0 transition-[opacity,visibility] duration-200 group-hover:visible group-hover:opacity-100 motion-reduce:transition-none"
+                            className="pointer-events-none invisible absolute inset-0 z-10 flex break-words items-center justify-center overflow-hidden rounded-xl bg-[color-mix(in_srgb,var(--app-neutral-900)_95%,transparent)] p-3 text-center backdrop-blur-sm opacity-0 transition-[opacity,visibility] duration-200 group-hover:visible group-hover:opacity-100 motion-reduce:transition-none"
                           >
                             <span className="text-sm font-medium text-white">{q.label}</span>
                           </div>

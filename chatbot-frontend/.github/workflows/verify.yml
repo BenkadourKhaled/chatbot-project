@@ -1,4 +1,4 @@
-# CNAS — contrôle d'intégration continue (front).
+# contrôle d'intégration continue (front).
 #
 # C'est l'item 4.8 du programme de performance (`docs/performance/baseline.md`) :
 # le même enchaînement que `npm run verify` local, exécuté à chaque push/PR.

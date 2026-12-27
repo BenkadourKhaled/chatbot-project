@@ -60,10 +60,10 @@ export type RouteId = (typeof ALL_ROUTES)[number];
 export const ROLES: Record<Role, RoleMeta> = {
   agent: {
     id: 'agent',
-    labelFr: 'Agent de guichet',
-    labelAr: 'موظف الشباك',
-    descFr: 'Saisie des questions au guichet et suivi de ses propres saisies.',
-    descAr: 'إدخال أسئلة المستخدمين ومتابعة إدخالاته الخاصة.',
+    labelFr: 'Agent d\'accueil',
+    labelAr: 'موظف الاستقبال',
+    descFr: 'Saisie des questions clients et suivi de ses propres saisies.',
+    descAr: 'إدخال أسئلة العملاء ومتابعة إدخالاته الخاصة.',
     color: 'secondary',
     routes: ['quick-entry', 'chatbot', 'official-answers', 'my-entries', 'shortcuts'],
   },
@@ -102,23 +102,23 @@ export const TEST_USERS: TestUser[] = [
   {
     id: 'agent-01',
     name: 'Amine Khelifi',
-    email: 'agent@cnas.dz',
+    email: 'agent@demo.example',
     password: 'agent123',
     role: 'agent',
     initials: 'AK',
-    wilaya: 'Alger (16)',
+    wilaya: 'Région Centre',
     agency: 'Agence Centre',
-    poste: 'Guichet 3',
+    poste: 'Accueil 3',
     active: true,
   },
   {
     id: 'supervisor-01',
     name: 'Yasmine Boudali',
-    email: 'superviseur@cnas.dz',
+    email: 'superviseur@demo.example',
     password: 'super123',
     role: 'supervisor',
     initials: 'YB',
-    wilaya: 'Alger (16)',
+    wilaya: 'Région Centre',
     agency: 'Direction régionale',
     poste: 'Superviseur Q/R',
     active: true,
@@ -126,11 +126,11 @@ export const TEST_USERS: TestUser[] = [
   {
     id: 'admin-01',
     name: 'Karim Meziane',
-    email: 'admin@cnas.dz',
+    email: 'admin@demo.example',
     password: 'admin123',
     role: 'admin',
     initials: 'KM',
-    wilaya: 'Alger (16)',
+    wilaya: 'Région Centre',
     agency: 'Siège — DSI',
     poste: 'Administrateur plateforme',
     active: true,
@@ -138,23 +138,23 @@ export const TEST_USERS: TestUser[] = [
   {
     id: 'agent-02',
     name: 'Nabil Hamdi',
-    email: 'agent2@cnas.dz',
+    email: 'agent2@demo.example',
     password: 'agent123',
     role: 'agent',
     initials: 'NH',
-    wilaya: 'Oran (31)',
-    agency: 'Agence Oran',
-    poste: 'Guichet 1',
+    wilaya: 'Région Est',
+    agency: 'Agence Est',
+    poste: 'Accueil 1',
     active: true,
   },
   {
     id: 'supervisor-02',
     name: 'Salima Merabet',
-    email: 'superviseur2@cnas.dz',
+    email: 'superviseur2@demo.example',
     password: 'super123',
     role: 'supervisor',
     initials: 'SM',
-    wilaya: 'Constantine (25)',
+    wilaya: 'Région Ouest',
     agency: 'Direction régionale',
     poste: 'Analyste Q/R',
     active: true,
@@ -162,11 +162,11 @@ export const TEST_USERS: TestUser[] = [
   {
     id: 'admin-02',
     name: 'Rachid Belkacem',
-    email: 'admin2@cnas.dz',
+    email: 'admin2@demo.example',
     password: 'admin123',
     role: 'admin',
     initials: 'RB',
-    wilaya: 'Alger (16)',
+    wilaya: 'Région Centre',
     agency: 'Siège — Audit',
     poste: 'Administrateur (audit)',
     active: true,
@@ -174,7 +174,7 @@ export const TEST_USERS: TestUser[] = [
 ];
 
 /** localStorage key holding the managed users (seeded from TEST_USERS). */
-export const USERS_STORAGE_KEY = 'cnas-users';
+export const USERS_STORAGE_KEY = 'app-users';
 
 /** Build the "AK" style initials from a full name. */
 export function initialsFromName(name: string): string {

@@ -37,12 +37,12 @@ const API = '/api/v1';
 
 /** Same accounts as the seeded database, so the dev flow is unchanged. */
 const ACCOUNTS: Array<{ email: string; password: string; roles: string[] }> = [
-  { email: 'agent@cnas.dz', password: 'agent123', roles: ['ROLE_USER'] },
-  { email: 'agent2@cnas.dz', password: 'agent123', roles: ['ROLE_USER'] },
-  { email: 'superviseur@cnas.dz', password: 'super123', roles: ['ROLE_SUPERVISOR', 'ROLE_USER'] },
-  { email: 'superviseur2@cnas.dz', password: 'super123', roles: ['ROLE_SUPERVISOR', 'ROLE_USER'] },
-  { email: 'admin@cnas.dz', password: 'admin123', roles: ['ROLE_ADMIN', 'ROLE_USER'] },
-  { email: 'admin2@cnas.dz', password: 'admin123', roles: ['ROLE_ADMIN', 'ROLE_USER'] },
+  { email: 'agent@demo.example', password: 'agent123', roles: ['ROLE_USER'] },
+  { email: 'agent2@demo.example', password: 'agent123', roles: ['ROLE_USER'] },
+  { email: 'superviseur@demo.example', password: 'super123', roles: ['ROLE_SUPERVISOR', 'ROLE_USER'] },
+  { email: 'superviseur2@demo.example', password: 'super123', roles: ['ROLE_SUPERVISOR', 'ROLE_USER'] },
+  { email: 'admin@demo.example', password: 'admin123', roles: ['ROLE_ADMIN', 'ROLE_USER'] },
+  { email: 'admin2@demo.example', password: 'admin123', roles: ['ROLE_ADMIN', 'ROLE_USER'] },
 ];
 
 function authPayload(email: string, roles: string[]) {
@@ -111,26 +111,26 @@ function nowIso(): string {
 
 /** Accounts of the admin console: ids mirror ACCOUNTS (1-based index). */
 const adminUsers: AdminUser[] = [
-  { id: 1, firstname: 'Amine', lastname: 'Khelifi', email: 'agent@cnas.dz', role: 'USER', active: true },
-  { id: 2, firstname: 'Nabil', lastname: 'Hamdi', email: 'agent2@cnas.dz', role: 'USER', active: true },
-  { id: 3, firstname: 'Yasmine', lastname: 'Boudali', email: 'superviseur@cnas.dz', role: 'SUPERVISOR', active: true },
-  { id: 4, firstname: 'Salima', lastname: 'Merabet', email: 'superviseur2@cnas.dz', role: 'SUPERVISOR', active: true },
-  { id: 5, firstname: 'Karim', lastname: 'Meziane', email: 'admin@cnas.dz', role: 'ADMIN', active: true },
-  { id: 6, firstname: 'Rachid', lastname: 'Belkacem', email: 'admin2@cnas.dz', role: 'ADMIN', active: true },
+  { id: 1, firstname: 'Amine', lastname: 'Khelifi', email: 'agent@demo.example', role: 'USER', active: true },
+  { id: 2, firstname: 'Nabil', lastname: 'Hamdi', email: 'agent2@demo.example', role: 'USER', active: true },
+  { id: 3, firstname: 'Yasmine', lastname: 'Boudali', email: 'superviseur@demo.example', role: 'SUPERVISOR', active: true },
+  { id: 4, firstname: 'Salima', lastname: 'Merabet', email: 'superviseur2@demo.example', role: 'SUPERVISOR', active: true },
+  { id: 5, firstname: 'Karim', lastname: 'Meziane', email: 'admin@demo.example', role: 'ADMIN', active: true },
+  { id: 6, firstname: 'Rachid', lastname: 'Belkacem', email: 'admin2@demo.example', role: 'ADMIN', active: true },
 ];
 let adminUserIdSeq = 100;
 
 /** Same 10 categories as `DataInitializer` on the backend (idempotent seed). */
 const adminCategories: AdminCategory[] = [
-  mkCategory(1, 'carte-chifa', 'Carte Chifa', 'بطاقة الشفاء', 'primary', 'CreditCard', 0),
-  mkCategory(2, 'affiliation', 'Affiliation', 'الانتساب', 'secondary', 'UserPlus', 1),
-  mkCategory(3, 'remboursement', 'Remboursements', 'التعويضات', 'accent', 'Receipt', 2),
-  mkCategory(4, 'maternite', 'Maternité', 'الأمومة', 'success', 'Baby', 3),
-  mkCategory(5, 'indemnites', 'Indemnités journalières', 'التعويضات اليومية', 'warning', 'CalendarDays', 4),
-  mkCategory(6, 'at-mp', 'AT/MP', 'حوادث العمل/الأمراض المهنية', 'error', 'AlertTriangle', 5),
-  mkCategory(7, 'employeurs', 'Employeurs', 'أرباب العمل', 'secondary', 'Building2', 6),
-  mkCategory(8, 'services-en-ligne', 'Services en ligne', 'الخدمات عبر الإنترنت', 'primary', 'Globe', 7),
-  mkCategory(9, 'reclamations', 'Réclamations et recours', 'التظلمات والطعون', 'accent', 'Scale', 8),
+  mkCategory(1, 'comptes', 'Comptes & accès', 'الحسابات والوصول', 'primary', 'UserPlus', 0),
+  mkCategory(2, 'facturation', 'Facturation', 'الفوترة', 'secondary', 'Receipt', 1),
+  mkCategory(3, 'paiements', 'Paiements', 'المدفوعات', 'accent', 'HandCoins', 2),
+  mkCategory(4, 'commandes', 'Commandes', 'الطلبات', 'success', 'ClipboardList', 3),
+  mkCategory(5, 'contrats', 'Contrats & abonnements', 'العقود والاشتراكات', 'primary', 'FileText', 4),
+  mkCategory(6, 'support', 'Support technique', 'الدعم الفني', 'error', 'Wrench', 5),
+  mkCategory(7, 'services-en-ligne', 'Services en ligne', 'الخدمات عبر الإنترنت', 'primary', 'MonitorSmartphone', 6),
+  mkCategory(8, 'rendez-vous', 'Rendez-vous', 'المواعيد', 'success', 'CalendarDays', 7),
+  mkCategory(9, 'reclamations', 'Réclamations', 'الشكاوى والتظلمات', 'accent', 'Scale', 8),
   mkCategory(10, 'infos-generales', 'Informations générales', 'معلومات عامة', 'neutral', 'Info', 9),
 ];
 let adminCategoryIdSeq = 100;

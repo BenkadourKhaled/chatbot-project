@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Cache warm-up.
+   Cache warm-up.
 
    The dashboard and the quick entry screens read the same two
    collections (collected questions + Q/R pairs) at boot. We warm

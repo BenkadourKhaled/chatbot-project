@@ -295,7 +295,7 @@ public class ChatServiceImpl implements ChatService {
         }
 
         String language = "ar".equals(lang) ? "arabe" : "français";
-        String system = "Tu es un assistant officiel de la CNAS. Réponds uniquement à partir des "
+        String system = "Tu es un assistant officiel de l'entreprise. Réponds uniquement à partir des "
                 + "extraits fournis, en " + language + ". Cite chaque affirmation avec [n]. "
                 + "Si le contexte ne suffit pas, dis-le explicitement. N'invente aucune information.";
         String user = "Question : " + question + "\n\nExtraits :\n" + context;
@@ -420,14 +420,14 @@ public class ChatServiceImpl implements ChatService {
                 + "معلومات غير مؤكدة. أعد صياغة سؤالك (خدمة، وثيقة أو إجراء) أو اتصل بوكالتكم."
                 : "Je n'ai pas trouvé de source officielle permettant de répondre à cette question avec "
                 + "certitude. Par souci de fiabilité, je préfère ne rien inventer. Reformulez votre question "
-                + "(prestation, document ou démarche) ou contactez votre agence CNAS.";
+                + "(service, document ou démarche) ou contactez votre agence.";
     }
 
     private static String disclaimer(String lang) {
         return "ar".equals(lang)
-                ? "أُعدّ هذا الجواب حصراً من المصادر الرسمية للصندوق الوطني للضمان الاجتماعي المبينة أدناه. "
+                ? "أُعدّ هذا الجواب حصراً من المصادر الرسمية المبينة أدناه. "
                 + "ولا يعوض القرار الفردي: تحقق من حالتكم لدى وكالتكم."
-                : "Réponse établie uniquement à partir des sources officielles CNAS affichées ci-dessous. "
+                : "Réponse établie uniquement à partir des sources officielles affichées ci-dessous. "
                 + "Elle ne remplace pas une décision individuelle : vérifiez votre situation auprès de votre agence.";
     }
 

@@ -1,5 +1,5 @@
 -- ============================================================
--- CNAS — Jeu d'utilisateurs de test pour le back-end sécurité.
+-- Jeu d'utilisateurs de test pour le back-end sécurité.
 --
 -- Insère DIRECTEMENT dans la base `db_security` :
 --   * les privilèges (privilege)
@@ -60,12 +60,12 @@ ON CONFLICT (role_id, privilege_id) DO NOTHING;
 INSERT INTO _user (id, firstname, lastname, email, password, role_id)
 SELECT nextval('_user_seq'), v.firstname, v.lastname, v.email, v.password, r.id
 FROM (VALUES
-    ('Amine',   'Khelifi',  'agent@cnas.dz',        '$2a$10$1UZCmtAJjKDUCFt8W0JRa.35zXIK9z9qSHUckX5g5DPjUlMgb6M7i', 'USER'),
-    ('Nabil',   'Hamdi',    'agent2@cnas.dz',       '$2a$10$1UZCmtAJjKDUCFt8W0JRa.35zXIK9z9qSHUckX5g5DPjUlMgb6M7i', 'USER'),
-    ('Yasmine', 'Boudali',  'superviseur@cnas.dz',  '$2a$10$k8EMt7gbzZox16LPNz3mgeRXn41PG8.lUIZVe6iJzicgDnsyDJHZ2', 'SUPERVISOR'),
-    ('Salima',  'Merabet',  'superviseur2@cnas.dz', '$2a$10$k8EMt7gbzZox16LPNz3mgeRXn41PG8.lUIZVe6iJzicgDnsyDJHZ2', 'SUPERVISOR'),
-    ('Karim',   'Meziane',  'admin@cnas.dz',        '$2a$10$FwgqZLMY7WgUD/ND8E8.n.WHY9w1xMusk.Ch4AeZsy5TbPHYDtz/e', 'ADMIN'),
-    ('Rachid',  'Belkacem', 'admin2@cnas.dz',       '$2a$10$FwgqZLMY7WgUD/ND8E8.n.WHY9w1xMusk.Ch4AeZsy5TbPHYDtz/e', 'ADMIN')
+    ('Amine',   'Khelifi',  'agent@demo.example',        '$2a$10$1UZCmtAJjKDUCFt8W0JRa.35zXIK9z9qSHUckX5g5DPjUlMgb6M7i', 'USER'),
+    ('Nabil',   'Hamdi',    'agent2@demo.example',       '$2a$10$1UZCmtAJjKDUCFt8W0JRa.35zXIK9z9qSHUckX5g5DPjUlMgb6M7i', 'USER'),
+    ('Yasmine', 'Boudali',  'superviseur@demo.example',  '$2a$10$k8EMt7gbzZox16LPNz3mgeRXn41PG8.lUIZVe6iJzicgDnsyDJHZ2', 'SUPERVISOR'),
+    ('Salima',  'Merabet',  'superviseur2@demo.example', '$2a$10$k8EMt7gbzZox16LPNz3mgeRXn41PG8.lUIZVe6iJzicgDnsyDJHZ2', 'SUPERVISOR'),
+    ('Karim',   'Meziane',  'admin@demo.example',        '$2a$10$FwgqZLMY7WgUD/ND8E8.n.WHY9w1xMusk.Ch4AeZsy5TbPHYDtz/e', 'ADMIN'),
+    ('Rachid',  'Belkacem', 'admin2@demo.example',       '$2a$10$FwgqZLMY7WgUD/ND8E8.n.WHY9w1xMusk.Ch4AeZsy5TbPHYDtz/e', 'ADMIN')
 ) AS v(firstname, lastname, email, password, role_name)
 JOIN role r ON r.name = v.role_name
 WHERE NOT EXISTS (SELECT 1 FROM _user u WHERE u.email = v.email);

@@ -11,8 +11,8 @@ export type ThemeConfig = {
 };
 
 export const defaultTheme: ThemeConfig = {
-  primaryColor: '#1565A8',
-  secondaryColor: '#1E3A8A',
+  primaryColor: '#0F766E',
+  secondaryColor: '#4338CA',
   accentColor: '#D97706',
   density: 'comfortable',
   fontSize: 'base',

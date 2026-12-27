@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Service worker (lot 4.7).
+   Service worker (lot 4.7).
 
    Rôle: résilience hors-ligne de l'enveloppe sur les liens lents.
    - Pré-cache: index.html, les 3 polices auto-hébergées, le logo.
@@ -13,7 +13,7 @@
      interceptés; aucun tiers (origine différente) n'est touché.
    ============================================================ */
 
-const SHELL_CACHE = 'cnas-shell-v1';
+const SHELL_CACHE = 'app-shell-v1';
 
 /* Enveloppe pré-cachée. index.html est double-clé ('/' et '/index.html')
    parce que la navigation et le repli hors-ligne ne demandent pas le même
@@ -24,12 +24,12 @@ const PRECACHE = [
   '/fonts/inter-latin.woff2',
   '/fonts/cairo-arabic.woff2',
   '/fonts/cairo-latin.woff2',
-  '/cnas-logo.png',
-  '/cnas-logo-32.png',
+  '/logo.png',
+  '/logo-32.png',
 ];
 
 /* Les seuls chemins qu'on accepte de mettre en cache, hors API. */
-const CACHEABLE_PREFIXES = ['/fonts/', '/cnas-logo', '/assets/'];
+const CACHEABLE_PREFIXES = ['/fonts/', '/logo', '/assets/'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

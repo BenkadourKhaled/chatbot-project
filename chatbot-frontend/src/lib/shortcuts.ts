@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Keyboard shortcut parsing/matching.
+   Keyboard shortcut parsing/matching.
    Accepts combos like "Ctrl+K", "Alt+R", "Ctrl+Shift+O".
    ============================================================ */
 

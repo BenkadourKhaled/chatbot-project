@@ -8,7 +8,7 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 const baseFieldClasses =
-  'w-full bg-white border border-neutral-300 rounded-md text-sm text-neutral-800 placeholder:text-neutral-500 transition-all duration-fast focus:border-primary-500 focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--cnas-primary-600)] focus:outline-none disabled:bg-neutral-100 disabled:text-neutral-400';
+  'w-full bg-white border border-neutral-300 rounded-md text-sm text-neutral-800 placeholder:text-neutral-500 transition-all duration-fast focus:border-primary-500 focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--app-primary-600)] focus:outline-none disabled:bg-neutral-100 disabled:text-neutral-400';
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ label, error, hint, required, className = '', id, ...props }, ref) => {
@@ -24,8 +24,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         <input
           ref={ref}
           id={inputId}
-          className={[baseFieldClasses, 'px-3', error ? 'border-error-500 focus:border-error-500 focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--cnas-error-600)]' : '', className].filter(Boolean).join(' ')}
-          style={{ height: 'var(--cnas-input-height)' }}
+          className={[baseFieldClasses, 'px-3', error ? 'border-error-500 focus:border-error-500 focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--app-error-600)]' : '', className].filter(Boolean).join(' ')}
+          style={{ height: 'var(--app-input-height)' }}
           {...props}
         />
         {error && <span className="text-xs text-error-600">{error}</span>}
@@ -91,7 +91,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           ref={ref}
           id={inputId}
           className={[baseFieldClasses, 'px-3 cursor-pointer', error ? 'border-error-500' : '', className].filter(Boolean).join(' ')}
-          style={{ height: 'var(--cnas-input-height)' }}
+          style={{ height: 'var(--app-input-height)' }}
           {...props}
         >
           {options.map((opt) => (

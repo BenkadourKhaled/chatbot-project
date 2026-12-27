@@ -1,4 +1,4 @@
-# Budgets de performance — CNAS Portail Agent & Guichet
+# Budgets de performance — Portail Agent & Guichet
 
 Contrôlés par `npm run size:check` (échoue si dépassement). Les cibles de Web
 Vitals sont vérifiées par `npm run lh`.
@@ -34,7 +34,7 @@ visite (hors réchauffement volontaire à l'inactivité).
 Budget « chunks différés » : hors chemin critique. Zod (26,97 kB gzip) n'est
 téléchargé que lorsqu'une configuration stockée n'a **pas encore** été validée
 par la version courante du schéma — au plus une fois par montée de version
-(marqueur `cnas-ui-config-version`). Une session courante ne le demande jamais.
+(marqueur `app-ui-config-version`). Une session courante ne le demande jamais.
 
 > `msw` (harnais de mesure dev) est absent du bundle de production : vérifié par
 > recherche dans `dist/` après build. Seul `npm run dev:msw` le charge.

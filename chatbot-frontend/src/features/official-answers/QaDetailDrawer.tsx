@@ -105,7 +105,7 @@ export function QaDetailDrawer({ open, qa, loading, notFound, highlight = [], on
   ${lang === 'ar' ? 'body{font-size:15px;line-height:1.9}' : ''}
 </style></head><body>${rows.join('')}
 <hr style="margin-top:32px;border:none;border-top:1px solid #e5e7eb"/>
-<p class="meta">${escapeHtml(t('official-answers.official-badge'))} · CNAS</p>
+<p class="meta">${escapeHtml(t('official-answers.official-badge'))} · ${escapeHtml(t('app.brand'))}</p>
 </body></html>`;
     const w = window.open('', '_blank', 'width=820,height=900');
     if (!w) {
@@ -164,9 +164,9 @@ export function QaDetailDrawer({ open, qa, loading, notFound, highlight = [], on
 
         {loading && (
           <div className="space-y-3">
-            <div className="h-6 w-40 rounded cnas-skeleton" />
-            <div className="h-20 rounded cnas-skeleton" />
-            <div className="h-40 rounded cnas-skeleton" />
+            <div className="h-6 w-40 rounded app-skeleton" />
+            <div className="h-20 rounded app-skeleton" />
+            <div className="h-40 rounded app-skeleton" />
           </div>
         )}
 

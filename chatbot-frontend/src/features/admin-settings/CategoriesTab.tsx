@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — "Catégories" tab: categories served by the admin API.
+   "Catégories" tab: categories served by the admin API.
 
    Server-side list (search / active filter / pagination); every
    action goes through `/admin/categories`. Deletion is a soft
@@ -81,16 +81,16 @@ const ICON_GROUPS: ReadonlyArray<{
       { value: 'UserPlus', label: 'Ajouter un utilisateur' },
       { value: 'UserCheck', label: 'Utilisateur actif' },
       { value: 'UserX', label: 'Utilisateur désactivé' },
-      { value: 'Baby', label: 'Enfant / allocation' },
+      { value: 'Enfant', label: 'Enfant / famille' },
       { value: 'Building', label: 'Bâtiment' },
       { value: 'Building2', label: 'Agence / organisme' },
-      { value: 'IdCard', label: "Carte d'assuré / identité" },
+      { value: 'IdCard', label: 'Carte / identité' },
       { value: 'Home', label: 'Accueil / domicile' },
       { value: 'Briefcase', label: 'Dossier professionnel' },
     ],
   },
   {
-    label: 'Argent & avantages',
+    label: 'Finance & paiements',
     options: [
       { value: 'Banknote', label: 'Billets' },
       { value: 'Calculator', label: 'Calculateur' },
@@ -98,7 +98,7 @@ const ICON_GROUPS: ReadonlyArray<{
       { value: 'CreditCard', label: 'Carte bancaire' },
       { value: 'PiggyBank', label: 'Épargne' },
       { value: 'Receipt', label: 'Reçu / facture' },
-      { value: 'HandCoins', label: 'Remboursement' },
+      { value: 'HandCoins', label: 'Paiement / versement' },
       { value: 'Wallet', label: 'Portefeuille' },
     ],
   },
@@ -124,8 +124,8 @@ const ICON_GROUPS: ReadonlyArray<{
       { value: 'Pause', label: 'En attente' },
       { value: 'Shield', label: 'Bouclier' },
       { value: 'ShieldCheck', label: 'Sécurité validée' },
-      { value: 'HardHat', label: 'Sécurité au travail' },
-      { value: 'HeartPulse', label: 'Santé / accident' },
+      { value: 'HardHat', label: 'Sécurité' },
+      { value: 'HeartPulse', label: 'Santé' },
       { value: 'Star', label: 'Favori / important' },
       { value: 'Flag', label: 'Signal / drapeau' },
       { value: 'Tag', label: 'Étiquette' },
@@ -480,7 +480,7 @@ export function CategoriesTab() {
       {loading && (
         <div className="space-y-2">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-20 rounded-lg cnas-skeleton" />
+            <div key={i} className="h-20 rounded-lg app-skeleton" />
           ))}
         </div>
       )}
@@ -630,7 +630,7 @@ export function CategoriesTab() {
               label={t('admin.category-code')}
               value={form.code}
               onChange={(e) => setForm({ ...form, code: e.target.value })}
-              placeholder={slugify(form.labelFr) || 'carte-chifa'}
+              placeholder={slugify(form.labelFr) || 'comptes'}
               hint={t('admin.category-code-hint')}
             />
           )}
@@ -674,7 +674,7 @@ export function CategoriesTab() {
                 id="category-icon"
                 value={form.icon}
                 onChange={(e) => setForm({ ...form, icon: e.target.value })}
-                className="w-full bg-white border border-neutral-300 rounded-md px-3 py-1.5 text-sm text-neutral-800 focus:border-primary-500 focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--cnas-primary-600)] focus:outline-none cursor-pointer"
+                className="w-full bg-white border border-neutral-300 rounded-md px-3 py-1.5 text-sm text-neutral-800 focus:border-primary-500 focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--app-primary-600)] focus:outline-none cursor-pointer"
               >
                 {ICON_GROUPS.map((group) => (
                   <optgroup key={group.label} label={group.label}>

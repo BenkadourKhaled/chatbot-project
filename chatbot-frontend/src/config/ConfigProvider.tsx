@@ -16,7 +16,7 @@ interface ConfigContextValue {
 
 const ConfigContext = createContext<ConfigContextValue | null>(null);
 
-const STORAGE_KEY = 'cnas-ui-config';
+const STORAGE_KEY = 'app-ui-config';
 
 /**
  * Marks a stored config as already validated against the current schema.
@@ -27,7 +27,7 @@ const STORAGE_KEY = 'cnas-ui-config';
  * fetched at most once per schema version, and never on the startup path.
  */
 const CONFIG_VERSION = 2;
-const VERSION_KEY = 'cnas-ui-config-version';
+const VERSION_KEY = 'app-ui-config-version';
 
 /** Top-level keys the shell reads as arrays at first render. */
 const ARRAY_KEYS = [
@@ -116,10 +116,6 @@ function isPlausibleConfig(raw: unknown): raw is UIConfig {
  * Dependency-free on purpose (runs before the deep Zod validation).
  */
 const CATEGORY_ICON_MIGRATION: Readonly<Record<string, { from: string; to: string }>> = {
-  'carte-chifa': { from: 'CreditCard', to: 'IdCard' },
-  remboursement: { from: 'Receipt', to: 'HandCoins' },
-  indemnites: { from: 'CalendarDays', to: 'Banknote' },
-  'at-mp': { from: 'AlertTriangle', to: 'HardHat' },
   'services-en-ligne': { from: 'Globe', to: 'MonitorSmartphone' },
 };
 

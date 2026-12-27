@@ -1,6 +1,6 @@
 <div align="center">
 
-# Portail Agent & Guichet — CNAS
+# Portail Agent & Guichet
 
 **Application web interne de gestion des questions usagers, des réponses officielles et de l'assistance documentaire.**
 
@@ -12,7 +12,7 @@
 
 ## Présentation
 
-Le **Portail Agent & Guichet** centralise le traitement des questions posées au guichet CNAS :
+Le **Portail Agent & Guichet** centralise le traitement des questions posées au guichet :
 
 - saisie rapide des questions usagers ;
 - consultation des réponses officielles publiées ;
@@ -69,17 +69,17 @@ La boîte de bienvenue s'affiche uniquement lors de la première arrivée sur l'
 
 ![Agent — Accueil / Saisie rapide](docs/screenshots/agent-00-home.png)
 
-**Assistant CNAS — discussion vide**
+**Assistant Q/R — discussion vide**
 
-![Agent — Assistant CNAS (discussion vide)](docs/screenshots/agent-chatbot-empty.png)
+![Agent — Assistant Q/R (discussion vide)](docs/screenshots/agent-chatbot-empty.png)
 
-**Assistant CNAS — réponse sourcée**
+**Assistant Q/R — réponse sourcée**
 
-![Agent — Assistant CNAS (réponse sourcée)](docs/screenshots/agent-chatbot-answer.png)
+![Agent — Assistant Q/R (réponse sourcée)](docs/screenshots/agent-chatbot-answer.png)
 
-**Assistant CNAS — refus en l'absence de source**
+**Assistant Q/R — refus en l'absence de source**
 
-![Agent — Assistant CNAS (hors sujet, refus)](docs/screenshots/agent-chatbot-no-answer.png)
+![Agent — Assistant Q/R (hors sujet, refus)](docs/screenshots/agent-chatbot-no-answer.png)
 
 **Réponses officielles**
 
@@ -99,9 +99,9 @@ La boîte de bienvenue s'affiche uniquement lors de la première arrivée sur l'
 
 ![Superviseur — Accueil / Saisie rapide](docs/screenshots/supervisor-00-home.png)
 
-**Assistant CNAS**
+**Assistant Q/R**
 
-![Superviseur — Assistant CNAS](docs/screenshots/supervisor-chatbot-answer.png)
+![Superviseur — Assistant Q/R](docs/screenshots/supervisor-chatbot-answer.png)
 
 **Réponses officielles**
 
@@ -145,9 +145,9 @@ La boîte de bienvenue s'affiche uniquement lors de la première arrivée sur l'
 
 ![Administrateur — Accueil / Saisie rapide](docs/screenshots/admin-00-home.png)
 
-**Assistant CNAS**
+**Assistant Q/R**
 
-![Administrateur — Assistant CNAS](docs/screenshots/admin-chatbot-answer.png)
+![Administrateur — Assistant Q/R](docs/screenshots/admin-chatbot-answer.png)
 
 **Réponses officielles**
 
@@ -247,7 +247,7 @@ La boîte de bienvenue s'affiche uniquement lors de la première arrivée sur l'
 |---|---|
 | **Saisie rapide** | Enregistrement structuré des questions usagers au guichet. |
 | **Réponses officielles** | Consultation des Q/R publiées, recherche et vue détaillée. |
-| **Assistant CNAS** | Réponse fondée uniquement sur les sources officielles (Q/R publiées et PDF approuvés). Sources citées, mode de réponse explicite (`OFFICIAL_QA`, `EXTRACTIVE`, `LLM`, `NO_ANSWER`), refus en l'absence de source. |
+| **Assistant Q/R** | Réponse fondée uniquement sur les sources officielles (Q/R publiées et PDF approuvés). Sources citées, mode de réponse explicite (`OFFICIAL_QA`, `EXTRACTIVE`, `LLM`, `NO_ANSWER`), refus en l'absence de source. |
 | **Classement et pipeline** | Regroupement des questions, conversion en Q/R, suivi du cycle de validation. |
 | **Qualité des données** | Indicateurs et contrôles de complétude et de cohérence. |
 | **Administration** | Formulaires, utilisateurs, catégories, documents PDF (import, OCR, indexation, approbation avant exposition au chatbot), DLP, seuils, configuration import/export. |
@@ -306,9 +306,9 @@ npm run preview
 
 | Rôle | Adresse e-mail | Mot de passe | Accès |
 |---|---|---|---|
-| Agent | `agent@cnas.dz` | `agent123` | Saisie, chatbot, réponses officielles, mes saisies, raccourcis |
-| Superviseur | `superviseur@cnas.dz` | `super123` | Accès agent, plus classement, pipeline, tableau de bord et qualité |
-| Administrateur | `admin@cnas.dz` | `admin123` | Accès complet, plus import, paramétrage et administration |
+| Agent | `agent@demo.example` | `agent123` | Saisie, chatbot, réponses officielles, mes saisies, raccourcis |
+| Superviseur | `superviseur@demo.example` | `super123` | Accès agent, plus classement, pipeline, tableau de bord et qualité |
+| Administrateur | `admin@demo.example` | `admin123` | Accès complet, plus import, paramétrage et administration |
 
 > Ces comptes sont destinés aux environnements de développement et de démonstration.
 

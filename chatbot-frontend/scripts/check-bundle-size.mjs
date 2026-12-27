@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Bundle size budget gate.
+   Bundle size budget gate.
 
    Node-native (no dependency). Fails (exit 1) when a shipped asset exceeds
    its gzip budget, so a regression is caught in CI instead of on an agent's

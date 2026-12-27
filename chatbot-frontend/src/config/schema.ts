@@ -141,8 +141,8 @@ export const savedViewSchema = z.object({
 
 export const uiConfigSchema = z.object({
   app: z.object({
-    nameFr: z.string().default('CNAS — Portail Agent & Guichet'),
-    nameAr: z.string().default('CNAS - بوابة الموظف والمكتب'),
+    nameFr: z.string().default('Portail Agent & Guichet'),
+    nameAr: z.string().default('بوابة الموظف والمكتب'),
     defaultLang: z.enum(['fr', 'ar']).default('fr'),
     defaultDensity: z.enum(['compact', 'comfortable', 'tablet']).default('comfortable'),
   }),
@@ -173,8 +173,8 @@ export const uiConfigSchema = z.object({
     retentionDays: z.number().default(365),
   }),
   theme: z.object({
-    primaryColor: z.string().default('#1565A8'),
-    secondaryColor: z.string().default('#1E3A8A'),
+    primaryColor: z.string().default('#0F766E'),
+    secondaryColor: z.string().default('#4338CA'),
     accentColor: z.string().default('#D97706'),
     density: z.enum(['compact', 'comfortable', 'tablet']).default('comfortable'),
     fontSize: z.enum(['sm', 'base', 'lg']).default('base'),

@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Official answers (published Q/R) data access + mapping.
+   Official answers (published Q/R) data access + mapping.
 
    `QaPublished` is the shared, UI-facing type served by the
    back-end API (`/api/v1/qa`); these functions are the single access

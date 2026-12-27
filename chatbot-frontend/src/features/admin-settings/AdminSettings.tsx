@@ -504,7 +504,7 @@ function ConfigTab() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `cnas-config-${new Date().toISOString().split('T')[0]}.json`;
+    a.download = `app-config-${new Date().toISOString().split('T')[0]}.json`;
     a.click();
     URL.revokeObjectURL(url);
     toastSuccess(t('toast.saved'));

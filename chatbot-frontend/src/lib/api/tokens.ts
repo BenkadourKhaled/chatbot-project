@@ -1,13 +1,13 @@
 /* ============================================================
-   CNAS — JWT token store.
+   JWT token store.
 
    Kept outside React so the fetch layer can attach the bearer
    token to every request without prop drilling. Tokens are
    persisted so a page reload keeps the session.
    ============================================================ */
 
-const ACCESS_KEY = 'cnas-access-token';
-const REFRESH_KEY = 'cnas-refresh-token';
+const ACCESS_KEY = 'app-access-token';
+const REFRESH_KEY = 'app-refresh-token';
 
 let accessToken: string | null = null;
 let refreshToken: string | null = null;

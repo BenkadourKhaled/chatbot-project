@@ -29,7 +29,7 @@ class RetrievalServiceIntegrationTest {
     void publishedQaOnlyDraftsAreExcluded() {
         UUID draftId = UUID.randomUUID();
         UUID publishedId = UUID.randomUUID();
-        String question = "zztestremboursement Quel est le délai de remboursement ?";
+        String question = "zztestreclamation Quel est le délai de traitement d'une réclamation ?";
 
         insertQa(draftId, question, "Brouillon interne.", "draft");
         insertQa(publishedId, question, "Réponse publiée.", "published");
@@ -46,10 +46,10 @@ class RetrievalServiceIntegrationTest {
     void unapprovedDocumentsAreExcluded() {
         UUID approvedDoc = insertDocument("approved.pdf", true, "INTERNAL");
         UUID draftDoc = insertDocument("draft.pdf", false, "INTERNAL");
-        UUID approvedChunk = insertChunk(approvedDoc, "zztestremboursement délai de paiement");
-        UUID draftChunk = insertChunk(draftDoc, "zztestremboursement délai de paiement");
+        UUID approvedChunk = insertChunk(approvedDoc, "zztestreclamation délai de traitement");
+        UUID draftChunk = insertChunk(draftDoc, "zztestreclamation délai de traitement");
 
-        List<ChunkHit> hits = retrievalService.searchChunksFullText("zztestremboursement", 20, false);
+        List<ChunkHit> hits = retrievalService.searchChunksFullText("zztestreclamation", 20, false);
 
         assertTrue(hits.stream().anyMatch(hit -> approvedChunk.equals(hit.chunkId())));
         assertFalse(hits.stream().anyMatch(hit -> draftChunk.equals(hit.chunkId())));
@@ -59,8 +59,8 @@ class RetrievalServiceIntegrationTest {
     void publicOnlyExcludesInternalApprovedDocuments() {
         UUID publicDoc = insertDocument("public.pdf", true, "PUBLIC");
         UUID internalDoc = insertDocument("internal.pdf", true, "INTERNAL");
-        UUID publicChunk = insertChunk(publicDoc, "zztestvisibilite remboursement");
-        UUID internalChunk = insertChunk(internalDoc, "zztestvisibilite remboursement");
+        UUID publicChunk = insertChunk(publicDoc, "zztestvisibilite reclamation");
+        UUID internalChunk = insertChunk(internalDoc, "zztestvisibilite reclamation");
 
         List<ChunkHit> hits = retrievalService.searchChunksFullText("zztestvisibilite", 20, true);
 
@@ -71,7 +71,7 @@ class RetrievalServiceIntegrationTest {
     @Test
     void arabicOfficialAnswerIsMappedFromPublishedQa() {
         UUID id = UUID.randomUUID();
-        String question = "zztestكيف أجدد بطاقة الشفاء المفقودة؟";
+        String question = "zztestكيف أعيد تعيين كلمة المرور المنسية؟";
         String arabicAnswer = "الجواب الرسمي بالعربية.";
 
         jdbcTemplate.update("""
@@ -79,7 +79,7 @@ class RetrievalServiceIntegrationTest {
                     (id, ref_question_fr, ref_question_ar, official_answer, official_answer_ar,
                      status, created_at, updated_at)
                 values (?, ?, ?, ?, ?, 'published', now(), now())
-                """, id, "zztest Comment renouveler la carte Chifa ?", question,
+                """, id, "zztest Comment réinitialiser mon mot de passe ?", question,
                 "Réponse française.", arabicAnswer);
 
         List<QaHit> hits = retrievalService.searchPublishedQa(question, 20);

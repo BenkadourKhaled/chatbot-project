@@ -48,19 +48,19 @@ function ScreenSkeleton({ variant }: { variant: SkeletonVariant }) {
   const width = variant === 'board' ? 'max-w-7xl' : 'max-w-6xl';
   return (
     <div className={`${width} mx-auto px-4 py-6`} aria-hidden="true">
-      <div className="h-7 w-56 rounded cnas-skeleton" />
-      <div className="h-4 w-80 rounded cnas-skeleton mt-3" />
+      <div className="h-7 w-56 rounded app-skeleton" />
+      <div className="h-4 w-80 rounded app-skeleton mt-3" />
 
       {variant === 'list' && (
         <div className="mt-5 space-y-3">
-          <div className="h-[52px] rounded-lg cnas-skeleton" />
+          <div className="h-[52px] rounded-lg app-skeleton" />
           <div className="flex flex-wrap gap-2">
             {[64, 96, 72, 88].map((w) => (
-              <div key={w} className="h-7 rounded-full cnas-skeleton" style={{ width: w }} />
+              <div key={w} className="h-7 rounded-full app-skeleton" style={{ width: w }} />
             ))}
           </div>
           {[16, 16, 16, 16, 16, 16].map((h, i) => (
-            <div key={i} className="rounded-lg cnas-skeleton" style={{ height: `${h * 4}px` }} />
+            <div key={i} className="rounded-lg app-skeleton" style={{ height: `${h * 4}px` }} />
           ))}
         </div>
       )}
@@ -68,16 +68,16 @@ function ScreenSkeleton({ variant }: { variant: SkeletonVariant }) {
       {variant === 'cards' && (
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[0, 1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="h-32 rounded-lg cnas-skeleton" />
+            <div key={i} className="h-32 rounded-lg app-skeleton" />
           ))}
         </div>
       )}
 
       {variant === 'table' && (
         <div className="mt-5 space-y-2">
-          <div className="h-10 rounded-md cnas-skeleton" />
+          <div className="h-10 rounded-md app-skeleton" />
           {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-            <div key={i} className="h-11 rounded-md cnas-skeleton" />
+            <div key={i} className="h-11 rounded-md app-skeleton" />
           ))}
         </div>
       )}
@@ -86,9 +86,9 @@ function ScreenSkeleton({ variant }: { variant: SkeletonVariant }) {
         <div className="mt-5 grid gap-3 md:grid-cols-4">
           {[0, 1, 2, 3].map((col) => (
             <div key={col} className="space-y-2">
-              <div className="h-8 rounded-md cnas-skeleton" />
+              <div className="h-8 rounded-md app-skeleton" />
               {[0, 1, 2].map((i) => (
-                <div key={i} className="h-20 rounded-lg cnas-skeleton" />
+                <div key={i} className="h-20 rounded-lg app-skeleton" />
               ))}
             </div>
           ))}
@@ -99,8 +99,8 @@ function ScreenSkeleton({ variant }: { variant: SkeletonVariant }) {
         <div className="mt-5 space-y-4">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className="space-y-2">
-              <div className="h-4 w-40 rounded cnas-skeleton" />
-              <div className="h-11 rounded-lg cnas-skeleton" />
+              <div className="h-4 w-40 rounded app-skeleton" />
+              <div className="h-11 rounded-lg app-skeleton" />
             </div>
           ))}
         </div>
@@ -127,10 +127,10 @@ function BrandLoading() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-neutral-50" aria-hidden="true">
       <div className="w-full max-w-sm space-y-4 px-6">
-        <div className="h-10 w-10 rounded-md cnas-skeleton mx-auto" />
-        <div className="h-11 rounded-lg cnas-skeleton" />
-        <div className="h-11 rounded-lg cnas-skeleton" />
-        <div className="h-11 rounded-lg cnas-skeleton" />
+        <div className="h-10 w-10 rounded-md app-skeleton mx-auto" />
+        <div className="h-11 rounded-lg app-skeleton" />
+        <div className="h-11 rounded-lg app-skeleton" />
+        <div className="h-11 rounded-lg app-skeleton" />
       </div>
     </div>
   );

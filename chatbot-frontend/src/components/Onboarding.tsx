@@ -3,7 +3,7 @@ import { Zap, BarChart3, Workflow, Settings, X, ChevronRight, ChevronLeft } from
 import { useI18n } from '@/config/I18nProvider';
 import { Button } from '@/design/Button';
 
-const ONBOARD_KEY = 'cnas-onboarded';
+const ONBOARD_KEY = 'app-onboarded';
 
 export function Onboarding({ currentRoute }: { currentRoute: string }) {
   const { t, dir } = useI18n();
@@ -42,8 +42,8 @@ export function Onboarding({ currentRoute }: { currentRoute: string }) {
   const prevIcon = isRtl ? <ChevronRight size={16} /> : <ChevronLeft size={16} />;
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-[color-mix(in_srgb,var(--cnas-neutral-900)_40%,transparent)]">
-      <div className="bg-white rounded-lg shadow-lg w-full max-w-md p-6 cnas-animate-slide-up">
+    <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-[color-mix(in_srgb,var(--app-neutral-900)_40%,transparent)]">
+      <div className="bg-white rounded-lg shadow-lg w-full max-w-md p-6 app-animate-slide-up">
         <div className="flex items-center justify-between mb-6">
           <p className="text-sm font-medium text-primary-600">{t('onboarding.welcome')}</p>
           <button onClick={skip} className="p-1 text-neutral-400 hover:text-neutral-600 rounded">

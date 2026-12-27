@@ -22,7 +22,7 @@ import org.springframework.context.annotation.Configuration;
                 contact = @Contact(
                         name = "benkadourkhaled"
                 ),
-                title = "CNAS Security API",
+                title = "Portail Q/R — API sécurisée",
                 description = "API d'authentification et de gestion securisee (Spring Boot 4 / Spring Security 7)",
                 version = "0.0.1-SNAPSHOT"
         ),

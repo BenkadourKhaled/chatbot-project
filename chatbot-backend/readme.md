@@ -1,6 +1,6 @@
-# CNAS — API Back-End (Portail Agent & Guichet)
+# API Back-End — Portail Agent & Guichet
 
-API REST Spring Boot assurant l'authentification, la gestion des utilisateurs et référentiels, et les services métier du portail agent/guichet CNAS : questions, réponses officielles, notifications, base documentaire et assistant de réponse sourcée.
+API REST Spring Boot assurant l'authentification, la gestion des utilisateurs et référentiels, et les services métier du portail agent/guichet : questions, réponses officielles, notifications, base documentaire et assistant de réponse sourcée.
 
 > Documentation d'architecture, de la base PostgreSQL/pgvector, du RAG et des processus BPMN : [README racine](../README.md).
 

@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Text normalization & tolerant search (FR / AR / Darija)
+   Text normalization & tolerant search (FR / AR)
 
    Single, pure, testable place for:
    - normalizing case, Latin accents, Arabic diacritics & letter

@@ -10,8 +10,8 @@
      run, so before/after measurements are comparable.
    - Never shipped: imported only by `src/mocks/` (MSW, dev only) and by
      `scripts/measure-payload.mjs`.
-   - No personal data: agent labels are opaque codes; no assuré number, name
-     or medical situation is generated.
+   - No personal data: agent labels are opaque codes; no account number, name
+     or personal situation is generated.
    ============================================================ */
 
 import type { QAPair, Question } from '@/lib/api/types';
@@ -64,92 +64,89 @@ function uuid(rng: Rng): string {
 /* ---------- vocabulary (institutional, not personal) ---------- */
 
 const CATEGORY_IDS = [
-  'carte-chifa',
-  'affiliation',
-  'remboursement',
-  'maternite',
-  'indemnites',
-  'at-mp',
-  'employeurs',
+  'comptes',
+  'facturation',
+  'paiements',
+  'commandes',
+  'contrats',
+  'support',
   'services-en-ligne',
+  'rendez-vous',
   'reclamations',
   'infos-generales',
 ] as const;
 
-const CATEGORY_NOUNS: Record<string, { fr: string; ar: string; darija: string }> = {
-  'carte-chifa': { fr: 'carte Chifa', ar: 'بطاقة الشفاء', darija: 'كارط الشفاء' },
-  affiliation: { fr: 'affiliation', ar: 'الانتساب', darija: 'الانتساب' },
-  remboursement: { fr: 'remboursement des soins', ar: 'تعويض العلاج', darija: 'تعويض الدوا' },
-  maternite: { fr: 'congé de maternité', ar: 'عطلة الأمومة', darija: 'عطلة الولادة' },
-  indemnites: { fr: 'indemnités journalières', ar: 'التعويضات اليومية', darija: 'التعويض اليومي' },
-  'at-mp': { fr: 'accident de travail', ar: 'حادث العمل', darija: 'حادث الخدمة' },
-  employeurs: { fr: 'déclaration annuelle employeur', ar: 'التصريح السنوي لرب العمل', darija: 'التصريح السنوي' },
-  'services-en-ligne': { fr: 'compte téléservice', ar: 'حساب الخدمات عبر الإنترنت', darija: 'كونط الأنترنت' },
-  reclamations: { fr: 'recours', ar: 'الطعن', darija: 'الطعن' },
-  'infos-generales': { fr: 'dossier administratif', ar: 'الملف الإداري', darija: 'الملف' },
+const CATEGORY_NOUNS: Record<string, { fr: string; ar: string; alt: string }> = {
+  comptes: { fr: 'compte client', ar: 'حساب العميل', alt: 'حساب العميل' },
+  facturation: { fr: 'facture', ar: 'الفاتورة', alt: 'الفاتورة' },
+  paiements: { fr: 'paiement', ar: 'الدفع', alt: 'الدفع' },
+  commandes: { fr: 'commande', ar: 'الطلب', alt: 'الطلب' },
+  contrats: { fr: 'contrat', ar: 'العقد', alt: 'العقد' },
+  support: { fr: 'incident technique', ar: 'العطل التقني', alt: 'العطل التقني' },
+  'services-en-ligne': { fr: 'service en ligne', ar: 'الخدمة عبر الإنترنت', alt: 'الخدمة على الأنترنت' },
+  'rendez-vous': { fr: 'rendez-vous', ar: 'الموعد', alt: 'الموعد' },
+  reclamations: { fr: 'réclamation', ar: 'الشكوى', alt: 'الشكوى' },
+  'infos-generales': { fr: 'dossier administratif', ar: 'الملف الإداري', alt: 'الملف' },
 };
 
 const FR_TEMPLATES: ReadonlyArray<(noun: string) => string> = [
-  (n) => `Comment obtenir mon ${n} ?`,
-  (n) => `Quelles pièces fournir pour mon ${n} ?`,
-  (n) => `Quel est le délai de traitement de mon ${n} ?`,
-  (n) => `Où déposer mon dossier de ${n} ?`,
+  (n) => `Quelle est la procédure pour ${n} ?`,
+  (n) => `Quelles pièces fournir pour ${n} ?`,
+  (n) => `Quel est le délai de traitement pour ${n} ?`,
+  (n) => `Où déposer un dossier de ${n} ?`,
   (n) => `Mon dossier de ${n} a été rejeté, que faire ?`,
-  (n) => `Comment suivre l'avancement de mon ${n} ?`,
+  (n) => `Comment suivre l'avancement de ${n} ?`,
   (n) => `${n} : quelle est la procédure exacte ?`,
-  (n) => `Faut-il un rendez-vous pour le ${n} ?`,
+  (n) => `Faut-il un rendez-vous pour ${n} ?`,
 ];
 
 const AR_TEMPLATES: ReadonlyArray<(noun: string) => string> = [
   (n) => `كيف أحصل على ${n}؟`,
-  (n) => `ما هي الوثائق المطلوبة لـ${n}؟`,
+  (n) => `ما هي الوثائق المطلوبة بخصوص ${n}؟`,
   (n) => `ما هي مدة معالجة ${n}؟`,
   (n) => `أين أودع ملف ${n}؟`,
   (n) => `تم رفض ملف ${n}، ماذا أفعل؟`,
   (n) => `كيف أتابع ${n}؟`,
 ];
 
-const DARIJA_TEMPLATES: ReadonlyArray<(noun: string) => string> = [
+const ALT_TEMPLATES: ReadonlyArray<(noun: string) => string> = [
   (n) => `كيفاش ندير باش ناخذ ${n}؟`,
-  (n) => `واش لازم وثائق لـ${n}؟`,
+  (n) => `واش لازم وثائق على ${n}؟`,
   (n) => `وقتاش يكمل ${n}؟`,
-  (n) => `راحلي ${n}، كيفاش ندير؟`,
+  (n) => `راحلي ملف ${n}، كيفاش ندير؟`,
 ];
 
 const ANSWER_FR = [
-  "Présentez-vous à l'agence CNAS de votre lieu de résidence avec une pièce d'identité et les justificatifs requis.",
-  "Le délai légal est de 30 jours à compter du dépôt d'un dossier complet.",
-  'La demande peut être déposée en ligne via le téléservice ou auprès de votre agence.',
-  'Le taux de prise en charge dépend de la nature des soins et de la situation déclarée.',
-  'Un recours est possible dans un délai de deux mois auprès de la commission compétente.',
+  "Présentez-vous à l'agence de votre région avec une pièce d'identité et les justificatifs requis.",
+  "Le délai de traitement est de 30 jours à compter du dépôt d'un dossier complet.",
+  'La demande peut être déposée en ligne via le portail client ou auprès de votre agence.',
+  'Le tarif applicable dépend du service demandé et des conditions de votre contrat.',
+  'Une réclamation est possible dans un délai de deux mois auprès du service compétent.',
   "Contactez l'accueil de votre agence pour obtenir un duplicata ou une attestation.",
 ] as const;
 
 const ANSWER_AR = [
-  'توجّه إلى وكالة الصندوق في مكان إقامتك مع بطاقة الهوية والوثائق المطلوبة.',
-  'الأجل القانوني هو 30 يوماً من إيداع ملف كامل.',
+  'توجّه إلى وكالة جهتك مع بطاقة الهوية والوثائق المطلوبة.',
+  'أجل المعالجة هو 30 يوماً من إيداع ملف كامل.',
   'يمكن إيداع الطلب عبر الإنترنت أو لدى وكالتك.',
-  'يتوقف معدل التكفل على طبيعة العلاج والحالة المصرّح بها.',
-  'يمكن تقديم طعن أمام اللجنة المختصة خلال شهرين.',
+  'التكلفة المطبقة تتوقف على الخدمة المطلوبة وشروط عقدك.',
+  'يمكن تقديم شكوى أمام المصالح المختصة خلال شهرين.',
 ] as const;
 
 const LEGAL_REFS = [
-  'Article 42 de la loi 83-14',
-  'Loi n° 08-08 relative aux prestations',
-  'Décret exécutif n° 95-342',
-  'Ordonnance n° 95-05',
-  'Circulaire n° 2019-07',
+  'Conditions générales — article 12',
+  'Politique de confidentialité — section 4',
+  'Charte de service — engagement 3',
+  'Procédure interne — référence PR-07',
+  "Guide d'utilisation — édition 2025",
 ] as const;
 
-const WILAYAS: ReadonlyArray<{ name: string; agencies: readonly string[] }> = [
-  { name: 'Alger', agencies: ['Centre', 'Bab El Oued', 'Hussein Dey', 'Kouba'] },
-  { name: 'Oran', agencies: ['Centre', 'Es-Sénia', 'Bir El Djir'] },
-  { name: 'Constantine', agencies: ['Centre', 'El Khroub'] },
-  { name: 'Blida', agencies: ['Centre', 'Boufarik'] },
-  { name: 'Sétif', agencies: ['Centre', 'El Eulma'] },
-  { name: 'Annaba', agencies: ['Centre', 'El Bouni'] },
-  { name: 'Tlemcen', agencies: ['Centre', 'Mansourah'] },
-  { name: 'Ouargla', agencies: ['Centre'] },
+const REGIONS: ReadonlyArray<{ name: string; agencies: readonly string[] }> = [
+  { name: 'Région Nord', agencies: ['Agence Nord', 'Agence Nord-Est', 'Agence Nord-Ouest'] },
+  { name: 'Région Centre', agencies: ['Agence Centre', 'Agence Centre-Est', 'Agence Centre-Ouest'] },
+  { name: 'Région Est', agencies: ['Agence Est', 'Agence Est-Sud'] },
+  { name: 'Région Ouest', agencies: ['Agence Ouest', 'Agence Ouest-Sud'] },
+  { name: 'Région Sud', agencies: ['Agence Sud', 'Agence Sud-Est'] },
 ];
 
 const STATUS_WEIGHTS: ReadonlyArray<{ id: string; weight: number }> = [
@@ -194,12 +191,12 @@ function generateQuestions(): Question[] {
     const noun = CATEGORY_NOUNS[category]!;
     const fr = chance(rng, 0.62) ? pick(rng, FR_TEMPLATES)(noun.fr) : null;
     const ar = chance(rng, 0.46) ? pick(rng, AR_TEMPLATES)(noun.ar) : null;
-    const darija = chance(rng, 0.3) ? pick(rng, DARIJA_TEMPLATES)(noun.darija) : null;
+    const alt = chance(rng, 0.3) ? pick(rng, ALT_TEMPLATES)(noun.alt) : null;
 
     // Agents type a short label; only some fill in the full formulation.
     const label = fr ?? pick(rng, AR_TEMPLATES)(noun.ar);
 
-    const wilaya = pick(rng, WILAYAS);
+    const region = pick(rng, REGIONS);
     const createdAt = pastInstant(rng, 365);
     const updatedAt = Math.min(NOW, createdAt + int(rng, 0, 30) * DAY_MS);
 
@@ -209,13 +206,13 @@ function generateQuestions(): Question[] {
       category,
       formulation_fr: fr,
       formulation_ar: ar,
-      formulation_darija: darija,
+      formulation_darija: alt,
       guichet_response: chance(rng, 0.5) ? pick(rng, ANSWER_FR) : null,
       volume: chance(rng, 0.72) ? int(rng, 1, 6) : int(rng, 7, 40),
       status: pickStatus(rng),
       agent_name: `Agent ${int(rng, 1, 48)}`,
-      wilaya: wilaya.name,
-      agency: pick(rng, wilaya.agencies),
+      wilaya: region.name,
+      agency: pick(rng, region.agencies),
       created_at: iso(createdAt),
       updated_at: iso(updatedAt),
     };
@@ -234,7 +231,7 @@ function generateQaPairs(questions: Question[]): QAPair[] {
     const variants: string[] = [];
     const variantCount = int(rng, 0, 4);
     for (let v = 0; v < variantCount; v++) {
-      variants.push(v % 2 === 0 ? pick(rng, FR_TEMPLATES)(noun.fr) : pick(rng, DARIJA_TEMPLATES)(noun.darija));
+      variants.push(v % 2 === 0 ? pick(rng, FR_TEMPLATES)(noun.fr) : pick(rng, ALT_TEMPLATES)(noun.alt));
     }
 
     // Link to real source questions (feeds the coverage / conversion screens).
@@ -254,7 +251,7 @@ function generateQaPairs(questions: Question[]): QAPair[] {
       variants,
       official_answer: chance(rng, 0.8) ? pick(rng, ANSWER_FR) : pick(rng, ANSWER_AR),
       legal_reference: chance(rng, 0.45) ? pick(rng, LEGAL_REFS) : null,
-      teleservice_link: chance(rng, 0.18) ? 'https://www.cnas.dz/portail/teleservice' : null,
+      teleservice_link: chance(rng, 0.18) ? 'https://services.example/demande' : null,
       category,
       status: chance(rng, 0.7) ? 'published' : 'draft',
       source_question_ids: sourceIds,

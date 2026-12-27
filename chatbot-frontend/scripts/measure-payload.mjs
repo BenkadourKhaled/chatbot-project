@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Payload measurement.
+   Payload measurement.
 
    Measures, without a browser, exactly what each list endpoint puts on the
    wire at the target volume (50 000 questions / 2 000 Q/R / 500 reports).

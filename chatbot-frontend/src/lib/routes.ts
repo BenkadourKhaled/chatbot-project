@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Route registry.
+   Route registry.
 
    Single source of truth for:
      - the shell navigation metadata (labels + icon name), and
@@ -20,7 +20,7 @@ export interface RouteMeta {
 
 export const routes: RouteMeta[] = [
   { id: 'quick-entry', labelFr: 'Saisie rapide', labelAr: 'الإدخال السريع', icon: 'Zap' },
-  { id: 'chatbot', labelFr: 'Assistant CNAS', labelAr: 'مساعد CNAS', icon: 'Bot' },
+  { id: 'chatbot', labelFr: 'Assistant Q/R', labelAr: 'مساعد س/ج', icon: 'Bot' },
   { id: 'official-answers', labelFr: 'Réponses officielles', labelAr: 'الأجوبة الرسمية', icon: 'BookOpen' },
   { id: 'my-entries', labelFr: 'Mes saisies', labelAr: 'إدخالاتي', icon: 'ClipboardList' },
   { id: 'ranking', labelFr: 'Classement', labelAr: 'التصنيف', icon: 'BarChart3' },

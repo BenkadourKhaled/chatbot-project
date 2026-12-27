@@ -2,62 +2,65 @@ import type { LabelSuggestion } from './schema';
 
 /* ============================================================
    Suggested question labels (quick-entry shortcuts)
-   Curated, bilingual (FR/AR) common guichet questions.
+   Curated, bilingual (FR/AR) common customer-service questions.
    Agents click a tag to fill the label instantly.
    Fully editable: import/export via Admin → Import / Export.
    ============================================================ */
 
 export const defaultLabelSuggestions: LabelSuggestion[] = [
-  // Carte Chifa
-  { id: 'ls-chifa-1', category: 'carte-chifa', active: true, labelFr: 'Comment obtenir une carte Chifa ?', labelAr: 'كيف أحصل على بطاقة الشفاء؟' },
-  { id: 'ls-chifa-2', category: 'carte-chifa', active: true, labelFr: 'Perte ou vol de la carte Chifa', labelAr: 'فقدان أو سرقة بطاقة الشفاء' },
-  { id: 'ls-chifa-3', category: 'carte-chifa', active: true, labelFr: 'Renouvellement de la carte Chifa', labelAr: 'تجديد بطاقة الشفاء' },
-  { id: 'ls-chifa-4', category: 'carte-chifa', active: true, labelFr: 'Erreur sur les informations de la carte Chifa', labelAr: 'خطأ في معلومات بطاقة الشفاء' },
+  // Comptes & accès
+  { id: 'ls-compte-1', category: 'comptes', active: true, labelFr: 'Comment créer un compte client ?', labelAr: 'كيف أنشئ حساب عميل؟' },
+  { id: 'ls-compte-2', category: 'comptes', active: true, labelFr: 'Réinitialiser mon mot de passe', labelAr: 'إعادة تعيين كلمة المرور' },
+  { id: 'ls-compte-3', category: 'comptes', active: true, labelFr: 'Modifier mes informations personnelles', labelAr: 'تعديل معلوماتي الشخصية' },
+  { id: 'ls-compte-4', category: 'comptes', active: true, labelFr: 'Activer ou désactiver mon compte', labelAr: 'تفعيل الحساب أو تعطيله' },
 
-  // Affiliation
-  { id: 'ls-aff-1', category: 'affiliation', active: true, labelFr: 'Comment s\'affilier ?', labelAr: 'كيف تنتسب ؟' },
-  { id: 'ls-aff-2', category: 'affiliation', active: true, labelFr: 'Attestation d\'affiliation', labelAr: 'شهادة الانتساب' },
-  { id: 'ls-aff-3', category: 'affiliation', active: true, labelFr: 'Changement d\'employeur', labelAr: 'تغيير رب العمل' },
-  { id: 'ls-aff-4', category: 'affiliation', active: true, labelFr: 'Cessation d\'activité', labelAr: 'توقيف النشاط' },
+  // Facturation
+  { id: 'ls-fact-1', category: 'facturation', active: true, labelFr: 'Comprendre ma facture', labelAr: 'فهم الفاتورة' },
+  { id: 'ls-fact-2', category: 'facturation', active: true, labelFr: 'Contester une facture', labelAr: 'الاعتراض على فاتورة' },
+  { id: 'ls-fact-3', category: 'facturation', active: true, labelFr: 'Obtenir un duplicata de facture', labelAr: 'الحصول على نسخة من الفاتورة' },
+  { id: 'ls-fact-4', category: 'facturation', active: true, labelFr: 'Modifier mes coordonnées de facturation', labelAr: 'تعديل بيانات الفوترة' },
 
-  // Remboursements
-  { id: 'ls-remb-1', category: 'remboursement', active: true, labelFr: 'Documents requis pour un remboursement', labelAr: 'الوثائق المطلوبة للتعويض' },
-  { id: 'ls-remb-2', category: 'remboursement', active: true, labelFr: 'Délai de remboursement des soins', labelAr: 'مدة تعويض العلاج' },
-  { id: 'ls-remb-3', category: 'remboursement', active: true, labelFr: 'Remboursement des médicaments', labelAr: 'تعويض الأدوية' },
-  { id: 'ls-remb-4', category: 'remboursement', active: true, labelFr: 'Suivi d\'un dossier de remboursement', labelAr: 'متابعة ملف التعويض' },
+  // Paiements
+  { id: 'ls-pay-1', category: 'paiements', active: true, labelFr: 'Quels moyens de paiement sont acceptés ?', labelAr: 'ما هي وسائل الدفع المقبولة؟' },
+  { id: 'ls-pay-2', category: 'paiements', active: true, labelFr: 'Délai de validation d\'un paiement', labelAr: 'مدة تأكيد الدفع' },
+  { id: 'ls-pay-3', category: 'paiements', active: true, labelFr: 'Paiement rejeté : que faire ?', labelAr: 'تم رفض الدفع: ماذا أفعل؟' },
+  { id: 'ls-pay-4', category: 'paiements', active: true, labelFr: 'Obtenir une attestation de paiement', labelAr: 'الحصول على شهادة دفع' },
 
-  // Maternité
-  { id: 'ls-mat-1', category: 'maternite', active: true, labelFr: 'Congé de maternité : durée et conditions', labelAr: 'عطلة الأمومة: المدة والشروط' },
-  { id: 'ls-mat-2', category: 'maternite', active: true, labelFr: 'Indemnité de maternité', labelAr: 'تعويض الأمومة' },
-  { id: 'ls-mat-3', category: 'maternite', active: true, labelFr: 'Documents pour la maternité', labelAr: 'وثائق الأمومة' },
+  // Commandes
+  { id: 'ls-cmd-1', category: 'commandes', active: true, labelFr: 'Comment passer une commande ?', labelAr: 'كيف أقوم بطلب؟' },
+  { id: 'ls-cmd-2', category: 'commandes', active: true, labelFr: 'Suivre l\'état de ma commande', labelAr: 'متابعة حالة الطلب' },
+  { id: 'ls-cmd-3', category: 'commandes', active: true, labelFr: 'Annuler ou modifier une commande', labelAr: 'إلغاء طلب أو تعديله' },
+  { id: 'ls-cmd-4', category: 'commandes', active: true, labelFr: 'Retourner un article', labelAr: 'إرجاع منتج' },
 
-  // Indemnités journalières
-  { id: 'ls-ij-1', category: 'indemnites', active: true, labelFr: 'Conditions des indemnités journalières', labelAr: 'شروط التعويضات اليومية' },
-  { id: 'ls-ij-2', category: 'indemnites', active: true, labelFr: 'Congé de maladie : démarches', labelAr: 'عطلة المرض: الإجراءات' },
-  { id: 'ls-ij-3', category: 'indemnites', active: true, labelFr: 'Montant des indemnités journalières', labelAr: 'مبلغ التعويضات اليومية' },
+  // Contrats & abonnements
+  { id: 'ls-contrat-1', category: 'contrats', active: true, labelFr: 'Souscrire ou renouveler un contrat', labelAr: 'الاشتراك في عقد أو تجديده' },
+  { id: 'ls-contrat-2', category: 'contrats', active: true, labelFr: 'Résilier mon contrat', labelAr: 'إنهاء العقد' },
+  { id: 'ls-contrat-3', category: 'contrats', active: true, labelFr: 'Comprendre les conditions du contrat', labelAr: 'فهم شروط العقد' },
+  { id: 'ls-contrat-4', category: 'contrats', active: true, labelFr: 'Modifier mon abonnement', labelAr: 'تعديل الاشتراك' },
 
-  // AT/MP
-  { id: 'ls-atmp-1', category: 'at-mp', active: true, labelFr: 'Déclaration d\'un accident de travail', labelAr: 'التصريح بحادث عمل' },
-  { id: 'ls-atmp-2', category: 'at-mp', active: true, labelFr: 'Prise en charge d\'un AT/MP', labelAr: 'التكفل بحادث عمل أو مرض مهني' },
-  { id: 'ls-atmp-3', category: 'at-mp', active: true, labelFr: 'Délais de déclaration d\'un AT', labelAr: 'آجال التصريح بحادث العمل' },
-
-  // Employeurs
-  { id: 'ls-emp-1', category: 'employeurs', active: true, labelFr: 'Inscription d\'un employeur', labelAr: 'تسجيل رب العمل' },
-  { id: 'ls-emp-2', category: 'employeurs', active: true, labelFr: 'Déclaration des salaires (DAS)', labelAr: 'التصريح بالأجور' },
-  { id: 'ls-emp-3', category: 'employeurs', active: true, labelFr: 'Attestation de mise à jour employeur', labelAr: 'شهادة تحديث رب العمل' },
+  // Support technique
+  { id: 'ls-support-1', category: 'support', active: true, labelFr: 'Signaler un incident technique', labelAr: 'الإبلاغ عن عطل تقني' },
+  { id: 'ls-support-2', category: 'support', active: true, labelFr: 'Contacter le support', labelAr: 'التواصل مع الدعم الفني' },
+  { id: 'ls-support-3', category: 'support', active: true, labelFr: 'Délai de résolution d\'un incident', labelAr: 'مدة معالجة العطل' },
+  { id: 'ls-support-4', category: 'support', active: true, labelFr: 'Problème d\'accès au service en ligne', labelAr: 'مشكلة في الوصول إلى الخدمة عبر الإنترنت' },
 
   // Services en ligne
-  { id: 'ls-ligne-1', category: 'services-en-ligne', active: true, labelFr: 'Comment créer un compte télédéclaration ?', labelAr: 'كيف أنشئ حساب التصريح عن بعد？' },
-  { id: 'ls-ligne-2', category: 'services-en-ligne', active: true, labelFr: 'Mot de passe oublié (télédéclaration)', labelAr: 'نسيت كلمة مرور التصريح عن بعد' },
+  { id: 'ls-ligne-1', category: 'services-en-ligne', active: true, labelFr: 'Comment créer un compte en ligne ?', labelAr: 'كيف أنشئ حساباً عبر الإنترنت؟' },
+  { id: 'ls-ligne-2', category: 'services-en-ligne', active: true, labelFr: 'Mot de passe oublié (espace client)', labelAr: 'نسيت كلمة المرور (فضاء العميل)' },
   { id: 'ls-ligne-3', category: 'services-en-ligne', active: true, labelFr: 'Obtenir une attestation en ligne', labelAr: 'الحصول على شهادة عبر الإنترنت' },
 
+  // Rendez-vous
+  { id: 'ls-rdv-1', category: 'rendez-vous', active: true, labelFr: 'Comment prendre un rendez-vous ?', labelAr: 'كيف أحدد موعداً؟' },
+  { id: 'ls-rdv-2', category: 'rendez-vous', active: true, labelFr: 'Modifier ou annuler un rendez-vous', labelAr: 'تعديل موعد أو إلغاؤه' },
+  { id: 'ls-rdv-3', category: 'rendez-vous', active: true, labelFr: 'Documents à apporter au rendez-vous', labelAr: 'الوثائق المطلوبة في الموعد' },
+
   // Réclamations
-  { id: 'ls-rec-1', category: 'reclamations', active: true, labelFr: 'Comment déposer une réclamation ?', labelAr: 'كيف أودع تظلماً؟' },
-  { id: 'ls-rec-2', category: 'reclamations', active: true, labelFr: 'Recours contre un refus', labelAr: 'الطعن في قرار رفض' },
-  { id: 'ls-rec-3', category: 'reclamations', active: true, labelFr: 'Suivi d\'une réclamation', labelAr: 'متابعة تظلم' },
+  { id: 'ls-rec-1', category: 'reclamations', active: true, labelFr: 'Comment déposer une réclamation ?', labelAr: 'كيف أودع شكوى؟' },
+  { id: 'ls-rec-2', category: 'reclamations', active: true, labelFr: 'Contester une décision', labelAr: 'الاعتراض على قرار' },
+  { id: 'ls-rec-3', category: 'reclamations', active: true, labelFr: 'Suivi d\'une réclamation', labelAr: 'متابعة شكوى' },
 
   // Informations générales
   { id: 'ls-info-1', category: 'infos-generales', active: true, labelFr: 'Horaires d\'ouverture de l\'agence', labelAr: 'أوقات عمل الوكالة' },
   { id: 'ls-info-2', category: 'infos-generales', active: true, labelFr: 'Coordonnées et contact', labelAr: 'معلومات الاتصال' },
-  { id: 'ls-info-3', category: 'infos-generales', active: true, labelFr: 'Documents à fournir au guichet', labelAr: 'الوثائق المطلوبة في المكتب' },
+  { id: 'ls-info-3', category: 'infos-generales', active: true, labelFr: 'Documents à fournir à l\'accueil', labelAr: 'الوثائق المطلوبة لدى الاستقبال' },
 ];

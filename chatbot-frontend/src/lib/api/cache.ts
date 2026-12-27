@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Tiny in-memory request cache.
+   Tiny in-memory request cache.
 
    Why: every screen used to refetch on mount, so navigating always
    showed a spinner even though the data had just been loaded on the

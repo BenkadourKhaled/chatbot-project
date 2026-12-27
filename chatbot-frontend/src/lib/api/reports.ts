@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Reports API (replaces the local `qa_reports` store).
+   Reports API (replaces the local `qa_reports` store).
 
    Reads go through the shared cache; creating a report invalidates
    it so the editor queue stays accurate.

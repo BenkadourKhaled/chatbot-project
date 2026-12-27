@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — "Documents PDF" tab (Lot D 4.3): knowledge-base ingestion.
+   "Documents PDF" tab (Lot D 4.3): knowledge-base ingestion.
 
    Server-side list (newest first), multipart upload with sha256
    idempotence, extraction / OCR status, extracted-segment preview,
@@ -395,7 +395,7 @@ export function DocumentsTab() {
       {loading && (
         <div className="space-y-2">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-24 rounded-lg cnas-skeleton" />
+            <div key={i} className="h-24 rounded-lg app-skeleton" />
           ))}
         </div>
       )}
@@ -660,7 +660,7 @@ export function DocumentsTab() {
         {chunksLoading && (
           <div className="space-y-2" aria-busy="true">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-20 rounded-md cnas-skeleton" />
+              <div key={i} className="h-20 rounded-md app-skeleton" />
             ))}
           </div>
         )}

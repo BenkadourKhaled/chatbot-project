@@ -125,7 +125,7 @@ export function ImportData() {
       {/* Upload zone */}
       <div
         onClick={() => fileRef.current?.click()}
-        className="border-2 border-dashed border-neutral-300 rounded-lg p-8 text-center cursor-pointer hover:border-primary-400 hover:bg-[color-mix(in_srgb,var(--cnas-primary-50)_30%,transparent)] transition-all"
+        className="border-2 border-dashed border-neutral-300 rounded-lg p-8 text-center cursor-pointer hover:border-primary-400 hover:bg-[color-mix(in_srgb,var(--app-primary-50)_30%,transparent)] transition-all"
       >
         <input
           ref={fileRef}
@@ -197,7 +197,7 @@ export function ImportData() {
               </thead>
               <tbody>
                 {rows.slice(0, 50).map((row, i) => (
-                  <tr key={i} className={`border-b border-neutral-100 ${row.errors.length > 0 ? 'bg-[color-mix(in_srgb,var(--cnas-error-50)_30%,transparent)]' : ''}`}>
+                  <tr key={i} className={`border-b border-neutral-100 ${row.errors.length > 0 ? 'bg-[color-mix(in_srgb,var(--app-error-50)_30%,transparent)]' : ''}`}>
                     <td className="px-3 py-2 tnum text-neutral-400">{i + 1}</td>
                     <td className="px-3 py-2 text-neutral-800 max-w-xs truncate">{row.label || '—'}</td>
                     <td className="px-3 py-2 text-neutral-500 hidden sm:table-cell">{row.category || '—'}</td>

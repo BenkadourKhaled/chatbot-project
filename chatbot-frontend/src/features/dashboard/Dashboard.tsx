@@ -187,16 +187,16 @@ export function Dashboard() {
   if (loading) {
     return (
       <div className="w-full px-6 py-4 space-y-3" aria-busy="true">
-        <div className="h-8 w-64 rounded-md cnas-skeleton" />
+        <div className="h-8 w-64 rounded-md app-skeleton" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {[1, 2, 3, 4].map((i) => <div key={i} className="h-24 rounded-lg cnas-skeleton" />)}
+          {[1, 2, 3, 4].map((i) => <div key={i} className="h-24 rounded-lg app-skeleton" />)}
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
-          <div className="h-48 rounded-lg cnas-skeleton lg:col-span-2" />
-          <div className="h-48 rounded-lg cnas-skeleton" />
-          <div className="h-56 rounded-lg cnas-skeleton" />
-          <div className="h-56 rounded-lg cnas-skeleton" />
-          <div className="h-56 rounded-lg cnas-skeleton" />
+          <div className="h-48 rounded-lg app-skeleton lg:col-span-2" />
+          <div className="h-48 rounded-lg app-skeleton" />
+          <div className="h-56 rounded-lg app-skeleton" />
+          <div className="h-56 rounded-lg app-skeleton" />
+          <div className="h-56 rounded-lg app-skeleton" />
         </div>
       </div>
     );

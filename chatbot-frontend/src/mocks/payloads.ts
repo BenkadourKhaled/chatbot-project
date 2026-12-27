@@ -270,14 +270,14 @@ export function qaStats(): QaStats {
 
 const STATUS_ORDER = ['NEW', 'IN_REVIEW', 'CONVERTED', 'PUBLISHED', 'IGNORED'] as const;
 const CATEGORY_ORDER = [
-  'carte-chifa',
-  'affiliation',
-  'remboursement',
-  'maternite',
-  'indemnites',
-  'at-mp',
-  'employeurs',
+  'comptes',
+  'facturation',
+  'paiements',
+  'commandes',
+  'contrats',
+  'support',
   'services-en-ligne',
+  'rendez-vous',
   'reclamations',
   'infos-generales',
 ] as const;

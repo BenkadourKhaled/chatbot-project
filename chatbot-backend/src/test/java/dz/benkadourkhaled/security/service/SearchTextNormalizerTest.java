@@ -10,8 +10,8 @@ class SearchTextNormalizerTest {
 
     @Test
     void removesFrenchInterrogativeFrame() {
-        assertEquals("délai remboursement",
-                normalizer.normalize("Quel est le délai de remboursement ?"));
+        assertEquals("délai paiement",
+                normalizer.normalize("Quel est le délai de paiement ?"));
     }
 
     @Test
@@ -22,8 +22,8 @@ class SearchTextNormalizerTest {
 
     @Test
     void stripsUnicodeArabicQuestionMark() {
-        assertEquals("الوقت يستغرق تعويض مصاريف العلاج",
-                normalizer.normalize("كم من الوقت يستغرق تعويض مصاريف العلاج؟"));
+        assertEquals("الوقت يستغرق تأكيد الدفع",
+                normalizer.normalize("كم من الوقت يستغرق تأكيد الدفع؟"));
     }
 
     @Test

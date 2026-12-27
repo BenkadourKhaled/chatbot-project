@@ -24,7 +24,7 @@ class ChatAuditServiceTest {
 
     @Test
     void fingerprintDoesNotContainTheQuestionText() {
-        String question = "Mon numéro d'assuré est 123456789";
+        String question = "Mon numéro de compte est 123456789";
         String fingerprint = ChatAuditService.fingerprint(question);
 
         assertEquals(64, fingerprint.length());
@@ -48,7 +48,7 @@ class ChatAuditServiceTest {
             ChatAnswerResponse response = new ChatAnswerResponse(
                     "Réponse confidentielle", "OFFICIAL_QA", "fr",
                     List.of(), List.of(), List.of(), "disclaimer", 12);
-            new ChatAuditService().answer(7L, "Mon numéro d'assuré est 123456789", response);
+            new ChatAuditService().answer(7L, "Mon numéro de compte est 123456789", response);
 
             assertEquals(1, appender.list.size());
             String line = appender.list.get(0).getFormattedMessage();

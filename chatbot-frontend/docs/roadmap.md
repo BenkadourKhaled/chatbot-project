@@ -1,4 +1,4 @@
-# Chemin de route — CNAS Portail Agent & Guichet
+# Chemin de route — Portail Agent & Guichet
 
 Statut au **18/10/2026**. Ordre arrêté avec l'utilisateur :
 
@@ -140,7 +140,7 @@ existaient.
 | # | Étape | Détail |
 |---|---|---|
 | 2.3.1 | Constat | Déjà en place côté back (`AuthenticationController.java:101-113` : suppression du refresh token + cookies effacés) et côté front (`AuthProvider.logout` → `logoutRequest()`, `auth.ts:30-32`) |
-| 2.3.2 | Robustesse | Le back ne lit que le **cookie** : si l'cookie est absent, aucun token n'est révoqué → accepter aussi le refresh token en **corps** de requête (repli), le front l'envoyant depuis `cnas-refresh-token` |
+| 2.3.2 | Robustesse | Le back ne lit que le **cookie** : si l'cookie est absent, aucun token n'est révoqué → accepter aussi le refresh token en **corps** de requête (repli), le front l'envoyant depuis `app-refresh-token` |
 | 2.3.3 | Décision consignée (18/10, journal § Phase 2) | Le JWT d'access token reste valable 15 min après logout : révocation immédiate du **refresh** uniquement. Aucune blacklist d'access tokens — elle coûterait une lecture DB par requête |
 | 2.3.4 | Vérif E2E | Harnais : logout → `POST /auth/refresh-token` avec l'ancien token renvoie 401, cookies effacés, `localStorage` nettoyé, aucun token présent dans les logs du backend |
 
@@ -159,7 +159,7 @@ existaient.
 |---|---|---|
 | 2.4.1 | Entité | `Category` (`_category`) : `code` slug unique **immuable** (`^[a-z0-9]+(-[a-z0-9]+)*$`), `labelFr`/`labelAr`, `color` parmi 7 valeurs (`primary\|secondary\|accent\|success\|warning\|error\|neutral`), `icon`, `sortOrder`, `active` |
 | 2.4.2 | API | `GET /admin/categories` (actives, tri `sortOrder`) · `GET /admin/categories/search` (`PageResponse`, `q`, `active`) · `POST` (201, 409 doublon, 400) · `PATCH /{id}` (200, 400 vide, 404 ; `code` jamais patché) · `DELETE /{id}` (204, **soft delete** → `active=false`) · `DELETE /{id}/permanent` (204, ADMIN) — `@PreAuthorize("hasRole('ADMIN')")` partout |
-| 2.4.3 | Seed | 10 catégories par défaut idempotentes dans `DataInitializer` (`carte-chifa` … `infos-generales`) |
+| 2.4.3 | Seed | 10 catégories par défaut idempotentes dans `DataInitializer` (`comptes` … `infos-generales`) |
 | 2.4.4 | Front | pagination serveur 15/page, recherche débouncée 300 ms, filtre statut, dialog création/édition, slug auto depuis le libellé FR (modifiable à la création seulement), toggle actif (`Power`/`PowerOff`), suppression confirmée, codes HTTP → messages i18n FR/AR (409/400/404/403) |
 | 2.4.5 | Vérifs | 24/24 sondes (création 201, doublon 409, couleur invalide 400, PATCH 200/400/404, soft delete 204 + masquage de la liste, 401 sans token, 403 agent, hard delete 204) · `npm run verify` vert · MSW en parité |
 
@@ -288,7 +288,7 @@ embedding vector(1024)                      -- questions, ligne 39
 | D1 | **Embeddings** | (A) service local (Python/ONNX à part) · (B) API d'embedding externe · (C) aucun embedding au départ | **A** : aucune donnée ne sort du périmètre. **B** exige une validation explicite (règle projet : aucune donnée personnelle hors système). **C** est une itération 0 utile : recherche plein texte PostgreSQL (`tsvector` + `unaccent` + trigram pour l'arabe), livrable rapide, réutilisée ensuite en **recherche hybride** BM25 + vecteur |
 | D2 | **Génération (LLM)** | (A) **réponse sans LLM** : extraits cités de `qa_pairs` + PDF · (B) LLM local derrière le périmètre · (C) LLM cloud | **A** d'abord : déterministe, zéro hallucination, zéro donnée sortante, déjà aligné avec la mission « questions-réponses officielles ». B en itération suivante si la D1 prouve le besoin. **C interdit tant que des PDF peuvent contenir des données personnelles** |
 | D3 | **Stockage des PDF** | serveur local · `bytea` · stockage objet | Table `kb_documents` (fichier, `sha256`, pages, auteur, statut) + `kb_chunks` (document, page, texte, `tsv`, `embedding vector(1024)`). Stockage objet = décision d'infrastructure à part |
-| D4 | **Données personnelles** | filtrage à l'indexation | **Bloquant** : les PDF CNAS peuvent contenir n° d'assuré, nom, situation médicale. Filet : contrôle avant indexation, liste de documents autorisés, aucun de ces champs dans les réponses, les logs ou les caches |
+| D4 | **Données personnelles** | filtrage à l'indexation | **Bloquant** : les PDF métier peuvent contenir des données personnelles (numéro de compte, nom, situation personnelle). Filet : contrôle avant indexation, liste de documents autorisés, aucun de ces champs dans les réponses, les logs ou les caches |
 | D5 | **Migrations** | `ddl-auto: update` actuel | **Bloquant** : `ddl-auto` ne crée ni `CREATE EXTENSION`, ni colonne `vector`, ni index HNSW → introduire une migration versionnée (Flyway) et passer `ddl-auto` en `validate` |
 | D6 | **Matériel** | cadres de mesure CPU 4× / Slow 4G | chiffrer la latence d'embedding et de réponse avant de choisir le modèle |
 
@@ -303,7 +303,7 @@ embedding vector(1024)                      -- questions, ligne 39
 | 4.5 | Indexation | Job batch idempotent (ré-indexer à chaque nouveau document), mesure du coût : temps par page, coût machine | temps/index document enregistré au journal |
 | 4.6 | Recherche hybride | `GET /api/v1/chat/search?q=&lang=` : BM25/FTS + similarité cosinus, fusion (RRF), résultat **paginé ≤ 10 éléments** avec `document`, `page`, `score` | sondes : requête FR, requête AR, variantes |
 | 4.7 | API de réponse | `POST /api/v1/chat/answer` : recherche → composition **avec citations obligatoires** (source, page) + renvoi des Q/R officielles correspondantes ; mode « sans LLM » = extrait tel quel | sondes : réponse tracée, refus propre si aucune source |
-| 4.8 | Widget front | `src/features/chat/` + route `chat` lazy : FR/AR + RTL, streaming éventuel, sources affichées, `role="log"` + `aria-live`, disclaimer (« fondé sur les documents officiels CNAS, sources citées »), aucune donnée personnelle, **aucun SDK externe**, chunk ≤ 15 kB (budgets) | `npm run verify` + harnais CDP FR/AR + `dir=rtl` + 0 erreur console |
+| 4.8 | Widget front | `src/features/chat/` + route `chat` lazy : FR/AR + RTL, streaming éventuel, sources affichées, `role="log"` + `aria-live`, disclaimer (« fondé sur les documents officiels, sources citées »), aucune donnée personnelle, **aucun SDK externe**, chunk ≤ 15 kB (budgets) | `npm run verify` + harnais CDP FR/AR + `dir=rtl` + 0 erreur console |
 | 4.9 | Garde-fous | Rate limit par session, audit des questions **sans** PII, aucun prompt/jeton journalisé, refus des documents hors liste blanche | revue + probes |
 | 4.10 | Mesure & docs | Journal (section dédiée), `budgets.md` (latence réponse, payload recherche, poids du chunk chat), tableau AVANT/APRÈS, Lighthouse du widget | `npm run verify` vert |
 
@@ -331,7 +331,7 @@ embedding vector(1024)                      -- questions, ligne 39
    Spring Boot).
 3. A11y WCAG 2.1 AA ; aucun `dangerouslySetInnerHTML`.
 4. **Aucune donnée personnelle** affichée, copiée, stockée, exportée ou
-   journalisée (n° assuré, nom, situation médicale).
+   journalisée (numéro de compte, nom, situation personnelle).
 5. **Aucune optimisation sans gain mesuré** ; tout changement est consigné au
    `journal.md` avec AVANT/APRÈS.
 6. Aucune dépendance runtime nouvelle sans présentation ; outillage dev après
@@ -345,8 +345,8 @@ embedding vector(1024)                      -- questions, ligne 39
 
 | Élément | Valeur |
 |---|---|
-| JDK | `JAVA_HOME=C:\Users\CNAS\.jdks\ms-17.0.20.1` (17.0.20.1) |
-| Maven | `mvnw.cmd` **inutilisable ici** : le chemin du projet contient `(2)`, ce qui déclenche l'erreur cmd `'}' was unexpected at this time`. Utiliser une distribution déjà présente : `C:\Users\CNAS\.m2\wrapper\dists\apache-maven-3.9.2-bin\3238cb54\apache-maven-3.9.2\bin\mvn.cmd` (celle que vise le wrapper), en mode `-o` (hors ligne). Sur CI (Linux, chemin sans parenthèses), `./mvnw` fonctionne. |
+| JDK | `JAVA_HOME=%USERPROFILE%\.jdks\ms-17.0.20.1` (17.0.20.1) |
+| Maven | `mvnw.cmd` **inutilisable ici** : le chemin du projet contient `(2)`, ce qui déclenche l'erreur cmd `'}' was unexpected at this time`. Utiliser une distribution déjà présente : `%USERPROFILE%\.m2\wrapper\dists\apache-maven-3.9.2-bin\3238cb54\apache-maven-3.9.2\bin\mvn.cmd` (celle que vise le wrapper), en mode `-o` (hors ligne). Sur CI (Linux, chemin sans parenthèses), `./mvnw` fonctionne. |
 | Réseau | `~/.m2/settings.xml` pointe le proxy `10.125.1.242:3128` — **injoignable** : aucun téléchargement Maven possible en local. D'où l'épinglage dans le `pom.xml` de surefire **3.5.6** et JUnit **6.0.3**, seules versions complètes du cache local. |
 | Tests back | base dédiée **`db_security_ci`** (créée le 18/10) : `SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/db_security_ci` + `POSTGRES_PASSWORD=postgres` + `mvn -o -B -ntp test`. **Ne jamais** lancer les tests contre `db_security` (base de développement). |
 | PostgreSQL | `C:\Program Files\PostgreSQL 18\bin\psql.exe`, superuser `postgres` / `postgres`. |

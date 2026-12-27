@@ -1,4 +1,4 @@
-# Baseline de performance — CNAS Portail Agent & Guichet
+# Baseline de performance — Portail Agent & Guichet
 
 > Étape 0/1 du programme (section 2 du brief). Ce document décrit l'état **avant**
 > optimisation et la méthode reproductible. Les gains sont consignés dans

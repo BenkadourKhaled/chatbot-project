@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS - Agent chatbot screen.
+   Agent chatbot screen.
 
    An authenticated agent asks one question at a time. The backend
    answers only from published Q/R and approved PDF chunks, returns
@@ -361,7 +361,7 @@ export function Chatbot() {
         : `${response.latencyMs} ms`;
 
     return (
-      <div key={turn.id} className="flex items-start gap-2.5 cnas-animate-slide-up">
+      <div key={turn.id} className="flex items-start gap-2.5 app-animate-slide-up">
         <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary-500 to-primary-700 text-white shadow-sm">
           <Bot size={16} />
         </div>
@@ -641,7 +641,7 @@ export function Chatbot() {
                   disabled={pending}
                   dir="auto"
                   placeholder={t('chatbot.placeholder')}
-                  className="max-h-36 min-h-[56px] w-full resize-none rounded-xl border border-neutral-300 bg-white px-3 py-2.5 pe-14 text-sm text-neutral-800 transition-all duration-fast placeholder:text-neutral-500 focus:border-primary-500 focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--cnas-primary-600)] focus:outline-none disabled:bg-neutral-100 disabled:text-neutral-400"
+                  className="max-h-36 min-h-[56px] w-full resize-none rounded-xl border border-neutral-300 bg-white px-3 py-2.5 pe-14 text-sm text-neutral-800 transition-all duration-fast placeholder:text-neutral-500 focus:border-primary-500 focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--app-primary-600)] focus:outline-none disabled:bg-neutral-100 disabled:text-neutral-400"
                 />
                 {draft.length > 900 && (
                   <span className="tnum pointer-events-none absolute bottom-2 end-3 text-[10px] text-neutral-400">
@@ -655,7 +655,7 @@ export function Chatbot() {
                 disabled={pending || draft.trim().length === 0}
                 title={t('chatbot.send')}
                 aria-label={t('chatbot.send')}
-                className="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary-600 to-primary-700 text-white shadow-sm transition-all hover:from-primary-700 hover:to-primary-800 active:from-primary-800 active:to-primary-900 focus:outline-none focus-visible:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--cnas-primary-600)] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary-600 to-primary-700 text-white shadow-sm transition-all hover:from-primary-700 hover:to-primary-800 active:from-primary-800 active:to-primary-900 focus:outline-none focus-visible:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--app-primary-600)] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {pending ? (
                   <Loader2 size={18} className="animate-spin" />

@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Lighthouse runner (mobile, Slow 4G, CPU 4×).
+   Lighthouse runner (mobile, Slow 4G, CPU 4×).
 
    Node-native wrapper around the Lighthouse CLI library. It builds nothing:
    it starts `vite preview` on a dedicated port, runs Lighthouse headless

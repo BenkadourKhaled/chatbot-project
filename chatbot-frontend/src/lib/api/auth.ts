@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Authentication API (Spring Security + JWT).
+   Authentication API (Spring Security + JWT).
    ============================================================ */
 
 import { apiFetch } from './client';

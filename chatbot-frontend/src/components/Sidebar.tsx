@@ -45,7 +45,7 @@ const iconMap: Record<string, ReactNode> = {
 };
 
 /* Collapsed desktop rail: persisted so a returning agent finds their layout. */
-const SIDEBAR_COLLAPSE_KEY = 'cnas-sidebar-collapsed';
+const SIDEBAR_COLLAPSE_KEY = 'app-sidebar-collapsed';
 
 function readCollapsed(): boolean {
   try {
@@ -106,7 +106,7 @@ export function Sidebar({ currentRoute, onNavigate, open, onClose }: SidebarProp
     <>
       {open && (
         <div
-          className="fixed inset-0 bg-[color-mix(in_srgb,var(--cnas-neutral-900)_30%,transparent)] z-20 lg:hidden cnas-animate-fade-in"
+          className="fixed inset-0 bg-[color-mix(in_srgb,var(--app-neutral-900)_30%,transparent)] z-20 lg:hidden app-animate-fade-in"
           onClick={onClose}
         />
       )}
@@ -180,7 +180,7 @@ export function Sidebar({ currentRoute, onNavigate, open, onClose }: SidebarProp
             className={[
               'w-full flex items-center rounded-lg text-sm font-medium text-neutral-500 outline-none',
               'transition-colors duration-fast focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1',
-              'hover:text-neutral-800 hover:bg-[color-mix(in_srgb,var(--cnas-neutral-100)_60%,transparent)]',
+              'hover:text-neutral-800 hover:bg-[color-mix(in_srgb,var(--app-neutral-100)_60%,transparent)]',
               collapsed ? 'justify-center py-2.5' : 'gap-2.5 px-3 py-2',
             ].join(' ')}
           >
@@ -221,7 +221,7 @@ export function Sidebar({ currentRoute, onNavigate, open, onClose }: SidebarProp
               onClick={logout}
               title={t('auth.logout')}
               aria-label={t('auth.logout')}
-              className="p-1.5 rounded-md text-neutral-400 hover:text-error-600 hover:bg-[color-mix(in_srgb,var(--cnas-error-50)_80%,transparent)] transition-colors duration-fast flex-shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-error-500 focus-visible:ring-offset-1"
+              className="p-1.5 rounded-md text-neutral-400 hover:text-error-600 hover:bg-[color-mix(in_srgb,var(--app-error-50)_80%,transparent)] transition-colors duration-fast flex-shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-error-500 focus-visible:ring-offset-1"
             >
               <LogOut size={16} />
             </button>
@@ -262,8 +262,8 @@ function NavItem({
         'focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1',
         collapsed && 'lg:justify-center lg:gap-0 lg:py-2.5',
         active
-          ? 'text-primary-800 bg-[color-mix(in_srgb,var(--cnas-primary-50)_65%,transparent)]'
-          : 'text-neutral-600 hover:text-neutral-900 hover:bg-[color-mix(in_srgb,var(--cnas-neutral-100)_60%,transparent)]',
+          ? 'text-primary-800 bg-[color-mix(in_srgb,var(--app-primary-50)_65%,transparent)]'
+          : 'text-neutral-600 hover:text-neutral-900 hover:bg-[color-mix(in_srgb,var(--app-neutral-100)_60%,transparent)]',
       ]
         .filter(Boolean)
         .join(' ')}

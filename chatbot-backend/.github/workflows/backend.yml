@@ -1,4 +1,4 @@
-# CNAS — contrôle d'intégration continue (back Spring Boot).
+# contrôle d'intégration continue (back Spring Boot).
 #
 # - Compilation et tests (`SecurityApplicationTests` charge le contexte complet :
 #   il lui faut donc une base PostgreSQL — service `postgres` ci-dessous).

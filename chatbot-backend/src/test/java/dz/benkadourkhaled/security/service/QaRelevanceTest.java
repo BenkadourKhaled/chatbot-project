@@ -15,20 +15,20 @@ class QaRelevanceTest {
 
     @Test
     void matchesParaphraseEvenWithoutSharedTrigrams() {
-        QaHit hit = hit("Au bout de combien de temps mes frais de soins sont-ils remboursés ?",
+        QaHit hit = hit("Quel est le délai de traitement de ma facture ?",
                 List.of(), 0.31);
 
         double coverage = relevance.coverage(hit,
-                "Quel est le délai de remboursement des frais de soins ?");
+                "Quel est le délai de traitement de ma facture mensuelle ?");
 
         assertEquals(0.75, coverage, 0.001);
         assertTrue(relevance.matches(hit,
-                "Quel est le délai de remboursement des frais de soins ?", 0.45, 0.50));
+                "Quel est le délai de traitement de ma facture mensuelle ?", 0.45, 0.50));
     }
 
     @Test
     void rejectsUnrelatedQuestionEvenWhenTrigramsAreNonZero() {
-        QaHit hit = hit("Quelle est la durée du congé de maternité et comment est-il indemnisé ?",
+        QaHit hit = hit("Quel est le délai de traitement d'une réclamation ?",
                 List.of(), 0.264);
 
         assertFalse(relevance.matches(hit, "Quelle est la recette du couscous ?", 0.45, 0.50));
@@ -37,24 +37,24 @@ class QaRelevanceTest {
 
     @Test
     void matchesArabicQuestionExactly() {
-        QaHit hit = hit("كيف أجدد بطاقة الشفاء المفقودة أو التالفة؟", List.of(), 0.0);
+        QaHit hit = hit("كيف أعيد تعيين كلمة المرور المنسية؟", List.of(), 0.0);
 
         assertEquals(1.0, relevance.coverage(hit,
-                "كيف أجدد بطاقة الشفاء المفقودة أو التالفة؟"), 0.001);
+                "كيف أعيد تعيين كلمة المرور المنسية؟"), 0.001);
     }
 
     @Test
     void matchesSpellingAndPluralVariants() {
-        QaHit hit = hit("Les analyses médicales sont-elles prises en charge ?", List.of(), 0.0);
+        QaHit hit = hit("Les factures mensuelles sont-elles envoyées par courrier ?", List.of(), 0.0);
 
-        assertTrue(relevance.matches(hit, "analyse medicale prise en charge", 0.45, 0.50));
+        assertTrue(relevance.matches(hit, "facture mensuelle envoyee par courrier", 0.45, 0.50));
     }
 
     @Test
     void trigramFallbackCoversNearVerbatimQuestion() {
-        QaHit hit = hit("Comment renouveler ma carte Chifa ?", List.of(), 0.70);
+        QaHit hit = hit("Comment renouveler mon abonnement annuel ?", List.of(), 0.70);
 
-        assertTrue(relevance.matches(hit, "Obtenir un duplicata", 0.45, 0.50));
+        assertTrue(relevance.matches(hit, "Obtenir un duplicata de facture", 0.45, 0.50));
     }
 
     private static QaHit hit(String question, List<String> variants, double score) {

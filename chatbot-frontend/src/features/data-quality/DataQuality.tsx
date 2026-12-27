@@ -168,7 +168,7 @@ export function DataQuality() {
       <div className="bg-white border border-neutral-200 rounded-lg overflow-hidden">
         {loading ? (
           <div className="p-4 space-y-2">
-            {[1, 2, 3].map((i) => <div key={i} className="h-12 rounded cnas-skeleton" />)}
+            {[1, 2, 3].map((i) => <div key={i} className="h-12 rounded app-skeleton" />)}
           </div>
         ) : items.length === 0 ? (
           <EmptyState
@@ -217,7 +217,7 @@ export function DataQuality() {
                 );
               })}
             </div>
-            <div className="border-t border-neutral-100 bg-[color-mix(in_srgb,var(--cnas-neutral-50)_50%,transparent)]">
+            <div className="border-t border-neutral-100 bg-[color-mix(in_srgb,var(--app-neutral-50)_50%,transparent)]">
               <Pager page={currentPage} total={total} pageSize={PAGE_SIZE} onChange={setCurrentPage} />
             </div>
           </>

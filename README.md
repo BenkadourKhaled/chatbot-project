@@ -1,4 +1,4 @@
-# CNAS — Portail Agent & Guichet
+# Portail Agent & Guichet
 
 **Solution de gestion des questions usagers, des réponses officielles et de l'assistance documentaire sourcée.**
 
@@ -41,7 +41,7 @@
 
 ## 1. Présentation
 
-Le **Portail Agent & Guichet CNAS** centralise le traitement des questions posées par les usagers au guichet. Il fournit aux agents une base de réponses officielles validées et un assistant documentaire capable de citer ses sources, ou de refuser de répondre lorsqu'aucune source officielle ne permet de le faire.
+Le **Portail Agent & Guichet** centralise le traitement des questions posées par les usagers au guichet. Il fournit aux agents une base de réponses officielles validées et un assistant documentaire capable de citer ses sources, ou de refuser de répondre lorsqu'aucune source officielle ne permet de le faire.
 
 ### Objectifs
 
@@ -74,13 +74,13 @@ Le **Portail Agent & Guichet CNAS** centralise le traitement des questions posé
 
 ![Accueil agent](chatbot-frontend/docs/screenshots/agent-00-home.png)
 
-### Assistant CNAS — réponse sourcée
+### Assistant Q/R — réponse sourcée
 
-![Assistant CNAS, réponse sourcée](chatbot-frontend/docs/screenshots/agent-chatbot-answer.png)
+![Assistant Q/R, réponse sourcée](chatbot-frontend/docs/screenshots/agent-chatbot-answer.png)
 
-### Assistant CNAS — refus sans source officielle
+### Assistant Q/R — refus sans source officielle
 
-![Assistant CNAS, refus sans source](chatbot-frontend/docs/screenshots/agent-chatbot-no-answer.png)
+![Assistant Q/R, refus sans source](chatbot-frontend/docs/screenshots/agent-chatbot-no-answer.png)
 
 ### Réponses officielles
 
@@ -128,7 +128,7 @@ Le **Portail Agent & Guichet CNAS** centralise le traitement des questions posé
 - Cycle de vie brouillon / publié.
 - Signalement d'une réponse par les agents.
 
-### 3.4 Assistant CNAS
+### 3.4 Assistant Q/R
 
 - Interface de dialogue intégrée au portail.
 - Réponses fondées **uniquement** sur des sources officielles :
@@ -193,7 +193,7 @@ Le **Portail Agent & Guichet CNAS** centralise le traitement des questions posé
 
 | Rôle | Périmètre fonctionnel |
 |---|---|
-| **Agent** | Saisie rapide, assistant CNAS, réponses officielles, mes saisies, raccourcis. |
+| **Agent** | Saisie rapide, assistant Q/R, réponses officielles, mes saisies, raccourcis. |
 | **Superviseur** | Périmètre agent, plus classement, pipeline, tableau de bord et qualité des données. |
 | **Administrateur** | Périmètre complet, plus import, administration, utilisateurs, catégories, documents PDF et paramètres. |
 
@@ -211,7 +211,7 @@ Les permissions sont appliquées à deux niveaux :
 ### 5.1 Vue d'ensemble
 
 <p align="center">
-  <img src="architecture_portail_agent_guichet_cnas.svg" alt="Architecture du Portail Agent &amp; Guichet CNAS — front-end React, API Spring Boot, PostgreSQL/pgvector, Ollama" width="680">
+  <img src="architecture_portail_agent_guichet.svg" alt="Architecture du Portail Agent &amp; Guichet — front-end React, API Spring Boot, PostgreSQL/pgvector, Ollama" width="680">
 </p>
 
 Synthèse : le front-end React (FR/AR) communique en **REST + JWT** avec l'API Spring Boot (port `8086`), sécurisée par Spring Security. L'API s'appuie sur **PostgreSQL + pgvector** (données métier, vecteurs, plein texte), sur **Ollama** pour les embeddings `bge-m3` et, de manière optionnelle, sur un **LLM** pour la reformulation.
@@ -304,7 +304,7 @@ PostgreSQL est le socle de persistance unique de la solution. Il stocke les comp
 | `users` | Comptes utilisateurs | Identité, activation, rôle. |
 | `roles`, `privileges` | Autorisations | Contrôle d'accès par rôle et privilège. |
 | `refresh_tokens` | Sessions longues | Renouvellement des jetons. |
-| `questions` | Questions usagers | Statut, catégorie, propriétaire, formulations FR/AR/darija. |
+| `questions` | Questions usagers | Statut, catégorie, propriétaire, formulations FR/AR et variante complémentaire. |
 | `qa_pairs` | Réponses officielles | Statut de publication, contenu FR/AR, références. |
 | `categories` | Référentiel métier | Classement des questions et réponses. |
 | `notifications` | Flux utilisateur | Type, référence, état de lecture. |
@@ -370,7 +370,7 @@ Les migrations sont versionnées dans `chatbot-backend/src/main/resources/db/mig
 
 Le **RAG** combine la recherche d'informations dans une base de connaissances fiable avec la composition d'une réponse fondée sur les passages retrouvés. Dans ce projet, il poursuit quatre objectifs :
 
-1. **Fiabilité** : répondre à partir de sources officielles CNAS.
+1. **Fiabilité** : répondre à partir de sources officielles.
 2. **Traçabilité** : citer le document et la page, ou la Q/R source.
 3. **Mise à jour** : intégrer de nouveaux documents sans réentraîner de modèle.
 4. **Refus maîtrisé** : ne jamais inventer une réponse en l'absence de source.
@@ -379,7 +379,7 @@ Le **RAG** combine la recherche d'informations dans une base de connaissances fi
 
 ```mermaid
 flowchart LR
-    classDef task fill:#eff6ff,stroke:#2563eb,stroke-width:1px
+    classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
     classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
     classDef done fill:#ecfdf5,stroke:#16a34a,stroke-width:1.5px
 
@@ -500,7 +500,7 @@ Les diagrammes ci-dessous décrivent les processus métier essentiels au format 
 flowchart LR
     classDef startEvent fill:#ffffff,stroke:#1f2937,stroke-width:2px
     classDef endEvent fill:#ecfdf5,stroke:#16a34a,stroke-width:2px
-    classDef task fill:#eff6ff,stroke:#2563eb,stroke-width:1px
+    classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
     classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
 
     subgraph AGENT["Agent / Guichet"]
@@ -541,7 +541,7 @@ flowchart LR
 flowchart LR
     classDef startEvent fill:#ffffff,stroke:#1f2937,stroke-width:2px
     classDef endEvent fill:#ecfdf5,stroke:#16a34a,stroke-width:2px
-    classDef task fill:#eff6ff,stroke:#2563eb,stroke-width:1px
+    classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
     classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
 
     subgraph ADMIN["Administrateur"]
@@ -579,7 +579,7 @@ flowchart LR
 flowchart LR
     classDef startEvent fill:#ffffff,stroke:#1f2937,stroke-width:2px
     classDef endEvent fill:#ecfdf5,stroke:#16a34a,stroke-width:2px
-    classDef task fill:#eff6ff,stroke:#2563eb,stroke-width:1px
+    classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
     classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
     classDef refusal fill:#fef2f2,stroke:#dc2626,stroke-width:1.5px
 
@@ -786,9 +786,9 @@ Application : `http://localhost:5173`
 
 | Rôle | Adresse e-mail | Mot de passe |
 |---|---|---|
-| Agent | `agent@cnas.dz` | `agent123` |
-| Superviseur | `superviseur@cnas.dz` | `super123` |
-| Administrateur | `admin@cnas.dz` | `admin123` |
+| Agent | `agent@demo.example` | `agent123` |
+| Superviseur | `superviseur@demo.example` | `super123` |
+| Administrateur | `admin@demo.example` | `admin123` |
 
 > Ces comptes sont destinés exclusivement aux environnements de développement et de démonstration.
 
@@ -877,7 +877,7 @@ La suite couvre notamment la sécurité, la détection de langue, la pertinence 
 
 ### Limites connues
 
-- Le corpus documentaire réel CNAS doit être intégré et calibré (qualité OCR, seuils de pertinence).
+- Le corpus documentaire métier réel doit être intégré et calibré (qualité OCR, seuils de pertinence).
 - Les réponses officielles en arabe doivent être complétées et validées.
 - La politique de données personnelles et la liste blanche doivent être formalisées avec les métiers.
 - Le schéma est actuellement maintenu par Hibernate (`ddl-auto: update`) ; une validation stricte des migrations est prévue.
@@ -895,7 +895,7 @@ La suite couvre notamment la sécurité, la détection de langue, la pertinence 
 
 <div align="center">
 
-**CNAS — Portail Agent & Guichet**
+**Portail Agent & Guichet**
 
 Documentation de référence du monorepo.
 

@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Query-string helper for the paged endpoints.
+   Query-string helper for the paged endpoints.
 
    Small and dependency-free: skips undefined/null/empty values so a caller can
    pass a whole options object without string-joining conditionals, and encodes

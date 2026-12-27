@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS - Chatbot API (`/api/v1/chat`).
+   Chatbot API (`/api/v1/chat`).
 
    One request per question: the backend composes the answer from
    published Q/R and approved PDF chunks, and returns its citations

@@ -1,4 +1,4 @@
-# Centre de notifications — CNAS Portail Agent & Guichet
+# Centre de notifications — Portail Agent & Guichet
 
 Cloche dans l'en-tête + panneau déroulant : l'utilisateur voit ce qui a bougé
 sur **ses** saisies et sur la qualité des données, sans quitter son écran.
@@ -17,7 +17,7 @@ sur **ses** saisies et sur la qualité des données, sans quitter son écran.
 | `QA_PUBLISHED` | un Q/R passe à `published` (`QaServiceImpl.create/update`) | **propriétaire(s)** des questions sources (`source_question_ids`) | `#official-answers?id=<qa>` |
 | `STATUS_CHANGED` | le statut d'une question change (`QuestionServiceImpl.patch`) | **propriétaire** de la question | `#my-entries` |
 | `NEW_QUESTION` | une question est créée (`QuestionServiceImpl.create`) | **superviseurs + administrateurs** | `#pipeline` |
-| `DATA_QUALITY` | question créée sans catégorie, ou sans formulation AR/darija ; ou volume ≥ 5 avec statut `NEW` | **superviseurs + administrateurs** | `#data-quality` |
+| `DATA_QUALITY` | question créée sans catégorie, ou sans formulation AR ou variante complémentaire ; ou volume ≥ 5 avec statut `NEW` | **superviseurs + administrateurs** | `#data-quality` |
 
 Règles complémentaires :
 
@@ -45,7 +45,7 @@ Règles complémentaires :
   "type": "DATA_QUALITY",          // STATUS_CHANGED | QA_PUBLISHED | NEW_QUESTION | DATA_QUALITY
   "ref_type": "question",          // question | qa
   "ref_id": "uuid",                // cible du lien profond
-  "label": "Renouvellement carte Chifa",  // instantané du libellé métier
+  "label": "Renouvellement d'abonnement",  // instantané du libellé métier
   "status": "NEW",                 // statut résultant (STATUS_CHANGED / NEW_QUESTION)
   "issue": "no-category",          // code d'anomalie (DATA_QUALITY)
   "created_at": "2026-10-15T09:12:00Z",
@@ -126,7 +126,7 @@ de **90 jours** — un flux d'activité, pas une archive.
 Aucune donnée personnelle ne transite ni n'est stockée : le contenu est un
 **libellé métier** (texte de la question collectée, déjà filtré par la DLP à la
 saisie), un code de statut, un code d'anomalie et des identifiants opaques. Ni
-nom d'agent, ni numéro d'assuré, ni situation médicale. Les sondes vérifient que
+nom d'agent, ni numéro de compte, ni information personnelle. Les sondes vérifient que
 la réponse n'expose que les clés attendues.
 
 ## 6. Vérifier
@@ -136,9 +136,9 @@ Comptes de test (base `db_security`), voir
 
 | Compte | Mot de passe | Rôle | Voit |
 |---|---|---|---|
-| `agent@cnas.dz` | `agent123` | agent | `STATUS_CHANGED`, `QA_PUBLISHED` |
-| `superviseur@cnas.dz` | `super123` | superviseur | `NEW_QUESTION`, `DATA_QUALITY` |
-| `admin@cnas.dz` | `admin123` | admin | `NEW_QUESTION`, `DATA_QUALITY` |
+| `agent@demo.example` | `agent123` | agent | `STATUS_CHANGED`, `QA_PUBLISHED` |
+| `superviseur@demo.example` | `super123` | superviseur | `NEW_QUESTION`, `DATA_QUALITY` |
+| `admin@demo.example` | `admin123` | admin | `NEW_QUESTION`, `DATA_QUALITY` |
 
 > **Transport** : le back authentifie **d'abord par le cookie `jwt`**, le
 > `Authorization: Bearer` n'étant qu'un repli (`JwtAuthenticationFilter`).

@@ -12,7 +12,7 @@ interface I18nContextValue {
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
-const LANG_KEY = 'cnas-lang';
+const LANG_KEY = 'app-lang';
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const { config } = useConfig();

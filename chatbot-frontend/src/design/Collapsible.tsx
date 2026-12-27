@@ -23,7 +23,7 @@ export function Collapsible({ title, children, defaultOpen = false, icon, badge 
         {badge}
       </button>
       {open && (
-        <div className="px-4 pb-4 pt-1 border-t border-neutral-100 cnas-animate-slide-up">
+        <div className="px-4 pb-4 pt-1 border-t border-neutral-100 app-animate-slide-up">
           {children}
         </div>
       )}

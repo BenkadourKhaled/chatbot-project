@@ -47,19 +47,19 @@ public class DataInitializer implements CommandLineRunner {
         Role supervisorRole = upsertRole("SUPERVISOR", new LinkedHashSet<>(Arrays.asList(read, write, update)));
         Role adminRole = upsertRole("ADMIN", new LinkedHashSet<>(Arrays.asList(read, write, update, delete)));
 
-        seedUser("Amine", "Khelifi", "agent@cnas.dz", "agent123", userRole);
-        seedUser("Yasmine", "Boudali", "superviseur@cnas.dz", "super123", supervisorRole);
-        seedUser("Karim", "Meziane", "admin@cnas.dz", "admin123", adminRole);
+        seedUser("Amine", "Khelifi", "agent@demo.example", "agent123", userRole);
+        seedUser("Yasmine", "Boudali", "superviseur@demo.example", "super123", supervisorRole);
+        seedUser("Karim", "Meziane", "admin@demo.example", "admin123", adminRole);
 
-        seedCategory("carte-chifa", "Carte Chifa", "بطاقة الشفاء", "primary", "CreditCard", 0);
-        seedCategory("affiliation", "Affiliation", "الانتساب", "secondary", "UserPlus", 1);
-        seedCategory("remboursement", "Remboursements", "التعويضات", "accent", "Receipt", 2);
-        seedCategory("maternite", "Maternité", "الأمومة", "success", "Baby", 3);
-        seedCategory("indemnites", "Indemnités journalières", "التعويضات اليومية", "warning", "CalendarDays", 4);
-        seedCategory("at-mp", "AT/MP", "حوادث العمل/الأمراض المهنية", "error", "AlertTriangle", 5);
-        seedCategory("employeurs", "Employeurs", "أرباب العمل", "secondary", "Building2", 6);
-        seedCategory("services-en-ligne", "Services en ligne", "الخدمات عبر الإنترنت", "primary", "Globe", 7);
-        seedCategory("reclamations", "Réclamations et recours", "التظلمات والطعون", "accent", "Scale", 8);
+        seedCategory("comptes", "Comptes & accès", "الحسابات والوصول", "primary", "UserPlus", 0);
+        seedCategory("facturation", "Facturation", "الفوترة", "secondary", "Receipt", 1);
+        seedCategory("paiements", "Paiements", "المدفوعات", "accent", "HandCoins", 2);
+        seedCategory("commandes", "Commandes", "الطلبات", "success", "ClipboardList", 3);
+        seedCategory("contrats", "Contrats & abonnements", "العقود والاشتراكات", "primary", "FileText", 4);
+        seedCategory("support", "Support technique", "الدعم الفني", "error", "Wrench", 5);
+        seedCategory("services-en-ligne", "Services en ligne", "الخدمات عبر الإنترنت", "primary", "MonitorSmartphone", 6);
+        seedCategory("rendez-vous", "Rendez-vous", "المواعيد", "success", "CalendarDays", 7);
+        seedCategory("reclamations", "Réclamations", "الشكاوى والتظلمات", "accent", "Scale", 8);
         seedCategory("infos-generales", "Informations générales", "معلومات عامة", "neutral", "Info", 9);
     }
 

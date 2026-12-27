@@ -30,12 +30,12 @@ export function Drawer({ open, onClose, title, children, side = 'right', width =
   return (
     <div className="fixed inset-0 z-50 flex" role="dialog" aria-modal="true">
       <div
-        className="absolute inset-0 bg-[color-mix(in_srgb,var(--cnas-neutral-900)_30%,transparent)] cnas-animate-fade-in"
+        className="absolute inset-0 bg-[color-mix(in_srgb,var(--app-neutral-900)_30%,transparent)] app-animate-fade-in"
         onClick={onClose}
       />
       <div
         className={[
-          'relative bg-white shadow-lg flex flex-col h-full cnas-animate-slide-up',
+          'relative bg-white shadow-lg flex flex-col h-full app-animate-slide-up',
           side === 'right' ? 'ml-auto' : 'mr-auto',
         ].join(' ')}
         style={{ width, maxWidth: '100vw' }}

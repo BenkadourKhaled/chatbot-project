@@ -11,7 +11,7 @@ export function Chip({ label, active, onClick, count, icon }: ChipProps) {
     <button
       onClick={onClick}
       className={[
-        'inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-full border transition-all duration-fast cnas-transition',
+        'inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-full border transition-all duration-fast app-transition',
         active
           ? 'bg-primary-600 text-white border-primary-600'
           : 'bg-white text-neutral-600 border-neutral-300 hover:border-neutral-400 hover:bg-neutral-50',

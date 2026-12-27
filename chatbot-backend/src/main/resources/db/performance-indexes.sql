@@ -1,5 +1,5 @@
 -- ============================================================
--- CNAS — Index de performance.
+-- Index de performance.
 --
 -- Les tables creees par Hibernate (ddl-auto: update) n'ont que la cle
 -- primaire. Or toutes les listes trient/filtrent sur ces colonnes :

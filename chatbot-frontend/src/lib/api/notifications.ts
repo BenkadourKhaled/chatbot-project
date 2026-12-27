@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — In-app notifications API (header bell + centre).
+   In-app notifications API (header bell + centre).
 
    The backend keeps one row per recipient and never sends personal
    data: only a business label, a status code, an issue code and the

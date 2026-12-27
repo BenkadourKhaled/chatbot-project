@@ -11,13 +11,13 @@ class LanguageDetectorTest {
     @Test
     void detectsFrenchQuestion() {
         assertEquals(LanguageDetector.FR,
-                detector.detect("Quel est le délai de remboursement des frais de soins ?"));
+                detector.detect("Quel est le délai de traitement d'une réclamation ?"));
     }
 
     @Test
     void detectsArabicQuestion() {
         assertEquals(LanguageDetector.AR,
-                detector.detect("كم من الوقت يستغرق تعويض مصاريف العلاج؟"));
+                detector.detect("كم من الوقت يستغرق تأكيد الدفع؟"));
     }
 
     @Test
@@ -28,8 +28,8 @@ class LanguageDetectorTest {
 
     @Test
     void autoAndMissingLanguageFallBackToDetection() {
-        assertEquals(LanguageDetector.AR, detector.resolve("auto", "كيف أجدد بطاقة الشفاء ؟"));
-        assertEquals(LanguageDetector.FR, detector.resolve(null, "Comment renouveler ma carte Chifa ?"));
+        assertEquals(LanguageDetector.AR, detector.resolve("auto", "كيف أعيد تعيين كلمة المرور ؟"));
+        assertEquals(LanguageDetector.FR, detector.resolve(null, "Comment suivre l'état de ma commande ?"));
     }
 
     @Test

@@ -237,7 +237,7 @@ export function NotificationBell({ onNavigate }: NotificationBellProps) {
             tabIndex={-1}
             role="region"
             aria-label={t('notifications.title')}
-            className="absolute end-0 mt-2 w-[22rem] max-w-[calc(100vw-2rem)] bg-white border border-neutral-200 rounded-lg shadow-lg z-20 cnas-animate-slide-up focus:outline-none"
+            className="absolute end-0 mt-2 w-[22rem] max-w-[calc(100vw-2rem)] bg-white border border-neutral-200 rounded-lg shadow-lg z-20 app-animate-slide-up focus:outline-none"
           >
             <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-neutral-100">
               <p className="text-sm font-semibold text-neutral-800">{t('notifications.title')}</p>
@@ -264,8 +264,8 @@ export function NotificationBell({ onNavigate }: NotificationBellProps) {
 
             {loading && items.length === 0 ? (
               <div className="p-3 space-y-2" aria-hidden="true">
-                <div className="h-14 rounded-md cnas-skeleton" />
-                <div className="h-14 rounded-md cnas-skeleton" />
+                <div className="h-14 rounded-md app-skeleton" />
+                <div className="h-14 rounded-md app-skeleton" />
               </div>
             ) : failed && items.length === 0 ? (
               <p className="px-3 py-6 text-sm text-neutral-500 text-center">{t('notifications.error')}</p>
@@ -286,7 +286,7 @@ export function NotificationBell({ onNavigate }: NotificationBellProps) {
                         onClick={() => handleOpen(notification)}
                         className={[
                           'w-full text-start px-3 py-2.5 flex items-start gap-2.5 transition-colors',
-                          notification.read ? 'hover:bg-neutral-50' : 'bg-[color-mix(in_srgb,var(--cnas-primary-50)_40%,transparent)] hover:bg-primary-50',
+                          notification.read ? 'hover:bg-neutral-50' : 'bg-[color-mix(in_srgb,var(--app-primary-50)_40%,transparent)] hover:bg-primary-50',
                         ].join(' ')}
                       >
                         <span className="flex-shrink-0 mt-0.5 text-neutral-400">

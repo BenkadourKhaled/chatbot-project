@@ -59,8 +59,8 @@ export function CommandPalette({ open, onClose, onNavigate, routes, onSearch }: 
 
   return (
     <div className="fixed inset-0 z-[70] flex items-start justify-center pt-[15vh] px-4">
-      <div className="absolute inset-0 bg-[color-mix(in_srgb,var(--cnas-neutral-900)_30%,transparent)] cnas-animate-fade-in" onClick={onClose} />
-      <div className="relative bg-white rounded-lg shadow-lg w-full max-w-lg overflow-hidden cnas-animate-slide-up">
+      <div className="absolute inset-0 bg-[color-mix(in_srgb,var(--app-neutral-900)_30%,transparent)] app-animate-fade-in" onClick={onClose} />
+      <div className="relative bg-white rounded-lg shadow-lg w-full max-w-lg overflow-hidden app-animate-slide-up">
         <div className="flex items-center gap-2 px-4 border-b border-neutral-200">
           <Search size={18} className="text-neutral-400" />
           <input

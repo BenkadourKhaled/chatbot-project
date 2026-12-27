@@ -1,5 +1,5 @@
 /* ============================================================
-   CNAS — Subset the self-hosted webfonts to the characters the
+   Subset the self-hosted webfonts to the characters the
    portal actually renders, plus safety padding.
 
    Node-native (harfbuzzjs WASM through `subset-font` — a dev

@@ -29,8 +29,8 @@ class AuthenticatedUserCacheTest {
             loads.incrementAndGet();
             return fake(s);
         };
-        UserDetails first = cache.get("a@cnas.dz", loader);
-        UserDetails second = cache.get("a@cnas.dz", loader);
+        UserDetails first = cache.get("a@demo.example", loader);
+        UserDetails second = cache.get("a@demo.example", loader);
         assertSame(first, second);
         assertEquals(1, loads.get(), "a burst of requests must load the user once");
     }
@@ -39,24 +39,24 @@ class AuthenticatedUserCacheTest {
     void ttlExpiryReloads() {
         AtomicInteger loads = new AtomicInteger();
         Function<String, UserDetails> loader = s -> fake(s + "#" + loads.incrementAndGet());
-        UserDetails fresh = cache.get("a@cnas.dz", loader);
+        UserDetails fresh = cache.get("a@demo.example", loader);
         now.addAndGet(101L); // past the 100 ms TTL
-        UserDetails reloaded = cache.get("a@cnas.dz", loader);
+        UserDetails reloaded = cache.get("a@demo.example", loader);
         assertEquals(2, loads.get());
         assertNotSame(fresh, reloaded);
-        assertSame(reloaded, cache.get("a@cnas.dz", loader)); // fresh again for the next window
+        assertSame(reloaded, cache.get("a@demo.example", loader)); // fresh again for the next window
     }
 
     @Test
     void evictForcesImmediateReload() {
         AtomicInteger loads = new AtomicInteger();
         Function<String, UserDetails> loader = s -> fake(s + "#" + loads.incrementAndGet());
-        UserDetails first = cache.get("a@cnas.dz", loader);
-        cache.evict("a@cnas.dz");
-        UserDetails second = cache.get("a@cnas.dz", loader);
+        UserDetails first = cache.get("a@demo.example", loader);
+        cache.evict("a@demo.example");
+        UserDetails second = cache.get("a@demo.example", loader);
         assertEquals(2, loads.get());
         assertNotSame(first, second);
-        assertEquals("a@cnas.dz#2", second.getUsername(), "a write evicts, the next request reloads fresh");
+        assertEquals("a@demo.example#2", second.getUsername(), "a write evicts, the next request reloads fresh");
     }
 
     @Test
@@ -68,8 +68,8 @@ class AuthenticatedUserCacheTest {
             }
             return fake(s);
         };
-        assertThrows(IllegalStateException.class, () -> cache.get("a@cnas.dz", flaky));
-        assertEquals("a@cnas.dz", cache.get("a@cnas.dz", flaky).getUsername(),
+        assertThrows(IllegalStateException.class, () -> cache.get("a@demo.example", flaky));
+        assertEquals("a@demo.example", cache.get("a@demo.example", flaky).getUsername(),
                 "the next request retries after a failed load");
         assertEquals(2, loads.get());
     }

@@ -195,7 +195,7 @@ export function Header({ onNavigate, currentRoute, routes, onToggleSidebar, side
           {userMenuOpen && (
             <>
               <div className="fixed inset-0 z-10" onClick={() => setUserMenuOpen(false)} />
-              <div className="absolute end-0 mt-2 w-64 bg-white border border-neutral-200 rounded-lg shadow-lg py-1 z-20 cnas-animate-slide-up">
+              <div className="absolute end-0 mt-2 w-64 bg-white border border-neutral-200 rounded-lg shadow-lg py-1 z-20 app-animate-slide-up">
                 <div className="px-3 py-2.5 flex items-start gap-2.5">
                   <div
                     className={[

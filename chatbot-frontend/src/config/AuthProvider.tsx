@@ -48,7 +48,7 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-const STORAGE_KEY = 'cnas-auth-user';
+const STORAGE_KEY = 'app-auth-user';
 
 function readStoredUser(users: TestUser[]): TestUser | null {
   try {

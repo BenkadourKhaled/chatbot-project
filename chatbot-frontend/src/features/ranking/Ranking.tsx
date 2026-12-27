@@ -496,7 +496,7 @@ export function Ranking({ editQaId, initialSearch }: { editQaId?: string; initia
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t('ranking.search')}
-              className="w-full border border-neutral-300 rounded-md text-sm ps-9 pe-3 py-2 focus:border-primary-500 focus:outline-none focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--cnas-primary-600)]"
+              className="w-full border border-neutral-300 rounded-md text-sm ps-9 pe-3 py-2 focus:border-primary-500 focus:outline-none focus:shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--app-primary-600)]"
             />
           </div>
           <select
@@ -529,7 +529,7 @@ export function Ranking({ editQaId, initialSearch }: { editQaId?: string; initia
 
       {/* Batch actions */}
       {selected.size > 0 && (
-        <div className="flex items-center gap-3 px-4 py-2.5 bg-primary-50 border border-primary-200 rounded-lg cnas-animate-slide-up">
+        <div className="flex items-center gap-3 px-4 py-2.5 bg-primary-50 border border-primary-200 rounded-lg app-animate-slide-up">
           <span className="text-sm font-medium text-primary-700">
             {t('ranking.selection', { count: selected.size })}
           </span>
@@ -564,7 +564,7 @@ export function Ranking({ editQaId, initialSearch }: { editQaId?: string; initia
       <div className="bg-white border border-neutral-200 rounded-lg overflow-hidden">
         {loading ? (
           <div className="p-4 space-y-2">
-            {[1, 2, 3, 4, 5].map((i) => <div key={i} className="h-12 rounded cnas-skeleton" />)}
+            {[1, 2, 3, 4, 5].map((i) => <div key={i} className="h-12 rounded app-skeleton" />)}
           </div>
         ) : rows.length === 0 ? (
           <EmptyState title={t('common.no-results')} />
@@ -617,7 +617,7 @@ export function Ranking({ editQaId, initialSearch }: { editQaId?: string; initia
                   return (
                     <tr
                       key={q.id}
-                      className={`border-b border-neutral-100 hover:bg-neutral-50 transition-colors ${isSelected ? 'bg-[color-mix(in_srgb,var(--cnas-primary-50)_50%,transparent)]' : ''}`}
+                      className={`border-b border-neutral-100 hover:bg-neutral-50 transition-colors ${isSelected ? 'bg-[color-mix(in_srgb,var(--app-primary-50)_50%,transparent)]' : ''}`}
                     >
                       <td className="px-3 py-2.5">
                         <button onClick={() => toggleSelect(q.id)} className="text-neutral-400 hover:text-neutral-600">

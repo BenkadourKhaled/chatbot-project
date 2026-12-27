@@ -204,7 +204,7 @@ export function MyEntries() {
 
       {/* Undo countdown banner */}
       {undoEntry && (
-        <div className="flex items-center gap-3 px-4 py-3 bg-accent-50 border border-accent-300 rounded-lg cnas-animate-slide-up">
+        <div className="flex items-center gap-3 px-4 py-3 bg-accent-50 border border-accent-300 rounded-lg app-animate-slide-up">
           <Timer size={20} className="text-accent-600 flex-shrink-0" />
           <p className="flex-1 text-sm text-accent-800">
             {t('my-entries.undo-timer', { seconds: undoCountdown })}
@@ -244,7 +244,7 @@ export function MyEntries() {
         {loading && (
           <div className="p-4 space-y-2">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-12 rounded cnas-skeleton" />
+              <div key={i} className="h-12 rounded app-skeleton" />
             ))}
           </div>
         )}

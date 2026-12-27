@@ -1,5 +1,5 @@
 -- ============================================================
--- CNAS — Notification demo: attribue les questions existantes.
+-- Notification demo : attribue les questions existantes.
 --
 -- La propriété (« user_id ») est renseignée automatiquement pour
 -- toute question créée depuis l'interface. Les lignes insérées par
@@ -17,7 +17,7 @@ BEGIN;
 UPDATE questions q
 SET user_id = u.id
 FROM _user u
-WHERE u.email = 'agent@cnas.dz'
+WHERE u.email = 'agent@demo.example'
   AND q.user_id IS NULL;
 
 COMMIT;

@@ -35,12 +35,12 @@ export function Dialog({ open, onClose, title, children, footer, size = 'md' }: 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
       <div
-        className="absolute inset-0 bg-[color-mix(in_srgb,var(--cnas-neutral-900)_30%,transparent)] cnas-animate-fade-in"
+        className="absolute inset-0 bg-[color-mix(in_srgb,var(--app-neutral-900)_30%,transparent)] app-animate-fade-in"
         onClick={onClose}
       />
       <div
         className={[
-          'relative bg-white rounded-lg shadow-lg w-full flex flex-col max-h-[90vh] cnas-animate-slide-up',
+          'relative bg-white rounded-lg shadow-lg w-full flex flex-col max-h-[90vh] app-animate-slide-up',
           sizeClasses[size],
         ].join(' ')}
       >
