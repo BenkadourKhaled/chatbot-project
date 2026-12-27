@@ -1,15 +1,56 @@
 # Portail Agent & Guichet
 
-**Solution de gestion des questions usagers, des réponses officielles et de l'assistance documentaire sourcée.**
+### Assistant Q/R souverain et anti-hallucination pour agents et guichets
 
-`React · TypeScript · Spring Boot · PostgreSQL · pgvector · RAG · Français / Arabe`
+**Réponses uniquement sourcées** sur les Q/R officielles publiées et les documents PDF approuvés — citations, refus explicite hors source, streaming, bilingue FR/AR, sécurité et gouvernance documentaire.
+
+![Tests](https://img.shields.io/badge/tests-44%20passing-brightgreen?style=flat-square&logo=checkmarx&logoColor=white)
+![Frontend](https://img.shields.io/badge/frontend-React%2018%20%2B%20TypeScript-0F766E?style=flat-square&logo=react&logoColor=white)
+![Backend](https://img.shields.io/badge/backend-Spring%20Boot%204-4338CA?style=flat-square&logo=springboot&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-336791?style=flat-square&logo=postgresql&logoColor=white)
+![Langues](https://img.shields.io/badge/FR%20%2F%20AR-RTL-0F766E?style=flat-square)
+![Licence](https://img.shields.io/badge/licence-All%20Rights%20Reserved-red?style=flat-square)
+
+<p align="center">
+  <img src="chatbot-frontend/docs/screenshots/demo-chatbot.gif" alt="Démonstration — assistant Q/R sourcé en streaming, refus hors source, administration du chatbot" width="900">
+</p>
+
+<p align="center"><em>Démo réelle (Playwright) : connexion, saisie rapide, réponse sourcée en streaming, refus hors source, configuration du chatbot et documents PDF.</em></p>
 
 | | |
 |---|---|
 | **Version** | 1.0 |
-| **Statut** | Documentation de référence |
-| **Périmètre** | Front-end, back-end, base de données, RAG et processus métier |
+| **Statut** | Projet démontrable · documentation de référence |
+| **Rôles** | Agent · Superviseur · Administrateur |
+| **Périmètre** | Front-end, back-end, base de données, RAG, sécurité et processus métier |
 | **Dernière mise à jour** | Décembre 2026 |
+
+---
+
+## Pourquoi ce projet
+
+Les assistants IA classiques inventent, ne tracent pas leurs sources et exposent les données. Ce portail applique une règle simple : **aucune réponse sans source officielle**.
+
+| Risque | Réponse du portail |
+|---|---|
+| Hallucination | Recherche des Q/R publiées puis des PDF approuvés, seuils de pertinence, refus explicite `NO_ANSWER`. |
+| Source non vérifiable | Citations numérotées (Q/R officielle ou document + page), réponse sourcée. |
+| Fuite de données | Contrôle DLP à la saisie, audit par empreinte SHA-256, aucune PII dans les journaux. |
+| Document non validé | Workflow import → OCR → embeddings → **approbation** avant exposition au RAG. |
+| Accès non maîtrisé | JWT + refresh token, RBAC, rate limit 20 req/min/utilisateur. |
+| Barrière de langue | FR / AR avec RTL complet et réponse dans la langue détectée. |
+
+### Chiffres clés
+
+| Indicateur | Valeur |
+|---|---|
+| Tests back-end | **44** tests JUnit, 0 échec |
+| Processus BPMN documentés | **9** |
+| Captures d'interface | **58** captures (1440×900) |
+| Composants React | **40** fichiers TSX |
+| Modes de réponse assistant | `OFFICIAL_QA` · `EXTRACTIVE` · `LLM` (optionnel) · `NO_ANSWER` · `SMALLTALK` |
+| Langues | **FR / AR** (RTL) |
+| Recherche documentaire | PostgreSQL + **pgvector** (HNSW, 1024 dims) + plein texte FR/AR |
 
 ---
 
@@ -34,6 +75,8 @@
 15. [Vérification et tests](#verification)
 16. [Documentation associée](#documentation)
 17. [Limites et évolutions](#limites)
+18. [Ce que j'ai conçu](#contributions)
+19. [Licence](#licence)
 
 ---
 
@@ -59,6 +102,24 @@ Le **Portail Agent & Guichet** centralise le traitement des questions posées pa
 | **Back-end** | `chatbot-backend/` | API REST sécurisée, logique métier, ingestion documentaire et moteur RAG. |
 
 > Ce dépôt est un **monorepo** : les deux applications sont versionnées ensemble et partagent la même documentation de référence.
+
+---
+
+<a id="contributions"></a>
+
+## Ce que j'ai conçu
+
+Ce dépôt n'est pas un simple chatbot : c'est un produit métier complet, conçu de bout en bout.
+
+| Domaine | Contributions |
+|---|---|
+| **Architecture & RAG** | Retrieval hybride Q/R + pgvector + plein texte, fusion et seuils de pertinence, réponse extractive limitée, garde-fous anti-hallucination. |
+| **Modes de réponse** | `OFFICIAL_QA` prioritaire, `EXTRACTIVE` sur PDF approuvés, `LLM` optionnel, `NO_ANSWER` explicite, `SMALLTALK` (salutations). |
+| **Ingestion documentaire** | Upload PDF (20 Mo), extraction PDFBox, OCR Tesseract `fra+ara`, découpage 700/120, embeddings `bge-m3` via Ollama, statuts et approbation. |
+| **Streaming** | Endpoint SSE `POST /api/v1/chat/answer/stream` (`meta` / `delta` / `done`) et rendu progressif côté React. |
+| **Sécurité** | JWT + refresh tokens, RBAC, contrôle DLP à la saisie, rate limiting, audit SHA-256 sans PII, CORS, secrets par variables d'environnement. |
+| **UX / Produit** | Interface bilingue FR/AR RTL, onboarding, notifications, tableau de bord, classement, pipeline, centre d'administration et chatbot configurable (nom, accueil, suggestions, comportement). |
+| **Qualité & documentation** | 44 tests backend, `npm run verify` (typecheck + lint + build + budgets), 9 BPMN, architecture, READMEs modules, 58 captures. |
 
 ---
 
@@ -1102,6 +1163,16 @@ La suite couvre notamment la sécurité, la détection de langue, la pertinence 
 - Enrichissement du corpus et calibration continue des seuils.
 - Renforcement de l'observabilité et des tableaux de bord d'exploitation.
 - Extension progressive des contrôles de qualité et de couverture documentaire.
+
+---
+
+<a id="licence"></a>
+
+## Licence
+
+Ce projet est publié sous licence **propriétaire — Tous droits réservés** (voir [`LICENSE`](LICENSE)).
+
+Il est visible publiquement à des fins de consultation et d'évaluation (portfolio, revue de recrutement). Toute utilisation, copie, modification, distribution ou exploitation commerciale sans autorisation écrite préalable n'est pas autorisée.
 
 ---
 
