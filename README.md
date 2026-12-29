@@ -1,3 +1,7 @@
+<p align="right">
+  <a href="README.en.md"><img src="https://img.shields.io/badge/Read%20in-English-0F766E?style=for-the-badge" alt="Read in English"></a>
+</p>
+
 # Portail Agent & Guichet
 
 ### Assistant Q/R souverain et anti-hallucination pour agents et guichets
@@ -1006,23 +1010,24 @@ Seuls `health` et `info` sont exposés ; les autres endpoints Actuator sont masq
 
 ```text
 .
-├── README.md
+├── README.md                     Documentation de référence (FR)
+├── README.en.md                  Reference documentation (EN)
 ├── LICENSE
 ├── docker-compose.yml            Stack complète en une commande (PostgreSQL, backend, frontend, seed, profil IA optionnel)
 ├── .env.example                  Variables d'environnement (Docker)
-├── .github/workflows/ci.yml      CI : backend, frontend, E2E
+├── .github/workflows/ci.yml      CI : backend, frontend, E2E & RAG
 ├── docs/
 │   ├── demo.md                   Démo guidée pas à pas (10 min, résultats attendus)
 │   ├── evaluation/               Rapport d'évaluation RAG de référence (Markdown + JSON)
 │   └── adr/                      Décisions d'architecture (ADR-0001 à ADR-0009)
 ├── scripts/rag-eval/             Harnais Python et jeu de 19 questions RAG étiquetées
 ├── chatbot-frontend/
-│   ├── README.md
+│   ├── README.md / README.en.md
 │   ├── Dockerfile · nginx.conf   Build de production + reverse proxy /api (SSE sans buffering)
 │   ├── playwright.config.ts
 │   ├── e2e/                      Tests E2E Playwright : auth, assistant, DLP, administration
 │   ├── docs/
-│   │   ├── README.md
+│   │   ├── README.md / README.en.md
 │   │   ├── notifications.md
 │   │   ├── roadmap.md
 │   │   ├── performance/
@@ -1034,7 +1039,7 @@ Seuls `health` et `info` sont exposés ; les autres endpoints Actuator sont masq
 │       ├── features/
 │       └── lib/
 └── chatbot-backend/
-    ├── readme.md
+    ├── readme.md / readme.en.md
     ├── Dockerfile                Build multi-stage Maven, Tesseract fra+ara, utilisateur non-root
     ├── pom.xml
     └── src/
@@ -1257,18 +1262,20 @@ Le workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) exécute troi
 
 | Document | Contenu |
 |---|---|
-| [`chatbot-frontend/README.md`](chatbot-frontend/README.md) | Documentation du front-end, captures et scripts. |
+| [`chatbot-frontend/README.md`](chatbot-frontend/README.md) | Documentation du front-end, captures et scripts (FR). |
+| [`chatbot-frontend/README.en.md`](chatbot-frontend/README.en.md) | Front-end documentation (EN). |
 | [`chatbot-frontend/docs/README.md`](chatbot-frontend/docs/README.md) | Index de la documentation front-end. |
 | [`chatbot-frontend/docs/notifications.md`](chatbot-frontend/docs/notifications.md) | Spécification du centre de notifications. |
 | [`chatbot-frontend/docs/roadmap.md`](chatbot-frontend/docs/roadmap.md) | Feuille de route et état d'avancement. |
 | [`chatbot-frontend/docs/performance/README.md`](chatbot-frontend/docs/performance/README.md) | Méthode et outils de performance. |
 | [`chatbot-frontend/docs/performance/budgets.md`](chatbot-frontend/docs/performance/budgets.md) | Budgets de poids et de Web Vitals. |
-| [`chatbot-backend/readme.md`](chatbot-backend/readme.md) | Documentation de l'API back-end. |
+| [`chatbot-backend/readme.md`](chatbot-backend/readme.md) | Documentation de l'API back-end (FR). |
+| [`chatbot-backend/readme.en.md`](chatbot-backend/readme.en.md) | Back-end API documentation (EN). |
 | [`docs/demo.md`](docs/demo.md) | Démo guidée pas à pas : comptes, parcours agent/superviseur/admin, résultats attendus, dépannage. |
 | [`docs/releases/v1.0-demo.md`](docs/releases/v1.0-demo.md) | Notes de version `v1.0-demo` (périmètre, preuves, limites, démarrage). |
 | [`docs/evaluation/rag-eval-report.md`](docs/evaluation/rag-eval-report.md) | Rapport de référence de l'évaluation RAG (19 questions, 100 %, latences). |
 | [`scripts/rag-eval/README.md`](scripts/rag-eval/README.md) | Harnais d'évaluation RAG : options, format du jeu de questions, cadence. |
-| [`docs/adr/README.md`](docs/adr/README.md) | Décisions d'architecture (ADR-0001 à ADR-0009) : RAG sourcé, pgvector, SSE, sécurité, approbation documentaire, licence, E2E/CI, observabilité/OpenAPI, évaluation RAG. |
+| [`docs/adr/README.md`](docs/adr/README.md) | Décisions d'architecture (ADR-0001 à ADR-0009) : RAG sourcé, pgvector, SSE, sécurité, approbation documentaire, licence, E2E/CI, observabilité/OpenAPI, évaluation RAG (FR/EN). |
 
 ---
 

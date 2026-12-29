@@ -1,3 +1,7 @@
+<p align="right">
+  <a href="README.en.md"><img src="https://img.shields.io/badge/Read%20in-English-0F766E?style=for-the-badge" alt="Read in English"></a>
+</p>
+
 # Décisions d'architecture (ADR)
 
 Ce dossier consigne les décisions d'architecture structurantes du **Portail Agent & Guichet** : le contexte, la décision retenue, ses conséquences et les alternatives écartées. Chaque décision est datée et numérotée ; une décision ultérieure peut la remplacer (statut « Remplacée par ADR-XXXX »).

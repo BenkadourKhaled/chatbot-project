@@ -1,3 +1,7 @@
+<p align="right">
+  <a href="README.en.md"><img src="https://img.shields.io/badge/Read%20in-English-0F766E?style=for-the-badge" alt="Read in English"></a>
+</p>
+
 # Évaluation RAG
 
 Harnais de non-régression du moteur de réponse : il rejoue un jeu de questions étiquetées contre l'API réelle (`POST /api/v1/chat/answer`) et vérifie, pour chacune :

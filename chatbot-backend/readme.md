@@ -1,3 +1,7 @@
+<p align="right">
+  <a href="readme.en.md"><img src="https://img.shields.io/badge/Read%20in-English-0F766E?style=for-the-badge" alt="Read in English"></a>
+</p>
+
 # API Back-End — Portail Agent & Guichet
 
 API REST Spring Boot qui porte l'authentification, la gestion des utilisateurs/référentiels et les services métier du portail : questions usagers, réponses officielles, notifications, base documentaire (PDF) et assistant de réponse sourcée.

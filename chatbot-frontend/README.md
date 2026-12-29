@@ -1,5 +1,9 @@
 <div align="center">
 
+<p>
+  <a href="README.en.md"><img src="https://img.shields.io/badge/Read%20in-English-0F766E?style=for-the-badge" alt="Read in English"></a>
+</p>
+
 # Front-End — Portail Agent & Guichet
 
 **Interface web React/TypeScript pour la gestion des questions usagers, des réponses officielles et de l'assistance documentaire sourcée.**
