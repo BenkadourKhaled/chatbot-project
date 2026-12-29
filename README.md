@@ -1,294 +1,295 @@
 <p align="right">
-  <a href="README.en.md"><img src="https://img.shields.io/badge/Read%20in-English-0F766E?style=for-the-badge" alt="Read in English"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/English-0F766E?style=for-the-badge" alt="English"></a>
+  <a href="README.fr.md"><img src="https://img.shields.io/badge/Fran%C3%A7ais-94A3B8?style=for-the-badge" alt="Français"></a>
 </p>
 
 # Portail Agent & Guichet
 
-### Assistant Q/R souverain et anti-hallucination pour agents et guichets
+### Sovereign, anti-hallucination Q&A assistant for service agents and front desks
 
-**Réponses uniquement sourcées** sur les Q/R officielles publiées et les documents PDF approuvés — citations, refus explicite hors source, streaming, bilingue FR/AR, sécurité et gouvernance documentaire.
+**Answers grounded only in official sources** — published Q&As and approved PDF documents — with citations, explicit refusal when no source exists, streaming, bilingual FR/AR support, security, and document governance.
 
 ![CI](https://github.com/BenkadourKhaled/chatbot-project/actions/workflows/ci.yml/badge.svg?branch=main)
 ![Tests](https://img.shields.io/badge/tests-49%20backend%20%C2%B7%208%20E2E-brightgreen?style=flat-square&logo=checkmarx&logoColor=white)
-[![Démo guidée](https://img.shields.io/badge/d%C3%A9mo-guid%C3%A9e%20pas%20%C3%A0%20pas-0F766E?style=flat-square)](docs/demo.md)
+[![Guided demo](https://img.shields.io/badge/demo-guided%20walkthrough-0F766E?style=flat-square)](docs/demo.md)
 ![Frontend](https://img.shields.io/badge/frontend-React%2018%20%2B%20TypeScript-0F766E?style=flat-square&logo=react&logoColor=white)
 ![Backend](https://img.shields.io/badge/backend-Spring%20Boot%204-4338CA?style=flat-square&logo=springboot&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-336791?style=flat-square&logo=postgresql&logoColor=white)
-![Langues](https://img.shields.io/badge/FR%20%2F%20AR-RTL-0F766E?style=flat-square)
-![Licence](https://img.shields.io/badge/licence-All%20Rights%20Reserved-red?style=flat-square)
+![Languages](https://img.shields.io/badge/FR%20%2F%20AR-RTL-0F766E?style=flat-square)
+![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-red?style=flat-square)
 
 <p align="center">
-  <img src="chatbot-frontend/docs/screenshots/demo-chatbot.gif" alt="Démonstration — assistant Q/R sourcé en streaming, refus hors source, administration du chatbot" width="900">
+  <img src="chatbot-frontend/docs/screenshots/demo-chatbot.gif" alt="Demo — source-grounded Q&A assistant with streaming, no-source refusal, chatbot administration" width="900">
 </p>
 
-<p align="center"><em>Démo réelle (Playwright) : connexion, saisie rapide, réponse sourcée en streaming, refus hors source, configuration du chatbot et documents PDF.</em></p>
+<p align="center"><em>Real demo (Playwright): sign-in, quick entry, sourced streaming answer, no-source refusal, chatbot configuration, and PDF documents.</em></p>
 
-> **Vous découvrez le projet ?** Suivez la [démo guidée pas à pas](docs/demo.md) (10 minutes : comptes, questions à poser, résultats attendus et preuves automatisées).
+> **New to the project?** Follow the [step-by-step guided demo](docs/demo.md) (10 minutes: accounts, questions to ask, expected results, and automated proof).
 
 <details>
-<summary><strong>Pour un recruteur (aperçu en 60 s)</strong></summary>
+<summary><strong>For recruiters (60-second overview)</strong></summary>
 
-- **Ce que ça prouve** : un assistant qui ne répond qu'à partir de sources officielles (Q/R publiées + PDF approuvés), refuse hors source, cite ses sources, gère FR/AR (RTL), DLP, RBAC et audit sans PII.
-- **Voir la démo** : [GIF (parcours réel Playwright)](chatbot-frontend/docs/screenshots/demo-chatbot.gif) · [démo guidée pas à pas](docs/demo.md).
-- **Preuves qualité** : [CI GitHub Actions](https://github.com/BenkadourKhaled/chatbot-project/actions) (49 tests backend + 8 E2E + évaluation RAG) · [rapport RAG 19/19](docs/evaluation/rag-eval-report.md) · [ADR](docs/adr/README.md).
-- **Lancer en local** : `docker compose up -d --build` puis `http://localhost:8080` (comptes de démo dans la [démo guidée](docs/demo.md)).
-- **Version** : [notes de version v1.0-demo](docs/releases/v1.0-demo.md).
+- **What it proves:** an assistant that answers only from official sources (published Q&As + approved PDFs), refuses out of scope, cites sources, supports FR/AR (RTL), and enforces DLP, RBAC, and PII-free audit logs.
+- **See the demo:** [GIF (real Playwright run)](chatbot-frontend/docs/screenshots/demo-chatbot.gif) · [step-by-step guided demo](docs/demo.md).
+- **Quality evidence:** [GitHub Actions CI](https://github.com/BenkadourKhaled/chatbot-project/actions) (49 backend tests + 8 E2E + RAG evaluation) · [RAG report 19/19](docs/evaluation/rag-eval-report.md) · [ADRs](docs/adr/README.md).
+- **Run locally:** `docker compose up -d --build` then `http://localhost:8080` (demo accounts in the [guided demo](docs/demo.md)).
+- **Release:** [v1.0-demo release notes](docs/releases/v1.0-demo.md).
 
 </details>
 
 | | |
 |---|---|
 | **Version** | 1.0 |
-| **Statut** | Projet démontrable · documentation de référence |
-| **Rôles** | Agent · Superviseur · Administrateur |
-| **Périmètre** | Front-end, back-end, base de données, RAG, sécurité et processus métier |
-| **Dernière mise à jour** | Décembre 2026 |
+| **Status** | Demonstrable project · reference documentation |
+| **Roles** | Agent · Supervisor · Administrator |
+| **Scope** | Front end, back end, database, RAG, security, and business processes |
+| **Last updated** | December 2026 |
 
 ---
 
-## Pourquoi ce projet
+## Why this project
 
-Les assistants IA classiques inventent, ne tracent pas leurs sources et exposent les données. Ce portail applique une règle simple : **aucune réponse sans source officielle**.
+Generic AI assistants hallucinate, don't trace their sources, and can expose data. This portal applies a simple rule: **no answer without an official source**.
 
-| Risque | Réponse du portail |
+| Risk | How the portal addresses it |
 |---|---|
-| Hallucination | Recherche des Q/R publiées puis des PDF approuvés, seuils de pertinence, refus explicite `NO_ANSWER`. |
-| Source non vérifiable | Citations numérotées (Q/R officielle ou document + page), réponse sourcée. |
-| Fuite de données | Contrôle DLP à la saisie, audit par empreinte SHA-256, aucune PII dans les journaux. |
-| Document non validé | Workflow import → OCR → embeddings → **approbation** avant exposition au RAG. |
-| Accès non maîtrisé | JWT + refresh token, RBAC, rate limit 20 req/min/utilisateur. |
-| Barrière de langue | FR / AR avec RTL complet et réponse dans la langue détectée. |
+| Hallucination | Searches published Q&As then approved PDFs, applies relevance thresholds, returns an explicit `NO_ANSWER` refusal. |
+| Unverifiable source | Numbered citations (official Q&A or document + page), grounded response. |
+| Data leakage | DLP check at input, SHA-256 audit fingerprint, no PII in logs. |
+| Unvalidated document | Import → OCR → embeddings → **human approval** workflow before RAG exposure. |
+| Uncontrolled access | JWT + refresh token, RBAC, 20 req/min/user rate limit. |
+| Language barrier | FR / AR with full RTL and response in the detected language. |
 
-### Chiffres clés
+### Key figures
 
-| Indicateur | Valeur |
+| Metric | Value |
 |---|---|
-| Tests back-end | **49** tests JUnit, 0 échec |
-| Tests E2E | **8** scénarios Playwright sur la stack réelle (auth, assistant, DLP, administration) |
-| Évaluation RAG | **19** questions étiquetées · **100 %** (10 Q/R FR/AR, 3 salutations, 6 refus) |
-| Processus BPMN documentés | **9** |
-| Captures d'interface | **58** captures (1440×900) |
-| Composants React | **40** fichiers TSX |
-| Modes de réponse assistant | `OFFICIAL_QA` · `EXTRACTIVE` · `LLM` (optionnel) · `NO_ANSWER` · `SMALLTALK` |
-| Langues | **FR / AR** (RTL) |
-| Recherche documentaire | PostgreSQL + **pgvector** (HNSW, 1024 dims) + plein texte FR/AR |
+| Back-end tests | **49** JUnit tests, 0 failures |
+| E2E tests | **8** Playwright scenarios on the real stack (auth, assistant, DLP, administration) |
+| RAG evaluation | **19** labeled questions · **100%** (10 FR/AR Q&As, 3 smalltalk, 6 refusals) |
+| Documented BPMN processes | **9** |
+| UI screenshots | **58** captures (1440×900) |
+| React components | **40** TSX files |
+| Assistant answer modes | `OFFICIAL_QA` · `EXTRACTIVE` · `LLM` (optional) · `NO_ANSWER` · `SMALLTALK` |
+| Languages | **FR / AR** (RTL) |
+| Document search | PostgreSQL + **pgvector** (HNSW, 1024 dims) + FR/AR full-text search |
 
 ---
 
 <a id="sommaire"></a>
 
-## Sommaire
+## Table of contents
 
-1. [Présentation](#presentation)
-2. [Aperçu de la solution](#apercu)
-3. [Fonctionnalités](#fonctionnalites)
-4. [Rôles et permissions](#roles)
+1. [Overview](#presentation)
+2. [Product preview](#apercu)
+3. [Features](#fonctionnalites)
+4. [Roles and permissions](#roles)
 5. [Architecture](#architecture)
-6. [Base de données PostgreSQL et pgvector](#base-de-donnees)
+6. [PostgreSQL and pgvector database](#base-de-donnees)
 7. [RAG — Retrieval-Augmented Generation](#rag)
-8. [BPMN — Processus fondamentaux](#bpmn)
-9. [Sécurité et confidentialité](#securite)
-10. [API back-end](#api)
-11. [Stack technique](#stack)
-12. [Structure du dépôt](#structure)
-13. [Installation et démarrage](#installation)
+8. [BPMN — Core processes](#bpmn)
+9. [Security and privacy](#securite)
+10. [Back-end API](#api)
+11. [Tech stack](#stack)
+12. [Repository structure](#structure)
+13. [Installation and startup](#installation)
 14. [Configuration](#configuration)
-15. [Vérification et tests](#verification)
-16. [Documentation associée](#documentation)
-17. [Limites et évolutions](#limites)
-18. [Ce que j'ai conçu](#contributions)
-19. [Licence](#licence)
+15. [Verification and tests](#verification)
+16. [Related documentation](#documentation)
+17. [Limitations and roadmap](#limites)
+18. [What I built](#contributions)
+19. [License](#licence)
 
 ---
 
 <a id="presentation"></a>
 
-## 1. Présentation
+## 1. Overview
 
-Le **Portail Agent & Guichet** centralise le traitement des questions posées par les usagers au guichet. Il fournit aux agents une base de réponses officielles validées et un assistant documentaire capable de citer ses sources, ou de refuser de répondre lorsqu'aucune source officielle ne permet de le faire.
+**Portail Agent & Guichet** centralizes the handling of questions asked by users at service desks. It gives agents a validated official-answer repository and a document assistant that can cite its sources—or explicitly refuse to answer when no official source supports a response.
 
-### Objectifs
+### Objectives
 
-- **Structurer la collecte** des questions usagers et faciliter leur traitement.
-- **Capitaliser** les réponses officielles et garantir leur cycle de validation.
-- **Assister les agents** avec un assistant fondé exclusivement sur des sources officielles.
-- **Traçabilité et conformité** : contrôle des accès, protection des données personnelles, audit des usages.
-- **Bilinguisme** français / arabe avec prise en charge complète du sens de lecture RTL.
+- **Structure the collection** of user questions and streamline their processing.
+- **Capitalize on** official answers and enforce their validation lifecycle.
+- **Assist agents** with an assistant grounded exclusively in official sources.
+- **Traceability and compliance**: access control, personal-data protection, usage audit.
+- **Bilingual** French / Arabic with full RTL layout support.
 
-### Composants
+### Components
 
-| Composant | Dossier | Rôle |
+| Component | Folder | Role |
 |---|---|---|
-| **Front-end** | `chatbot-frontend/` | Interface web des agents, superviseurs et administrateurs. |
-| **Back-end** | `chatbot-backend/` | API REST sécurisée, logique métier, ingestion documentaire et moteur RAG. |
+| **Front end** | `chatbot-frontend/` | Web interface for agents, supervisors, and administrators. |
+| **Back end** | `chatbot-backend/` | Secure REST API, business logic, document ingestion, and RAG engine. |
 
-> Ce dépôt est un **monorepo** : les deux applications sont versionnées ensemble et partagent la même documentation de référence.
+> This repository is a **monorepo**: both applications are versioned together and share the same reference documentation.
 
 ---
 
 <a id="contributions"></a>
 
-## Ce que j'ai conçu
+## What I built
 
-Ce dépôt n'est pas un simple chatbot : c'est un produit métier complet, conçu de bout en bout.
+This repository is not just a chatbot: it is a complete business product, designed end to end.
 
-| Domaine | Contributions |
+| Area | Contributions |
 |---|---|
-| **Architecture & RAG** | Retrieval hybride Q/R + pgvector + plein texte, fusion et seuils de pertinence, réponse extractive limitée, garde-fous anti-hallucination. |
-| **Modes de réponse** | `OFFICIAL_QA` prioritaire, `EXTRACTIVE` sur PDF approuvés, `LLM` optionnel, `NO_ANSWER` explicite, `SMALLTALK` (salutations). |
-| **Ingestion documentaire** | Upload PDF (20 Mo), extraction PDFBox, OCR Tesseract `fra+ara`, découpage 700/120, embeddings `bge-m3` via Ollama, statuts et approbation. |
-| **Streaming** | Endpoint SSE `POST /api/v1/chat/answer/stream` (`meta` / `delta` / `done`) et rendu progressif côté React. |
-| **Sécurité** | JWT + refresh tokens, RBAC, contrôle DLP à la saisie, rate limiting, audit SHA-256 sans PII, CORS, secrets par variables d'environnement. |
-| **Observabilité & API** | Spring Boot Actuator (`/actuator/health` public, sondes liveness/readiness, détail réservé à l'admin), OpenAPI 3.1 + Swagger UI (springdoc 3). |
-| **UX / Produit** | Interface bilingue FR/AR RTL, onboarding, notifications, tableau de bord, classement, pipeline, centre d'administration et chatbot configurable (nom, accueil, suggestions, comportement). |
-| **Qualité & documentation** | 49 tests backend, 8 tests E2E Playwright, évaluation RAG étiquetée (19 questions, 100 %), CI GitHub Actions (backend, frontend, E2E & RAG), `npm run verify` (typecheck + lint + build + budgets), Docker Compose en une commande, 9 BPMN, architecture, démo guidée, READMEs modules, 58 captures. |
+| **Architecture & RAG** | Hybrid retrieval (Q&A + pgvector + full text), fusion and relevance thresholds, limited extractive answering, anti-hallucination guardrails. |
+| **Answer modes** | `OFFICIAL_QA` first, `EXTRACTIVE` on approved PDFs, optional `LLM`, explicit `NO_ANSWER`, `SMALLTALK` (greetings). |
+| **Document ingestion** | PDF upload (20 MB), PDFBox extraction, Tesseract OCR `fra+ara`, 700/120 chunking, `bge-m3` embeddings via Ollama, statuses and approval. |
+| **Streaming** | SSE endpoint `POST /api/v1/chat/answer/stream` (`meta` / `delta` / `done`) and progressive rendering in React. |
+| **Security** | JWT + refresh tokens, RBAC, DLP input checks, rate limiting, PII-free SHA-256 audit, CORS, secrets via environment variables. |
+| **Observability & API** | Spring Boot Actuator (`/actuator/health` public, liveness/readiness probes, admin-only details), OpenAPI 3.1 + Swagger UI (springdoc 3). |
+| **UX / Product** | Bilingual FR/AR RTL interface, onboarding, notifications, dashboard, ranking, pipeline, admin console, and configurable chatbot (name, welcome, suggestions, behavior). |
+| **Quality & documentation** | 49 backend tests, 8 Playwright E2E tests, labeled RAG evaluation (19 questions, 100%), GitHub Actions CI (backend, frontend, E2E & RAG), `npm run verify` (typecheck + lint + build + budgets), one-command Docker Compose, 9 BPMN diagrams, architecture, guided demo, module READMEs, 58 screenshots. |
 
 ---
 
 <a id="apercu"></a>
 
-## 2. Aperçu de la solution
+## 2. Product preview
 
-### Connexion
+### Sign-in
 
-![Écran de connexion](chatbot-frontend/docs/screenshots/00-login.png)
+![Sign-in screen](chatbot-frontend/docs/screenshots/00-login.png)
 
-### Saisie rapide et accueil agent
+### Quick entry and agent home
 
-![Accueil agent](chatbot-frontend/docs/screenshots/agent-00-home.png)
+![Agent home](chatbot-frontend/docs/screenshots/agent-00-home.png)
 
-### Assistant Q/R — réponse sourcée
+### Q&A Assistant — sourced answer
 
-![Assistant Q/R, réponse sourcée](chatbot-frontend/docs/screenshots/agent-chatbot-answer.png)
+![Q&A Assistant, sourced answer](chatbot-frontend/docs/screenshots/agent-chatbot-answer.png)
 
-### Assistant Q/R — refus sans source officielle
+### Q&A Assistant — refusal without an official source
 
-![Assistant Q/R, refus sans source](chatbot-frontend/docs/screenshots/agent-chatbot-no-answer.png)
+![Q&A Assistant, no-source refusal](chatbot-frontend/docs/screenshots/agent-chatbot-no-answer.png)
 
-### Réponses officielles
+### Official answers
 
-![Réponses officielles](chatbot-frontend/docs/screenshots/admin-official-answers.png)
+![Official answers](chatbot-frontend/docs/screenshots/admin-official-answers.png)
 
-### Tableau de bord
+### Dashboard
 
-![Tableau de bord](chatbot-frontend/docs/screenshots/admin-dashboard.png)
+![Dashboard](chatbot-frontend/docs/screenshots/admin-dashboard.png)
 
-### Administration — documents PDF
+### Administration — PDF documents
 
-![Administration des documents PDF](chatbot-frontend/docs/screenshots/admin-admin-tab-documents.png)
+![PDF document administration](chatbot-frontend/docs/screenshots/admin-admin-tab-documents.png)
 
-### Administration — configuration du chatbot
+### Administration — chatbot configuration
 
-![Administration du chatbot](chatbot-frontend/docs/screenshots/admin-admin-tab-chatbot.png)
+![Chatbot administration](chatbot-frontend/docs/screenshots/admin-admin-tab-chatbot.png)
 
-### Administration — utilisateurs
+### Administration — users
 
-![Administration des utilisateurs](chatbot-frontend/docs/screenshots/admin-admin-tab-users.png)
+![User administration](chatbot-frontend/docs/screenshots/admin-admin-tab-users.png)
 
 ---
 
 <a id="fonctionnalites"></a>
 
-## 3. Fonctionnalités
+## 3. Features
 
-### 3.1 Authentification et session
+### 3.1 Authentication and session
 
-- Connexion par adresse e-mail et mot de passe.
-- Jetons **JWT** d'accès à courte durée et **refresh token** de longue durée.
-- Stockage sécurisé des jetons (cookies HTTP-only pris en charge).
-- Renouvellement de session et déconnexion explicite.
-- Contrôle d'accès par rôle et par privilège.
+- Sign-in with email and password.
+- Short-lived **JWT** access tokens and long-lived **refresh tokens**.
+- Secure token storage (HTTP-only cookies supported).
+- Session refresh and explicit sign-out.
+- Role- and privilege-based access control.
 
-### 3.2 Saisie rapide des questions
+### 3.2 Quick question entry
 
-- Formulaire structuré adapté au contexte guichet.
-- Catégorisation des questions.
-- Contrôle **DLP** à la saisie : détection et blocage des données personnelles.
-- Suggestions et raccourcis de saisie.
-- Historique des saisies de l'utilisateur.
+- Structured form adapted to the front-desk context.
+- Question categorization.
+- **DLP** check at input: detects and blocks personal data.
+- Entry suggestions and shortcuts.
+- User entry history.
 
-### 3.3 Réponses officielles
+### 3.3 Official answers
 
-- Consultation des questions/réponses publiées.
-- Recherche plein texte et filtres.
-- Vue détaillée d'une réponse, avec références et métadonnées.
-- Cycle de vie brouillon / publié.
-- Signalement d'une réponse par les agents.
+- Browse published questions/answers.
+- Full-text search and filters.
+- Detailed answer view with references and metadata.
+- Draft / published lifecycle.
+- Answer reporting by agents.
 
-### 3.4 Assistant Q/R
+### 3.4 Q&A Assistant
 
-- Interface de dialogue intégrée au portail, avec accueil configurable et suggestions de questions.
-- Réponses fondées **uniquement** sur des sources officielles :
-  - questions/réponses publiées ;
-  - extraits de documents PDF approuvés.
-- Citations numérotées avec document et page.
-- Modes de réponse explicites : `OFFICIAL_QA`, `EXTRACTIVE`, `LLM` (optionnel), `NO_ANSWER`, `SMALLTALK` (salutations/politesse, sans source).
-- Refus explicite en l'absence de source fiable.
-- Réponse en français ou en arabe selon la langue détectée ; diffusion en streaming (SSE) pour un affichage progressif.
-- Assistant configurable côté administration : nom, message d’accueil FR/AR, suggestions, badges de confiance, avertissement, bloc sources (masqué par défaut).
-- Limitation de débit : **20 requêtes par minute et par utilisateur**.
+- Chat interface integrated into the portal, with configurable welcome message and suggested questions.
+- Answers grounded **only** in official sources:
+  - published Q&As;
+  - extracts from approved PDF documents.
+- Numbered citations with document and page.
+- Explicit answer modes: `OFFICIAL_QA`, `EXTRACTIVE`, `LLM` (optional), `NO_ANSWER`, `SMALLTALK` (greetings/courtesy, no source).
+- Explicit refusal when no reliable source is found.
+- Response in French or Arabic based on detected language; streamed via SSE for progressive display.
+- Admin-configurable assistant: name, FR/AR welcome message, suggestions, trust badges, warning, sources block (hidden by default).
+- Rate limit: **20 requests per minute per user**.
 
-### 3.5 Base documentaire
+### 3.5 Document knowledge base
 
-- Import de PDF par les administrateurs (20 Mo maximum).
-- Extraction native du texte avec Apache PDFBox.
-- **OCR** Tesseract pour les documents scannés (français et arabe, 300 pages maximum).
-- Découpage en segments avec chevauchement.
-- Génération d'embeddings et indexation vectorielle.
-- Workflow d'ingestion et d'approbation : seuls les documents approuvés sont exposés au RAG.
-- Réindexation et suppression contrôlées.
+- PDF import by administrators (20 MB maximum).
+- Native text extraction with Apache PDFBox.
+- **OCR** with Tesseract for scanned documents (French and Arabic, 300 pages maximum).
+- Chunking with overlap.
+- Embedding generation and vector indexing.
+- Ingestion and approval workflow: only approved documents are exposed to RAG.
+- Controlled reindexing and deletion.
 
-### 3.6 Classement et pipeline
+### 3.6 Ranking and pipeline
 
-- Regroupement et classement des questions par volume et pertinence.
-- Visualisation du flux de traitement.
-- Conversion d'un groupe de questions en réponse officielle.
-- Suivi des questions non couvertes.
+- Question grouping and ranking by volume and relevance.
+- Processing-flow visualization.
+- Conversion of a question group into an official answer.
+- Tracking of uncovered questions.
 
-### 3.7 Pilotage et qualité
+### 3.7 Monitoring and quality
 
-- Tableau de bord des volumes et de l'activité.
-- Indicateurs de couverture des réponses officielles.
-- Contrôles de complétude et de cohérence des données.
-- Détection des questions à corriger.
+- Volume and activity dashboard.
+- Official-answer coverage indicators.
+- Data completeness and consistency checks.
+- Detection of questions to fix.
 
 ### 3.8 Notifications
 
-- Centre de notifications intégré.
-- Événements métier : nouvelle question, changement de statut, publication d'une réponse, alerte qualité.
-- Compteur de non-lus et marquage individuel ou global.
+- Integrated notification center.
+- Business events: new question, status change, answer publication, quality alert.
+- Unread counter and individual or bulk mark-as-read.
 
 ### 3.9 Administration
 
-- Gestion des utilisateurs : création, rôle, activation, réinitialisation de mot de passe.
-- Gestion des catégories et des référentiels.
-- Gestion des documents PDF et de leur approbation.
-- Paramétrage des formulaires, statuts, règles DLP et seuils.
-- Import et export de configuration.
+- User management: creation, role, activation, password reset.
+- Category and reference-data management.
+- PDF document management and approval.
+- Configuration of forms, statuses, DLP rules, and thresholds.
+- Configuration import and export.
 
-### 3.10 Internationalisation
+### 3.10 Internationalization
 
-- Interface bilingue **français / arabe**.
-- Bascule de langue à chaud.
-- Mise en page **RTL** complète pour l'arabe.
-- Contenus et libellés adaptés aux deux langues.
+- Bilingual **French / Arabic** interface.
+- Live language switching.
+- Full **RTL** layout for Arabic.
+- Content and labels adapted to both languages.
 
 ---
 
 <a id="roles"></a>
 
-## 4. Rôles et permissions
+## 4. Roles and permissions
 
-| Rôle | Périmètre fonctionnel |
+| Role | Functional scope |
 |---|---|
-| **Agent** | Saisie rapide, assistant Q/R, réponses officielles, mes saisies, raccourcis. |
-| **Superviseur** | Périmètre agent, plus classement, pipeline, tableau de bord et qualité des données. |
-| **Administrateur** | Périmètre complet, plus import, administration, utilisateurs, catégories, documents PDF et paramètres. |
+| **Agent** | Quick entry, Q&A assistant, official answers, my entries, shortcuts. |
+| **Supervisor** | Agent scope, plus ranking, pipeline, dashboard, and data quality. |
+| **Administrator** | Full scope, plus import, administration, users, categories, PDF documents, and settings. |
 
-Les permissions sont appliquées à deux niveaux :
+Permissions are enforced at two levels:
 
-- **Front-end** : navigation et affichage conditionnés par le rôle.
-- **Back-end** : contrôle systématique des autorisations sur chaque endpoint ; le front ne constitue jamais une barrière de sécurité.
+- **Front end**: navigation and display conditioned by role.
+- **Back end**: systematic authorization checks on every endpoint; the front end is never a security boundary.
 
 ---
 
@@ -296,33 +297,33 @@ Les permissions sont appliquées à deux niveaux :
 
 ## 5. Architecture
 
-### 5.1 Vue d'ensemble
+### 5.1 High-level view
 
 <p align="center">
-  <img src="architecture_portail_agent_guichet.svg" alt="Architecture du Portail Agent &amp; Guichet — front-end React, API Spring Boot, PostgreSQL/pgvector, Ollama" width="680">
+  <img src="architecture_portail_agent_guichet.svg" alt="Portail Agent &amp; Guichet architecture — React front end, Spring Boot API, PostgreSQL/pgvector, Ollama" width="680">
 </p>
 
-Synthèse : le front-end React (FR/AR) communique en **REST + JWT** avec l'API Spring Boot (port `8086`), sécurisée par Spring Security. L'API s'appuie sur **PostgreSQL + pgvector** (données métier, vecteurs, plein texte), sur **Ollama** pour les embeddings `bge-m3` et, de manière optionnelle, sur un **LLM** pour la reformulation.
+Summary: the React front end (FR/AR) communicates over **REST + JWT** with the Spring Boot API (port `8086`), secured by Spring Security. The API relies on **PostgreSQL + pgvector** (business data, vectors, full text), on **Ollama** for `bge-m3` embeddings, and optionally on an **LLM** for reformulation.
 
-Le schéma détaillé des composants est présenté ci-dessous.
+The detailed component diagram is shown below.
 
 ```mermaid
 flowchart TB
-    subgraph CLIENT["Poste utilisateur"]
-        B["Navigateur<br/>React / TypeScript"]
+    subgraph CLIENT["User workstation"]
+        B["Browser<br/>React / TypeScript"]
     end
 
     subgraph API["chatbot-backend — Spring Boot 4"]
-        SEC["Sécurité<br/>JWT · RBAC · CORS"]
-        CTRL["Contrôleurs REST<br/>/api/v1"]
-        SVC["Services métier"]
-        CHAT["Chat et retrieval<br/>RAG"]
-        ING["Ingestion documentaire<br/>PDF · OCR · embeddings"]
+        SEC["Security<br/>JWT · RBAC · CORS"]
+        CTRL["REST controllers<br/>/api/v1"]
+        SVC["Business services"]
+        CHAT["Chat and retrieval<br/>RAG"]
+        ING["Document ingestion<br/>PDF · OCR · embeddings"]
     end
 
     DB[("PostgreSQL<br/>+ pgvector")]
     OLL["Ollama<br/>bge-m3"]
-    FS[("Stockage PDF<br/>target/kb-documents")]
+    FS[("PDF storage<br/>target/kb-documents")]
 
     B -->|"HTTPS · JSON · JWT"| SEC
     SEC --> CTRL
@@ -337,116 +338,116 @@ flowchart TB
     ING --> FS
 ```
 
-### 5.2 Front-end
+### 5.2 Front end
 
-| Élément | Description |
+| Element | Description |
 |---|---|
-| **Framework** | React 18, TypeScript strict, Vite. |
-| **Styles** | Tailwind CSS et design tokens CSS. |
-| **Organisation** | Découpage par domaine dans `src/features/`, composants transverses dans `src/components/` et `src/design/`. |
-| **Accès aux données** | Client API typé, cache à durée de vie courte, appels authentifiés. |
-| **Routage** | Navigation par hash, chargement différé des écrans. |
-| **Internationalisation** | Dictionnaire FR/AR, bascule de langue et gestion RTL. |
-| **Qualité** | ESLint, vérification TypeScript, budgets de performance. |
+| **Framework** | React 18, strict TypeScript, Vite. |
+| **Styling** | Tailwind CSS and CSS design tokens. |
+| **Organization** | Domain-based split in `src/features/`, shared components in `src/components/` and `src/design/`. |
+| **Data access** | Typed API client, short-lived cache, authenticated calls. |
+| **Routing** | Hash navigation, lazy-loaded screens. |
+| **Internationalization** | FR/AR dictionary, live language switch, RTL handling. |
+| **Quality** | ESLint, TypeScript checks, performance budgets. |
 
-### 5.3 Back-end
+### 5.3 Back end
 
-| Couche | Responsabilité | Composants représentatifs |
+| Layer | Responsibility | Representative components |
 |---|---|---|
-| **Contrôleurs** | Exposition REST, validation des entrées, codes HTTP. | `ChatController`, `QaController`, `KbDocumentController` |
-| **Sécurité** | Filtres JWT, RBAC, CORS, gestion des sessions. | `SecurityConfiguration`, `JwtAuthenticationFilter` |
-| **Services** | Règles métier, orchestration du RAG et de l'ingestion. | `ChatServiceImpl`, `RetrievalServiceImpl`, `KbIngestionServiceImpl` |
-| **Accès aux données** | Persistance JPA et requêtes natives pgvector. | `QaPairRepository`, `KbChunkRepository` |
-| **Base de données** | Données relationnelles et vecteurs. | PostgreSQL, extension `pgvector` |
+| **Controllers** | REST exposure, input validation, HTTP codes. | `ChatController`, `QaController`, `KbDocumentController` |
+| **Security** | JWT filters, RBAC, CORS, session handling. | `SecurityConfiguration`, `JwtAuthenticationFilter` |
+| **Services** | Business rules, RAG and ingestion orchestration. | `ChatServiceImpl`, `RetrievalServiceImpl`, `KbIngestionServiceImpl` |
+| **Data access** | JPA persistence and native pgvector queries. | `QaPairRepository`, `KbChunkRepository` |
+| **Database** | Relational data and vectors. | PostgreSQL, `pgvector` extension |
 
-### 5.4 Flux applicatifs
+### 5.4 Application flows
 
-1. **Authentification** : le front transmet les identifiants, le back délivre un JWT et un refresh token.
-2. **Saisie d'une question** : contrôle DLP, persistance, notification des superviseurs.
-3. **Publication d'une réponse** : rédaction ou validation, publication, notification des agents concernés.
-4. **Ingestion documentaire** : import, extraction ou OCR, découpage, embeddings, indexation, approbation.
-5. **Question à l'assistant** : recherche dans les Q/R publiées, puis dans les documents approuvés, composition d'une réponse sourcée ou refus.
+1. **Authentication**: the front end sends credentials, the back end issues a JWT and a refresh token.
+2. **Question entry**: DLP check, persistence, supervisor notification.
+3. **Answer publication**: drafting or validation, publication, notification of relevant agents.
+4. **Document ingestion**: import, extraction or OCR, chunking, embeddings, indexing, approval.
+5. **Assistant question**: search published Q&As first, then approved documents; compose a grounded answer or refuse.
 
-### 5.5 Choix d'architecture
+### 5.5 Architecture choices
 
-| Choix | Justification |
+| Choice | Rationale |
 |---|---|
-| **Monorepo** | Versionnement coordonné du front, du back et de la documentation. |
-| **API REST stateless** | Scalabilité horizontale, séparation nette front/back. |
-| **JWT + refresh token** | Sessions courtes et renouvellement maîtrisé. |
-| **pgvector dans PostgreSQL** | Une seule base, cohérence transactionnelle et filtrage SQL natif. |
-| **Sources strictement officielles** | Réduction du risque d'hallucination et traçabilité des réponses. |
+| **Monorepo** | Coordinated versioning of front end, back end, and documentation. |
+| **Stateless REST API** | Horizontal scalability, clear front/back separation. |
+| **JWT + refresh token** | Short-lived sessions with controlled renewal. |
+| **pgvector in PostgreSQL** | Single database, transactional consistency, and native SQL filtering. |
+| **Strictly official sources** | Reduced hallucination risk and traceable answers. |
 
 ---
 
 <a id="base-de-donnees"></a>
 
-## 6. Base de données PostgreSQL et pgvector
+## 6. PostgreSQL and pgvector database
 
 ### 6.1 PostgreSQL
 
-PostgreSQL est le socle de persistance unique de la solution. Il stocke les comptes et autorisations, les questions, les réponses officielles, les catégories, les notifications, les métadonnées des documents et les segments indexés.
+PostgreSQL is the solution's single persistence foundation. It stores accounts and authorizations, questions, official answers, categories, notifications, document metadata, and indexed chunks.
 
-| Table | Rôle | Points clés |
+| Table | Role | Key points |
 |---|---|---|
-| `users` | Comptes utilisateurs | Identité, activation, rôle. |
-| `roles`, `privileges` | Autorisations | Contrôle d'accès par rôle et privilège. |
-| `refresh_tokens` | Sessions longues | Renouvellement des jetons. |
-| `questions` | Questions usagers | Statut, catégorie, propriétaire, formulations FR/AR et variante complémentaire. |
-| `qa_pairs` | Réponses officielles | Statut de publication, contenu FR/AR, références. |
-| `categories` | Référentiel métier | Classement des questions et réponses. |
-| `notifications` | Flux utilisateur | Type, référence, état de lecture. |
-| `qa_reports` | Signalements | Retour des agents sur une réponse. |
-| `kb_documents` | Documents PDF | Empreinte SHA-256, statut d'ingestion, approbation. |
-| `kb_chunks` | Segments indexés | Texte, page, embedding vectoriel. |
+| `users` | User accounts | Identity, activation, role. |
+| `roles`, `privileges` | Authorizations | Role- and privilege-based access control. |
+| `refresh_tokens` | Long-lived sessions | Token renewal. |
+| `questions` | User questions | Status, category, owner, FR/AR formulations and extra variant. |
+| `qa_pairs` | Official answers | Publication status, FR/AR content, references. |
+| `categories` | Business reference data | Classification of questions and answers. |
+| `notifications` | User feed | Type, reference, read state. |
+| `qa_reports` | Reports | Agent feedback on an answer. |
+| `kb_documents` | PDF documents | SHA-256 fingerprint, ingestion status, approval. |
+| `kb_chunks` | Indexed chunks | Text, page, vector embedding. |
 
-### 6.2 Rôle de pgvector
+### 6.2 The role of pgvector
 
-**pgvector** est une extension PostgreSQL qui ajoute le type `vector` et les opérateurs de similarité. Elle permet de stocker les embeddings dans la même base que les données métier et d'effectuer des recherches sémantiques sans infrastructure vectorielle séparée.
+**pgvector** is a PostgreSQL extension that adds the `vector` type and similarity operators. It stores embeddings in the same database as business data and performs semantic search without a separate vector infrastructure.
 
-| Élément | Implémentation |
+| Element | Implementation |
 |---|---|
 | **Extension** | `CREATE EXTENSION IF NOT EXISTS vector` |
-| **Colonne vectorielle** | `kb_chunks.embedding vector(1024)` |
-| **Index de similarité** | HNSW, `vector_cosine_ops`, `m = 16`, `ef_construction = 64` |
-| **Recherche plein texte FR** | Colonne générée `tsv_fr`, index GIN |
-| **Recherche plein texte AR** | Colonne générée `tsv_ar`, index GIN |
-| **Recherche par sous-chaîne** | `pg_trgm`, index GIN sur les colonnes normalisées |
-| **Filtrage métier** | `approved = true` et documents indexés uniquement |
+| **Vector column** | `kb_chunks.embedding vector(1024)` |
+| **Similarity index** | HNSW, `vector_cosine_ops`, `m = 16`, `ef_construction = 64` |
+| **FR full-text search** | Generated `tsv_fr` column, GIN index |
+| **AR full-text search** | Generated `tsv_ar` column, GIN index |
+| **Substring search** | `pg_trgm`, GIN index on normalized columns |
+| **Business filtering** | `approved = true` and indexed documents only |
 
-Avantages de ce choix :
+Benefits of this choice:
 
-- **Cohérence** : les vecteurs et les données métier partagent les mêmes transactions.
-- **Filtrage SQL** : seuls les documents approuvés sont interrogés.
-- **Exploitation simplifiée** : une seule base à sauvegarder et à superviser.
-- **Déploiement local** : adapté à un hébergement interne ou on-premise.
+- **Consistency**: vectors and business data share the same transactions.
+- **SQL filtering**: only approved documents are queried.
+- **Simpler operations**: a single database to back up and monitor.
+- **Local deployment**: suitable for internal or on-premise hosting.
 
-### 6.3 Modèle relationnel simplifié
+### 6.3 Simplified relational model
 
 ```mermaid
 erDiagram
-    USERS ||--o{ QUESTIONS : "saisit"
-    USERS ||--o{ REFRESH_TOKENS : "possède"
-    USERS ||--o{ NOTIFICATIONS : "reçoit"
-    USERS ||--o{ KB_DOCUMENTS : "importe"
-    CATEGORIES ||--o{ QUESTIONS : "classe"
+    USERS ||--o{ QUESTIONS : "submits"
+    USERS ||--o{ REFRESH_TOKENS : "owns"
+    USERS ||--o{ NOTIFICATIONS : "receives"
+    USERS ||--o{ KB_DOCUMENTS : "imports"
+    CATEGORIES ||--o{ QUESTIONS : "classifies"
     QUESTIONS }o--o{ QA_PAIRS : "sources"
-    QA_PAIRS ||--o{ QA_REPORTS : "signalée par"
-    KB_DOCUMENTS ||--o{ KB_CHUNKS : "contient"
+    QA_PAIRS ||--o{ QA_REPORTS : "reported by"
+    KB_DOCUMENTS ||--o{ KB_CHUNKS : "contains"
 ```
 
-> Vue logique simplifiée : certaines relations sont portées par des identifiants ou des tableaux de références plutôt que par des clés étrangères strictes.
+> Simplified logical view: some relationships are carried by identifiers or reference arrays rather than strict foreign keys.
 
-### 6.4 Migrations Flyway
+### 6.4 Flyway migrations
 
-Les migrations sont versionnées dans `chatbot-backend/src/main/resources/db/migration/`.
+Migrations are versioned in `chatbot-backend/src/main/resources/db/migration/`.
 
-| Migration | Objet |
+| Migration | Purpose |
 |---|---|
-| `V2__gin_trgm_search.sql` | Index trigrammes pour la recherche paginée. |
-| `V3__kb_documents_chunks.sql` | Tables de la base documentaire. |
-| `V4__kb_hybrid_search.sql` | pgvector, embeddings, colonnes `tsvector` et index HNSW/GIN. |
-| `V5__qa_official_answer_ar.sql` | Réponse officielle en arabe. |
+| `V2__gin_trgm_search.sql` | Trigram indexes for paginated search. |
+| `V3__kb_documents_chunks.sql` | Knowledge-base tables. |
+| `V4__kb_hybrid_search.sql` | pgvector, embeddings, `tsvector` columns, and HNSW/GIN indexes. |
+| `V5__qa_official_answer_ar.sql` | Arabic official answer. |
 
 ---
 
@@ -454,16 +455,16 @@ Les migrations sont versionnées dans `chatbot-backend/src/main/resources/db/mig
 
 ## 7. RAG — Retrieval-Augmented Generation
 
-### 7.1 Définition et principes
+### 7.1 Definition and principles
 
-Le **RAG** combine la recherche d'informations dans une base de connaissances fiable avec la composition d'une réponse fondée sur les passages retrouvés. Dans ce projet, il poursuit quatre objectifs :
+**RAG** combines information retrieval from a trusted knowledge base with response composition grounded in the retrieved passages. In this project, it serves four goals:
 
-1. **Fiabilité** : répondre à partir de sources officielles.
-2. **Traçabilité** : citer le document et la page, ou la Q/R source.
-3. **Mise à jour** : intégrer de nouveaux documents sans réentraîner de modèle.
-4. **Refus maîtrisé** : ne jamais inventer une réponse en l'absence de source.
+1. **Reliability**: answer from official sources.
+2. **Traceability**: cite the document and page, or the source Q&A.
+3. **Updatability**: integrate new documents without retraining a model.
+4. **Controlled refusal**: never invent an answer when no source exists.
 
-### 7.2 Pipeline d'ingestion documentaire
+### 7.2 Document ingestion pipeline
 
 ```mermaid
 flowchart LR
@@ -471,118 +472,118 @@ flowchart LR
     classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
     classDef done fill:#ecfdf5,stroke:#16a34a,stroke-width:1.5px
 
-    P0["Import du PDF<br/>20 Mo maximum"]:::task
-    P1["Extraction du texte<br/>PDFBox"]:::task
-    P2{"Texte suffisant ?"}:::gate
-    P3["OCR Tesseract<br/>français + arabe"]:::task
-    P4["Nettoyage et normalisation"]:::task
-    P5["Découpage<br/>700 caractères · chevauchement 120"]:::task
+    P0["PDF import<br/>20 MB maximum"]:::task
+    P1["Text extraction<br/>PDFBox"]:::task
+    P2{"Enough text?"}:::gate
+    P3["Tesseract OCR<br/>French + Arabic"]:::task
+    P4["Cleaning and normalization"]:::task
+    P5["Chunking<br/>700 chars · 120 overlap"]:::task
     P6["Embeddings<br/>bge-m3 · 1024 dimensions"]:::task
-    P7["Stockage<br/>kb_chunks + pgvector"]:::task
-    P8["Indexation<br/>HNSW + GIN"]:::task
-    P9{"Approbation<br/>administrateur ?"}:::gate
-    P10["Document exposé au RAG"]:::done
-    P11["Document non exposé"]:::task
+    P7["Storage<br/>kb_chunks + pgvector"]:::task
+    P8["Indexing<br/>HNSW + GIN"]:::task
+    P9{"Admin approval?"}:::gate
+    P10["Document exposed to RAG"]:::done
+    P11["Document not exposed"]:::task
 
     P0 --> P1 --> P2
-    P2 -->|"Non"| P3 --> P4
-    P2 -->|"Oui"| P4
+    P2 -->|"No"| P3 --> P4
+    P2 -->|"Yes"| P4
     P4 --> P5 --> P6 --> P7 --> P8 --> P9
-    P9 -->|"Oui"| P10
-    P9 -->|"Non"| P11
+    P9 -->|"Yes"| P10
+    P9 -->|"No"| P11
 ```
 
-| Étape | Détail |
+| Step | Detail |
 |---|---|
-| Import | Contrôle du type, de la taille et de l'empreinte SHA-256 (idempotence). |
-| Extraction | PDFBox pour les PDF texte ; OCR pour les documents scannés. |
-| OCR | Tesseract, langues `fra+ara`, 250 DPI, 300 pages maximum. |
-| Découpage | Segments de 700 caractères avec 120 caractères de chevauchement. |
-| Embeddings | Modèle `bge-m3` servi par Ollama, vecteurs de 1024 dimensions. |
-| Stockage | Table `kb_chunks`, colonne `embedding`, index HNSW cosinus. |
-| Approbation | Un document non approuvé n'est jamais interrogé par l'assistant. |
+| Import | Type, size, and SHA-256 fingerprint checks (idempotency). |
+| Extraction | PDFBox for text PDFs; OCR for scanned documents. |
+| OCR | Tesseract, `fra+ara` languages, 250 DPI, 300 pages maximum. |
+| Chunking | 700-character segments with 120-character overlap. |
+| Embeddings | `bge-m3` model served by Ollama, 1024-dimension vectors. |
+| Storage | `kb_chunks` table, `embedding` column, HNSW cosine index. |
+| Approval | An unapproved document is never queried by the assistant. |
 
-### 7.3 Pipeline de réponse
+### 7.3 Answer pipeline
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor U as Utilisateur
-    participant F as Front-end
+    actor U as User
+    participant F as Front end
     participant C as ChatController
     participant S as ChatService
-    participant Q as Q/R publiées
+    participant Q as Published Q&As
     participant R as RetrievalService
     participant P as PostgreSQL / pgvector
     participant A as Audit
 
-    U->>F: Saisit une question
+    U->>F: Enters a question
     F->>C: POST /api/v1/chat/answer (JWT)
     C->>S: ask(question)
-    S->>S: Contrôle du débit et détection de langue
-    S->>Q: Recherche dans les réponses publiées
-    alt Q/R pertinente
-        Q-->>S: Réponse officielle
-        S-->>F: Mode OFFICIAL_QA avec source
-    else Aucune Q/R pertinente
-        S->>R: Recherche documentaire
-        R->>P: Similarité vectorielle et plein texte
-        P-->>R: Segments de documents approuvés
-        alt Segments pertinents
-            R-->>S: Extraits et métadonnées
-            S-->>F: Mode EXTRACTIVE avec sources
-        else Aucun segment pertinent
-            S-->>F: Mode NO_ANSWER
+    S->>S: Rate-limit check and language detection
+    S->>Q: Search published answers
+    alt Relevant Q&A
+        Q-->>S: Official answer
+        S-->>F: OFFICIAL_QA mode with source
+    else No relevant Q&A
+        S->>R: Document search
+        R->>P: Vector similarity and full text
+        P-->>R: Approved document chunks
+        alt Relevant chunks
+            R-->>S: Extracts and metadata
+            S-->>F: EXTRACTIVE mode with sources
+        else No relevant chunk
+            S-->>F: NO_ANSWER mode
         end
     end
-    S->>A: Journalisation sans donnée personnelle
+    S->>A: PII-free audit log
 ```
 
-### 7.4 Modes de réponse
+### 7.4 Answer modes
 
-| Mode | Condition | Contenu |
+| Mode | Condition | Content |
 |---|---|---|
-| `OFFICIAL_QA` | Une Q/R publiée répond de manière fiable. | Réponse officielle composée, source Q/R citée. |
-| `EXTRACTIVE` | Aucune Q/R fiable, mais des extraits approuvés pertinents. | Réponse extractive limitée, sources PDF citées. |
-| `LLM` | Génération activée et contexte documentaire suffisant. | Réponse reformulée à partir des extraits, sources conservées. |
-| `NO_ANSWER` | Aucune source officielle fiable. | Refus explicite et suggestions de reformulation. |
+| `OFFICIAL_QA` | A published Q&A reliably answers the question. | Composed official answer, cited Q&A source. |
+| `EXTRACTIVE` | No reliable Q&A, but relevant approved extracts exist. | Limited extractive answer, cited PDF sources. |
+| `LLM` | Generation enabled and sufficient document context. | Reformulated answer from extracts, sources preserved. |
+| `NO_ANSWER` | No reliable official source. | Explicit refusal and rephrasing suggestions. |
 
-### 7.5 Garde-fous anti-hallucination
+### 7.5 Anti-hallucination guardrails
 
-- **Périmètre fermé** : seules les Q/R publiées et les PDF approuvés sont interrogeables.
-- **Priorité à la Q/R officielle** : si une Q/R répond, aucun extrait PDF n'est ajouté.
-- **Filtrage de pertinence** : score, couverture lexicale et seuil sémantique.
-- **Réponse extractive limitée** : deux extraits nettoyés au maximum.
-- **Refus explicite** : absence de source fiable, répétition ou contenu incohérent.
-- **DLP** : les données personnelles sont bloquées à l'entrée.
-- **Audit** : empreinte SHA-256 de la question, mode, sources et latence, sans PII.
+- **Closed scope**: only published Q&As and approved PDFs are searchable.
+- **Official Q&A first**: if a Q&A answers, no PDF extract is added.
+- **Relevance filtering**: score, lexical coverage, and semantic threshold.
+- **Limited extractive response**: at most two cleaned extracts.
+- **Explicit refusal**: no reliable source, repetition, or inconsistent content.
+- **DLP**: personal data is blocked at input.
+- **Audit**: SHA-256 question fingerprint, mode, sources, and latency, with no PII.
 
-### 7.6 Paramètres RAG
+### 7.6 RAG parameters
 
-| Paramètre | Valeur | Rôle |
+| Parameter | Value | Role |
 |---|---|---|
-| `qa-min-score` | `0.45` | Score minimal d'une Q/R. |
-| `qa-min-coverage` | `0.50` | Couverture lexicale minimale d'une Q/R. |
-| `vector-min-similarity` | `0.40` | Similarité minimale d'un segment. |
-| `chunk-min-coverage` | `0.34` | Couverture lexicale minimale d'un segment. |
-| `chunk-semantic-fallback` | `0.55` | Seuil de repli sémantique. |
-| `max-context-chunks` | `8` | Nombre maximal de segments transmis. |
-| `chunk-size` | `700` | Taille d'un segment, en caractères. |
-| `chunk-overlap` | `120` | Chevauchement entre segments. |
-| `embedding-model` | `bge-m3` | Modèle d'embedding. |
-| `embedding-dimensions` | `1024` | Dimension des vecteurs. |
-| `ocr-languages` | `fra+ara` | Langues OCR. |
-| Limite de débit | `20 / minute` | Protection par utilisateur. |
+| `qa-min-score` | `0.45` | Minimum Q&A score. |
+| `qa-min-coverage` | `0.50` | Minimum Q&A lexical coverage. |
+| `vector-min-similarity` | `0.40` | Minimum chunk similarity. |
+| `chunk-min-coverage` | `0.34` | Minimum chunk lexical coverage. |
+| `chunk-semantic-fallback` | `0.55` | Semantic fallback threshold. |
+| `max-context-chunks` | `8` | Maximum chunks passed as context. |
+| `chunk-size` | `700` | Chunk size in characters. |
+| `chunk-overlap` | `120` | Overlap between chunks. |
+| `embedding-model` | `bge-m3` | Embedding model. |
+| `embedding-dimensions` | `1024` | Vector dimensions. |
+| `ocr-languages` | `fra+ara` | OCR languages. |
+| Rate limit | `20 / minute` | Per-user protection. |
 
 ---
 
 <a id="bpmn"></a>
 
-## 8. BPMN — Processus fondamentaux
+## 8. BPMN — Core processes
 
-Les diagrammes ci-dessous décrivent les processus métier de la solution au format BPMN (événements de début/fin, tâches, passerelles, couloirs par acteur), rendus en Mermaid. Ils couvrent l'ensemble des fonctionnalités du portail.
+The diagrams below describe the solution's business processes in BPMN style (start/end events, tasks, gateways, actor lanes), rendered in Mermaid. They cover the portal's full feature set.
 
-### 8.1 Authentification et session
+### 8.1 Authentication and session
 
 ```mermaid
 flowchart LR
@@ -592,38 +593,38 @@ flowchart LR
     classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
     classDef err fill:#fef2f2,stroke:#dc2626,stroke-width:1px
 
-    subgraph U["Utilisateur"]
-        A0(("Début")):::startEvent
-        A1["Saisir e-mail / mot de passe"]:::task
-        A6["Utiliser le portail"]:::task
-        A7["Demander la déconnexion"]:::task
-        A8(("Fin")):::endEvent
+    subgraph U["User"]
+        A0(("Start")):::startEvent
+        A1["Enter email / password"]:::task
+        A6["Use the portal"]:::task
+        A7["Request sign-out"]:::task
+        A8(("End")):::endEvent
     end
 
-    subgraph SYS["Système / API"]
-        S1["Vérifier les identifiants"]:::task
-        S2{"Identifiants valides ?"}:::gate
-        S3["Émettre JWT d'accès + refresh token"]:::task
-        S4["Créer la session"]:::task
-        S5{"Jeton d'accès expiré ?"}:::gate
-        S6["Renouveler via refresh token"]:::task
-        S7{"Refresh valide ?"}:::gate
-        S8["Révoquer la session"]:::task
-        S9["Refuser l'accès"]:::err
+    subgraph SYS["System / API"]
+        S1["Verify credentials"]:::task
+        S2{"Credentials valid?"}:::gate
+        S3["Issue access JWT + refresh token"]:::task
+        S4["Create session"]:::task
+        S5{"Access token expired?"}:::gate
+        S6["Renew via refresh token"]:::task
+        S7{"Refresh valid?"}:::gate
+        S8["Revoke session"]:::task
+        S9["Deny access"]:::err
     end
 
     A0 --> A1 --> S1 --> S2
-    S2 -->|"Oui"| S3 --> S4 --> A6
-    S2 -->|"Non"| S9 --> A1
+    S2 -->|"Yes"| S3 --> S4 --> A6
+    S2 -->|"No"| S9 --> A1
     A6 --> S5
-    S5 -->|"Non"| A6
-    S5 -->|"Oui"| S6 --> S7
-    S7 -->|"Oui"| A6
-    S7 -->|"Non"| S9
+    S5 -->|"No"| A6
+    S5 -->|"Yes"| S6 --> S7
+    S7 -->|"Yes"| A6
+    S7 -->|"No"| S9
     A6 --> A7 --> S8 --> A8
 ```
 
-### 8.2 Saisie rapide d'une question usager
+### 8.2 Quick entry of a user question
 
 ```mermaid
 flowchart LR
@@ -633,29 +634,29 @@ flowchart LR
     classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
     classDef err fill:#fef2f2,stroke:#dc2626,stroke-width:1px
 
-    subgraph AGENT["Agent / Guichet"]
-        A0(("Début")):::startEvent
-        A1["Recevoir la question de l'usager"]:::task
-        A2["Saisir la question (FR/AR, catégorie)"]:::task
-        A3["Corriger / anonymiser la saisie"]:::task
-        A4(("Fin")):::endEvent
+    subgraph AGENT["Agent / Front desk"]
+        A0(("Start")):::startEvent
+        A1["Receive the user's question"]:::task
+        A2["Enter the question (FR/AR, category)"]:::task
+        A3["Fix / anonymize the input"]:::task
+        A4(("End")):::endEvent
     end
 
-    subgraph SYS["Système"]
-        S1["Contrôle DLP (données personnelles)"]:::task
-        S2{"Donnée personnelle détectée ?"}:::gate
-        S3["Bloquer l'enregistrement"]:::err
-        S4["Enregistrer la question"]:::task
-        S5["Notifier les superviseurs"]:::task
-        S6["Afficher l'historique / confirmation"]:::task
+    subgraph SYS["System"]
+        S1["DLP check (personal data)"]:::task
+        S2{"Personal data detected?"}:::gate
+        S3["Block saving"]:::err
+        S4["Save the question"]:::task
+        S5["Notify supervisors"]:::task
+        S6["Show history / confirmation"]:::task
     end
 
     A0 --> A1 --> A2 --> S1 --> S2
-    S2 -->|"Oui"| S3 --> A3 --> A2
-    S2 -->|"Non"| S4 --> S5 --> S6 --> A4
+    S2 -->|"Yes"| S3 --> A3 --> A2
+    S2 -->|"No"| S4 --> S5 --> S6 --> A4
 ```
 
-### 8.3 Cycle de vie d'une réponse officielle
+### 8.3 Official answer lifecycle
 
 ```mermaid
 flowchart LR
@@ -664,33 +665,33 @@ flowchart LR
     classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
     classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
 
-    subgraph SUP["Superviseur / Administrateur"]
-        B0(("Début")):::startEvent
-        B1["Analyser la question / le signalement"]:::task
-        B2{"Réponse existante ?"}:::gate
-        B3["Créer un brouillon de réponse"]:::task
-        B4["Mettre à jour la réponse"]:::task
-        B5["Compléter FR/AR, catégorie, références"]:::task
-        B6{"Validation métier ?"}:::gate
-        B7["Publier la réponse officielle"]:::task
-        B8(("Fin")):::endEvent
+    subgraph SUP["Supervisor / Administrator"]
+        B0(("Start")):::startEvent
+        B1["Review the question / report"]:::task
+        B2{"Existing answer?"}:::gate
+        B3["Create an answer draft"]:::task
+        B4["Update the answer"]:::task
+        B5["Complete FR/AR, category, references"]:::task
+        B6{"Business validation?"}:::gate
+        B7["Publish the official answer"]:::task
+        B8(("End")):::endEvent
     end
 
-    subgraph SYS["Système"]
-        S1["Enregistrer le brouillon"]:::task
-        S2["Indexer la Q/R publiée"]:::task
-        S3["Notifier les agents concernés"]:::task
+    subgraph SYS["System"]
+        S1["Save the draft"]:::task
+        S2["Index the published Q&A"]:::task
+        S3["Notify relevant agents"]:::task
     end
 
     B0 --> B1 --> B2
-    B2 -->|"Non"| B3 --> S1 --> B5
-    B2 -->|"Oui"| B4 --> B5
+    B2 -->|"No"| B3 --> S1 --> B5
+    B2 -->|"Yes"| B4 --> B5
     B5 --> B6
-    B6 -->|"Non"| B3
-    B6 -->|"Oui"| B7 --> S2 --> S3 --> B8
+    B6 -->|"No"| B3
+    B6 -->|"Yes"| B7 --> S2 --> S3 --> B8
 ```
 
-### 8.4 Assistant Q/R — réponse sourcée (chatbot)
+### 8.4 Q&A Assistant — grounded answer (chatbot)
 
 ```mermaid
 flowchart LR
@@ -700,40 +701,40 @@ flowchart LR
     classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
     classDef refusal fill:#fef2f2,stroke:#dc2626,stroke-width:1.5px
 
-    subgraph U["Utilisateur"]
+    subgraph U["User"]
         U0(("Question")):::startEvent
-        U1["Saisir la question"]:::task
-        U2["Recevoir la réponse en streaming"]:::task
-        U3(("Fin")):::endEvent
+        U1["Enter the question"]:::task
+        U2["Receive the streamed answer"]:::task
+        U3(("End")):::endEvent
     end
 
-    subgraph API["Système / API"]
-        S1["Auth JWT + contrôle débit (20/min)"]:::task
-        S2["Détecter langue / salutation"]:::task
-        S3{"Smalltalk (bonjour/merci) ?"}:::gate
-        S4["Réponse de politesse (SMALLTALK)"]:::task
-        S5["Rechercher Q/R publiées"]:::task
-        S6{"Q/R pertinente ?"}:::gate
-        S7["Composer réponse OFFICIAL_QA"]:::task
-        S8["Recherche hybride documents approuvés"]:::task
-        S9{"Extraits pertinents ?"}:::gate
-        S10["Composer réponse EXTRACTIVE / LLM"]:::task
-        S11["Refus explicite NO_ANSWER"]:::refusal
-        S12["Ajouter sources + audit SHA-256"]:::task
-        S13["Diffuser SSE (meta/delta/done)"]:::task
+    subgraph API["System / API"]
+        S1["JWT auth + rate limit (20/min)"]:::task
+        S2["Detect language / greeting"]:::task
+        S3{"Smalltalk (hello/thanks)?"}:::gate
+        S4["Courtesy response (SMALLTALK)"]:::task
+        S5["Search published Q&As"]:::task
+        S6{"Relevant Q&A?"}:::gate
+        S7["Compose OFFICIAL_QA answer"]:::task
+        S8["Hybrid search in approved documents"]:::task
+        S9{"Relevant extracts?"}:::gate
+        S10["Compose EXTRACTIVE / LLM answer"]:::task
+        S11["Explicit NO_ANSWER refusal"]:::refusal
+        S12["Add sources + SHA-256 audit"]:::task
+        S13["Stream SSE (meta/delta/done)"]:::task
     end
 
     U0 --> U1 --> S1 --> S2 --> S3
-    S3 -->|"Oui"| S4 --> S12
-    S3 -->|"Non"| S5 --> S6
-    S6 -->|"Oui"| S7 --> S12
-    S6 -->|"Non"| S8 --> S9
-    S9 -->|"Oui"| S10 --> S12
-    S9 -->|"Non"| S11 --> S12
+    S3 -->|"Yes"| S4 --> S12
+    S3 -->|"No"| S5 --> S6
+    S6 -->|"Yes"| S7 --> S12
+    S6 -->|"No"| S8 --> S9
+    S9 -->|"Yes"| S10 --> S12
+    S9 -->|"No"| S11 --> S12
     S12 --> S13 --> U2 --> U3
 ```
 
-### 8.5 Ingestion et approbation d'un document PDF
+### 8.5 PDF document ingestion and approval
 
 ```mermaid
 flowchart LR
@@ -742,36 +743,36 @@ flowchart LR
     classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
     classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
 
-    subgraph ADMIN["Administrateur"]
-        D0(("Début")):::startEvent
-        D1["Importer le PDF"]:::task
-        D2["Suivre l'ingestion"]:::task
-        D3{"Document conforme ?"}:::gate
-        D4["Approuver"]:::task
-        D5["Rejeter / corriger"]:::task
-        D6(("Fin")):::endEvent
+    subgraph ADMIN["Administrator"]
+        D0(("Start")):::startEvent
+        D1["Import the PDF"]:::task
+        D2["Monitor ingestion"]:::task
+        D3{"Document compliant?"}:::gate
+        D4["Approve"]:::task
+        D5["Reject / fix"]:::task
+        D6(("End")):::endEvent
     end
 
-    subgraph SYS["Traitement automatique"]
-        X1["Contrôle type/taille/SHA-256"]:::task
-        X2["Extraction PDFBox"]:::task
-        X3{"Texte suffisant ?"}:::gate
-        X4["OCR Tesseract fra+ara"]:::task
-        X5["Nettoyage + découpage"]:::task
-        X6["Embeddings bge-m3 (1024)"]:::task
-        X7["Stockage pgvector + indexation"]:::task
-        X8["Document exposé au RAG"]:::task
+    subgraph SYS["Automated processing"]
+        X1["Type/size/SHA-256 checks"]:::task
+        X2["PDFBox extraction"]:::task
+        X3{"Enough text?"}:::gate
+        X4["Tesseract OCR fra+ara"]:::task
+        X5["Cleaning + chunking"]:::task
+        X6["bge-m3 embeddings (1024)"]:::task
+        X7["pgvector storage + indexing"]:::task
+        X8["Document exposed to RAG"]:::task
     end
 
     D0 --> D1 --> X1 --> X2 --> X3
-    X3 -->|"Non"| X4 --> X5
-    X3 -->|"Oui"| X5
+    X3 -->|"No"| X4 --> X5
+    X3 -->|"Yes"| X5
     X5 --> X6 --> X7 --> D2 --> D3
-    D3 -->|"Oui"| D4 --> X8 --> D6
-    D3 -->|"Non"| D5 --> D1
+    D3 -->|"Yes"| D4 --> X8 --> D6
+    D3 -->|"No"| D5 --> D1
 ```
 
-### 8.6 Classement, pipeline et conversion en réponse officielle
+### 8.6 Ranking, pipeline, and conversion to an official answer
 
 ```mermaid
 flowchart LR
@@ -780,29 +781,29 @@ flowchart LR
     classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
     classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
 
-    subgraph SUP["Superviseur / Administrateur"]
-        P0(("Début")):::startEvent
-        P1["Consulter le classement des questions"]:::task
-        P2["Regrouper par thème / volume"]:::task
-        P3{"Groupe prêt à convertir ?"}:::gate
-        P4["Convertir en brouillon de Q/R"]:::task
-        P5["Compléter et publier"]:::task
-        P6(("Fin")):::endEvent
+    subgraph SUP["Supervisor / Administrator"]
+        P0(("Start")):::startEvent
+        P1["Review the question ranking"]:::task
+        P2["Group by theme / volume"]:::task
+        P3{"Group ready to convert?"}:::gate
+        P4["Convert to Q&A draft"]:::task
+        P5["Complete and publish"]:::task
+        P6(("End")):::endEvent
     end
 
-    subgraph SYS["Système"]
-        S1["Calculer volume / tendances"]:::task
-        S2["Mettre à jour le pipeline"]:::task
-        S3["Lier les questions sources"]:::task
-        S4["Publier et notifier"]:::task
+    subgraph SYS["System"]
+        S1["Compute volume / trends"]:::task
+        S2["Update the pipeline"]:::task
+        S3["Link source questions"]:::task
+        S4["Publish and notify"]:::task
     end
 
     P0 --> P1 --> S1 --> P2 --> S2 --> P3
-    P3 -->|"Non"| P1
-    P3 -->|"Oui"| P4 --> S3 --> P5 --> S4 --> P6
+    P3 -->|"No"| P1
+    P3 -->|"Yes"| P4 --> S3 --> P5 --> S4 --> P6
 ```
 
-### 8.7 Pilotage qualité et tableau de bord
+### 8.7 Quality monitoring and dashboard
 
 ```mermaid
 flowchart LR
@@ -811,24 +812,24 @@ flowchart LR
     classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
     classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
 
-    subgraph SUP["Superviseur / Administrateur"]
-        Q0(("Début")):::startEvent
-        Q1["Ouvrir le tableau de bord"]:::task
-        Q2["Analyser volumes, couverture, lacunes"]:::task
-        Q3{"Anomalie / question à corriger ?"}:::gate
-        Q4["Traiter la question / réponse"]:::task
-        Q5(("Fin")):::endEvent
+    subgraph SUP["Supervisor / Administrator"]
+        Q0(("Start")):::startEvent
+        Q1["Open the dashboard"]:::task
+        Q2["Analyze volumes, coverage, gaps"]:::task
+        Q3{"Anomaly / question to fix?"}:::gate
+        Q4["Handle the question / answer"]:::task
+        Q5(("End")):::endEvent
     end
 
-    subgraph SYS["Système"]
-        S1["Agréger statistiques et indicateurs"]:::task
-        S2["Signaler questions sans réponse / incohérences"]:::task
-        S3["Mettre à jour les indicateurs"]:::task
+    subgraph SYS["System"]
+        S1["Aggregate statistics and indicators"]:::task
+        S2["Flag unanswered questions / inconsistencies"]:::task
+        S3["Update indicators"]:::task
     end
 
     Q0 --> Q1 --> S1 --> Q2 --> S2 --> Q3
-    Q3 -->|"Oui"| Q4 --> S3 --> Q1
-    Q3 -->|"Non"| Q5
+    Q3 -->|"Yes"| Q4 --> S3 --> Q1
+    Q3 -->|"No"| Q5
 ```
 
 ### 8.8 Notifications
@@ -840,29 +841,29 @@ flowchart LR
     classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
     classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
 
-    subgraph SYS["Système"]
-        N0(("Événement métier")):::startEvent
-        N1["Créer la notification"]:::task
-        N2["Cibler les destinataires (rôle/utilisateur)"]:::task
-        N3["Stocker + exposer le compteur non-lus"]:::task
+    subgraph SYS["System"]
+        N0(("Business event")):::startEvent
+        N1["Create the notification"]:::task
+        N2["Target recipients (role/user)"]:::task
+        N3["Store + expose unread counter"]:::task
     end
 
-    subgraph U["Utilisateur"]
-        U1["Consulter le centre de notifications"]:::task
-        U2{"Action ?"}:::gate
-        U3["Marquer une notification comme lue"]:::task
-        U4["Tout marquer comme lu"]:::task
-        U5["Ouvrir l'élément concerné"]:::task
-        U6(("Fin")):::endEvent
+    subgraph U["User"]
+        U1["Open the notification center"]:::task
+        U2{"Action?"}:::gate
+        U3["Mark one notification as read"]:::task
+        U4["Mark all as read"]:::task
+        U5["Open the related item"]:::task
+        U6(("End")):::endEvent
     end
 
     N0 --> N1 --> N2 --> N3 --> U1 --> U2
-    U2 -->|"Lire"| U3 --> U6
-    U2 -->|"Tout lire"| U4 --> U6
-    U2 -->|"Ouvrir"| U5 --> U6
+    U2 -->|"Read"| U3 --> U6
+    U2 -->|"Read all"| U4 --> U6
+    U2 -->|"Open"| U5 --> U6
 ```
 
-### 8.9 Administration et configuration (dont chatbot)
+### 8.9 Administration and configuration (including chatbot)
 
 ```mermaid
 flowchart LR
@@ -871,163 +872,161 @@ flowchart LR
     classDef task fill:#f0fdfa,stroke:#0f766e,stroke-width:1px
     classDef gate fill:#fff7ed,stroke:#ea580c,stroke-width:1px
 
-    subgraph ADM["Administrateur"]
-        A0(("Début")):::startEvent
-        A1["Ouvrir l'administration"]:::task
-        A2{"Action ?"}:::gate
-        A3["Gérer utilisateurs / rôles"]:::task
-        A4["Gérer catégories / référentiels"]:::task
-        A5["Gérer documents PDF"]:::task
-        A6["Configurer le chatbot (nom, accueil, suggestions, comportement)"]:::task
-        A7["Configurer formulaires / DLP / seuils"]:::task
-        A8(("Fin")):::endEvent
+    subgraph ADM["Administrator"]
+        A0(("Start")):::startEvent
+        A1["Open administration"]:::task
+        A2{"Action?"}:::gate
+        A3["Manage users / roles"]:::task
+        A4["Manage categories / reference data"]:::task
+        A5["Manage PDF documents"]:::task
+        A6["Configure chatbot (name, welcome, suggestions, behavior)"]:::task
+        A7["Configure forms / DLP / thresholds"]:::task
+        A8(("End")):::endEvent
     end
 
-    subgraph SYS["Système"]
-        S1["Valider et persister la configuration"]:::task
-        S2["Appliquer côté interface / API"]:::task
-        S3["Journaliser / contrôler les accès"]:::task
+    subgraph SYS["System"]
+        S1["Validate and persist configuration"]:::task
+        S2["Apply on UI / API side"]:::task
+        S3["Audit / enforce access control"]:::task
     end
 
     A0 --> A1 --> A2
-    A2 -->|"Utilisateurs"| A3 --> S1
-    A2 -->|"Catégories"| A4 --> S1
+    A2 -->|"Users"| A3 --> S1
+    A2 -->|"Categories"| A4 --> S1
     A2 -->|"Documents"| A5 --> S1
     A2 -->|"Chatbot"| A6 --> S1
-    A2 -->|"Paramètres"| A7 --> S1
+    A2 -->|"Settings"| A7 --> S1
     S1 --> S2 --> S3 --> A8
 ```
 
 ---
 
----
-
 <a id="securite"></a>
 
-## 9. Sécurité et confidentialité
+## 9. Security and privacy
 
-| Risque | Mesure |
+| Risk | Mitigation |
 |---|---|
-| Accès non autorisé | JWT, refresh token, contrôle des rôles et privilèges. |
-| Vol de jeton | Durée d'accès courte (15 minutes), cookies HTTP-only. |
-| Abus de l'assistant | Limitation à 20 requêtes par minute et par utilisateur. |
-| Fuite de données personnelles | Contrôle DLP à la saisie, règles de blocage, revue des journaux. |
-| Hallucination | Sources officielles uniquement, seuils de pertinence, refus explicite. |
-| Document non validé | Approbation obligatoire avant exposition au RAG. |
-| Fuite de secrets | Variables d'environnement, aucun secret versionné. |
-| Écoute réseau | HTTPS en production, CORS restreint aux origines autorisées. |
-| Traçabilité | Audit par empreinte SHA-256, sans contenu sensible en clair. |
+| Unauthorized access | JWT, refresh token, role and privilege control. |
+| Token theft | Short access-token lifetime (15 minutes), HTTP-only cookies. |
+| Assistant abuse | 20 requests per minute per user limit. |
+| Personal-data leakage | DLP check at input, blocking rules, log review. |
+| Hallucination | Official sources only, relevance thresholds, explicit refusal. |
+| Unvalidated document | Mandatory approval before RAG exposure. |
+| Secret leakage | Environment variables, no committed secrets. |
+| Network interception | HTTPS in production, CORS restricted to allowed origins. |
+| Traceability | SHA-256 audit fingerprint, no sensitive plain-text content. |
 
-Principes complémentaires :
+Additional principles:
 
-- Le front-end n'est jamais considéré comme une frontière de sécurité.
-- Les documents PDF ne sont pas stockés en base : ils résident dans un répertoire dédié, nommés par leur empreinte SHA-256.
-- Les réponses de l'assistant comportent un avertissement invitant à vérifier la source officielle.
-- Les journaux d'audit ne contiennent ni question en clair ni donnée personnelle.
+- The front end is never treated as a security boundary.
+- PDF documents are not stored in the database: they live in a dedicated directory, named by their SHA-256 fingerprint.
+- Assistant answers include a warning inviting users to verify the official source.
+- Audit logs contain neither the plain-text question nor personal data.
 
 ---
 
 <a id="api"></a>
 
-## 10. API back-end
+## 10. Back-end API
 
-### 10.1 Authentification
+### 10.1 Authentication
 
-| Méthode | Endpoint | Description |
+| Method | Endpoint | Description |
 |---|---|---|
-| `POST` | `/api/v1/auth/register` | Inscription. |
-| `POST` | `/api/v1/auth/authenticate` | Connexion et délivrance des jetons. |
-| `POST` | `/api/v1/auth/refresh-token` | Renouvellement du jeton. |
-| `POST` | `/api/v1/auth/refresh-token-cookie` | Renouvellement via cookie. |
-| `GET` | `/api/v1/auth/info` | Informations sur la session. |
-| `POST` | `/api/v1/auth/logout` | Déconnexion. |
+| `POST` | `/api/v1/auth/register` | Registration. |
+| `POST` | `/api/v1/auth/authenticate` | Sign-in and token issuance. |
+| `POST` | `/api/v1/auth/refresh-token` | Token refresh. |
+| `POST` | `/api/v1/auth/refresh-token-cookie` | Cookie-based refresh. |
+| `GET` | `/api/v1/auth/info` | Session information. |
+| `POST` | `/api/v1/auth/logout` | Sign-out. |
 
-### 10.2 Domaines métier
+### 10.2 Business domains
 
-| Domaine | Base | Fonctions principales |
+| Domain | Base path | Main functions |
 |---|---|---|
-| Utilisateurs | `/api/v1/admin/users` | Liste, création, mise à jour, mot de passe. |
-| Catégories | `/api/v1/admin/categories` | Liste, recherche, création, mise à jour, suppression. |
-| Questions | `/api/v1/questions` | Recherche paginée, création, mise à jour, statistiques, couverture. |
-| Réponses officielles | `/api/v1/qa` | Recherche, consultation, création, mise à jour, statistiques. |
-| Signalements | `/api/v1/reports` | Liste et création. |
-| Notifications | `/api/v1/notifications` | Flux, marquage lu, tout marquer comme lu. |
-| Base documentaire | `/api/v1/admin/kb/documents` | Import, liste, réindexation, approbation, segments, suppression. |
+| Users | `/api/v1/admin/users` | List, create, update, password. |
+| Categories | `/api/v1/admin/categories` | List, search, create, update, delete. |
+| Questions | `/api/v1/questions` | Paginated search, create, update, statistics, coverage. |
+| Official answers | `/api/v1/qa` | Search, view, create, update, statistics. |
+| Reports | `/api/v1/reports` | List and create. |
+| Notifications | `/api/v1/notifications` | Feed, mark as read, mark all as read. |
+| Knowledge base | `/api/v1/admin/kb/documents` | Import, list, reindex, approve, chunks, delete. |
 | Assistant | `/api/v1/chat` | `POST /answer`, `GET /search`. |
 
-Tous les endpoints sont protégés par JWT et soumis aux rôles et privilèges. Les erreurs suivent un format JSON uniforme.
+All endpoints are protected by JWT and subject to roles and privileges. Errors follow a consistent JSON format.
 
-### 10.3 Documentation interactive et observabilité
+### 10.3 Interactive documentation and observability
 
-| Endpoint | Accès | Description |
+| Endpoint | Access | Description |
 |---|---|---|
-| `/v3/api-docs` | public | Spécification OpenAPI 3.1 générée par springdoc 3 (36 chemins documentés). |
-| `/swagger-ui.html` | public | Console Swagger UI pour explorer et tester l'API. |
-| `/actuator/health` | public | État global (`{"status":"UP"}`) ; sondes `/actuator/health/liveness` et `/actuator/health/readiness` ; sert de healthcheck Docker et de sonde CI. |
-| `/actuator/health` (jeton ADMIN) | `ADMIN` | Détail des composants (base de données, espace disque). |
-| `/actuator/info` | `ADMIN` | Métadonnées applicatives et de build (`build-info`). |
+| `/v3/api-docs` | public | OpenAPI 3.1 specification generated with springdoc 3 (36 documented paths). |
+| `/swagger-ui.html` | public | Swagger UI console to explore and test the API. |
+| `/actuator/health` | public | Overall status (`{"status":"UP"}`); liveness/readiness probes; used as Docker healthcheck and CI probe. |
+| `/actuator/health` (ADMIN token) | `ADMIN` | Component details (database, disk space). |
+| `/actuator/info` | `ADMIN` | Application and build metadata (`build-info`). |
 
-Seuls `health` et `info` sont exposés ; les autres endpoints Actuator sont masqués.
+Only `health` and `info` are exposed; other Actuator endpoints are hidden.
 
 ---
 
 <a id="stack"></a>
 
-## 11. Stack technique
+## 11. Tech stack
 
-### Front-end
+### Front end
 
-| Composant | Technologie |
+| Component | Technology |
 |---|---|
 | Framework | React 18 |
-| Langage | TypeScript strict |
+| Language | Strict TypeScript |
 | Build | Vite |
-| Styles | Tailwind CSS |
-| Qualité | ESLint, budgets de performance |
-| Tests E2E | Playwright (Chromium, stack réelle) |
-| Internationalisation | Dictionnaire FR/AR, RTL |
+| Styling | Tailwind CSS |
+| Quality | ESLint, performance budgets |
+| E2E tests | Playwright (Chromium, real stack) |
+| Internationalization | FR/AR dictionary, RTL |
 
-### Back-end
+### Back end
 
-| Composant | Technologie |
+| Component | Technology |
 |---|---|
-| Langage | Java 17 |
+| Language | Java 17 |
 | Framework | Spring Boot 4.0.1 |
-| Sécurité | Spring Security 7, JWT (jjwt) |
-| Persistance | Spring Data JPA, Hibernate |
-| Base de données | PostgreSQL, pgvector |
+| Security | Spring Security 7, JWT (jjwt) |
+| Persistence | Spring Data JPA, Hibernate |
+| Database | PostgreSQL, pgvector |
 | Migrations | Flyway |
-| PDF et OCR | Apache PDFBox, Tess4J / Tesseract |
-| Embeddings | Ollama, modèle `bge-m3` |
-| Documentation API | SpringDoc OpenAPI 3.3.1 (Swagger UI, `/v3/api-docs`) |
-| Observabilité | Spring Boot Actuator (`/actuator/health`, `/actuator/info`, sondes liveness/readiness) |
+| PDF and OCR | Apache PDFBox, Tess4J / Tesseract |
+| Embeddings | Ollama, `bge-m3` model |
+| API documentation | SpringDoc OpenAPI 3.3.1 (Swagger UI, `/v3/api-docs`) |
+| Observability | Spring Boot Actuator (`/actuator/health`, `/actuator/info`, liveness/readiness probes) |
 
 ---
 
 <a id="structure"></a>
 
-## 12. Structure du dépôt
+## 12. Repository structure
 
 ```text
 .
-├── README.md                     Documentation de référence (FR)
-├── README.en.md                  Reference documentation (EN)
+├── README.md                     Reference documentation (EN)
+├── README.fr.md                  Documentation de référence (FR)
 ├── LICENSE
-├── docker-compose.yml            Stack complète en une commande (PostgreSQL, backend, frontend, seed, profil IA optionnel)
-├── .env.example                  Variables d'environnement (Docker)
-├── .github/workflows/ci.yml      CI : backend, frontend, E2E & RAG
+├── docker-compose.yml            Full one-command stack (PostgreSQL, backend, frontend, seed, optional AI profile)
+├── .env.example                  Environment variables (Docker)
+├── .github/workflows/ci.yml      CI: backend, frontend, E2E & RAG
 ├── docs/
-│   ├── demo.md                   Démo guidée pas à pas (10 min, résultats attendus)
-│   ├── evaluation/               Rapport d'évaluation RAG de référence (Markdown + JSON)
-│   └── adr/                      Décisions d'architecture (ADR-0001 à ADR-0009)
-├── scripts/rag-eval/             Harnais Python et jeu de 19 questions RAG étiquetées
+│   ├── demo.md                   Step-by-step guided demo (10 min, expected results)
+│   ├── evaluation/               Reference RAG evaluation report (Markdown + JSON)
+│   └── adr/                      Architecture decisions (ADR-0001 to ADR-0009)
+├── scripts/rag-eval/             Python harness and 19-question labeled RAG dataset
 ├── chatbot-frontend/
-│   ├── README.md / README.en.md
-│   ├── Dockerfile · nginx.conf   Build de production + reverse proxy /api (SSE sans buffering)
+│   ├── README.md / README.fr.md
+│   ├── Dockerfile · nginx.conf   Production build + /api reverse proxy (SSE without buffering)
 │   ├── playwright.config.ts
-│   ├── e2e/                      Tests E2E Playwright : auth, assistant, DLP, administration
+│   ├── e2e/                      Playwright E2E tests: auth, assistant, DLP, administration
 │   ├── docs/
-│   │   ├── README.md / README.en.md
+│   │   ├── README.md / README.fr.md
 │   │   ├── notifications.md
 │   │   ├── roadmap.md
 │   │   ├── performance/
@@ -1039,8 +1038,8 @@ Seuls `health` et `info` sont exposés ; les autres endpoints Actuator sont masq
 │       ├── features/
 │       └── lib/
 └── chatbot-backend/
-    ├── readme.md / readme.en.md
-    ├── Dockerfile                Build multi-stage Maven, Tesseract fra+ara, utilisateur non-root
+    ├── readme.md / readme.fr.md
+    ├── Dockerfile                Multi-stage Maven build, Tesseract fra+ara, non-root user
     ├── pom.xml
     └── src/
         ├── main/java/dz/benkadourkhaled/security/
@@ -1060,39 +1059,39 @@ Seuls `health` et `info` sont exposés ; les autres endpoints Actuator sont masq
 
 <a id="installation"></a>
 
-## 13. Installation et démarrage
+## 13. Installation and startup
 
-### 13.1 Démarrage rapide avec Docker (démo complète)
+### 13.1 Quick start with Docker (full demo)
 
-Prérequis : Docker avec le plugin Compose. Aucune installation locale de Java, Node, PostgreSQL ou Tesseract n'est nécessaire.
+Prerequisite: Docker with the Compose plugin. No local Java, Node, PostgreSQL, or Tesseract installation required.
 
 ```bash
 docker compose up -d --build
 ```
 
-| Service | Rôle | Accès |
+| Service | Role | Access |
 |---|---|---|
-| `frontend` | Build React servi par nginx, reverse proxy `/api` (streaming SSE sans buffering) | `http://localhost:8080` |
-| `backend` | API Spring Boot 4 (image multi-stage, OCR Tesseract `fra+ara`) | `http://localhost:8086` |
-| `postgres` | PostgreSQL 17 + pgvector, volume persistant `pgdata` | `localhost:5433` (hôte) |
-| `seed` | Charge les comptes, questions et Q/R de démonstration (idempotent) | — |
+| `frontend` | React build served by nginx, `/api` reverse proxy (SSE streaming without buffering) | `http://localhost:8080` |
+| `backend` | Spring Boot 4 API (multi-stage image, Tesseract OCR `fra+ara`) | `http://localhost:8086` |
+| `postgres` | PostgreSQL 17 + pgvector, persistent `pgdata` volume | `localhost:5433` (host) |
+| `seed` | Loads demo accounts, questions, and Q&As (idempotent) | — |
 
-- Les PDF importés sont persistés dans le volume `kbdata` (`/data/kb-documents`).
-- Attendre la fin du chargement initial (`docker compose logs -f seed`), puis ouvrir `http://localhost:8080` avec les comptes de démonstration ci-dessous.
-- **Embeddings vectoriels (optionnel)** : copier `.env.example` en `.env`, y mettre `KB_EMBEDDING_ENABLED=true` et `OLLAMA_BASE_URL=http://ollama:11434`, puis lancer `docker compose --profile ai up -d --build` (télécharge `bge-m3`).
-- Arrêt : `docker compose down` (ajouter `-v` pour effacer les volumes et repartir d'une base vierge).
+- Imported PDFs are persisted in the `kbdata` volume (`/data/kb-documents`).
+- Wait for initial seeding to complete (`docker compose logs -f seed`), then open `http://localhost:8080` with the demo accounts below.
+- **Vector embeddings (optional)**: copy `.env.example` to `.env`, set `KB_EMBEDDING_ENABLED=true` and `OLLAMA_BASE_URL=http://ollama:11434`, then run `docker compose --profile ai up -d --build` (downloads `bge-m3`).
+- Stop: `docker compose down` (add `-v` to remove volumes and start from a clean database).
 
-### 13.2 Prérequis
+### 13.2 Prerequisites
 
-- Node.js 18 ou supérieur (recommandé : 20 ou supérieur).
+- Node.js 18 or higher (recommended: 20 or higher).
 - npm.
-- JDK 17 ou supérieur.
-- Maven 3.9 ou supérieur, ou le wrapper fourni.
-- PostgreSQL avec les extensions `vector` et `pg_trgm`.
-- Tesseract OCR avec les données `fra` et `ara` (OCR des documents scannés).
-- Ollama avec le modèle d'embedding `bge-m3` (indexation et recherche vectorielle).
+- JDK 17 or higher.
+- Maven 3.9 or higher, or the provided wrapper.
+- PostgreSQL with the `vector` and `pg_trgm` extensions.
+- Tesseract OCR with `fra` and `ara` data (for scanned documents).
+- Ollama with the `bge-m3` embedding model (for indexing and vector search).
 
-### 13.3 Préparation de la base
+### 13.3 Database setup
 
 ```sql
 CREATE DATABASE db_security;
@@ -1101,9 +1100,9 @@ CREATE EXTENSION IF NOT EXISTS vector;
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 ```
 
-Les tables et index sont créés au démarrage par Hibernate et Flyway.
+Tables and indexes are created at startup by Hibernate and Flyway.
 
-### 13.4 Back-end
+### 13.4 Back end
 
 ```powershell
 cd ".\chatbot-backend"
@@ -1111,9 +1110,9 @@ $env:POSTGRES_PASSWORD="postgres"
 mvn spring-boot:run
 ```
 
-API : `http://localhost:8086`
+API: `http://localhost:8086`
 
-### 13.5 Front-end
+### 13.5 Front end
 
 ```powershell
 cd ".\chatbot-frontend"
@@ -1121,19 +1120,19 @@ npm install
 npm run dev
 ```
 
-Application : `http://localhost:5173`
+App: `http://localhost:5173`
 
-### 13.6 Comptes de démonstration
+### 13.6 Demo accounts
 
-| Rôle | Adresse e-mail | Mot de passe |
+| Role | Email | Password |
 |---|---|---|
 | Agent | `agent@demo.example` | `agent123` |
-| Superviseur | `superviseur@demo.example` | `super123` |
-| Administrateur | `admin@demo.example` | `admin123` |
+| Supervisor | `superviseur@demo.example` | `super123` |
+| Administrator | `admin@demo.example` | `admin123` |
 
-> Ces comptes sont destinés exclusivement aux environnements de développement et de démonstration.
+> These accounts are for development and demo environments only.
 
-Pour une visite guidée écran par écran (questions à poser, résultats attendus, preuves automatisées), suivre la [**démo guidée**](docs/demo.md).
+For a screen-by-screen walkthrough (questions to ask, expected results, automated proof), follow the [**guided demo**](docs/demo.md).
 
 ---
 
@@ -1141,80 +1140,79 @@ Pour une visite guidée écran par écran (questions à poser, résultats attend
 
 ## 14. Configuration
 
-### 14.1 Variables d'environnement
+### 14.1 Environment variables
 
-| Variable | Description | Valeur par défaut |
+| Variable | Description | Default |
 |---|---|---|
-| `POSTGRES_PASSWORD` | Mot de passe PostgreSQL. | Requis |
-| `KB_STORAGE_DIR` | Répertoire de stockage des PDF. | `target/kb-documents` |
-| `KB_TESSDATA_DIR` | Répertoire des données Tesseract. | `tessdata` |
-| `KB_OCR_ENABLED` | Active l'OCR. | `true` |
-| `KB_OCR_LANGUAGES` | Langues OCR. | `fra+ara` |
-| `KB_EMBEDDING_ENABLED` | Active la génération d'embeddings. | `true` |
-| `OLLAMA_BASE_URL` | URL du service Ollama. | `http://localhost:11434` |
-| `OLLAMA_EMBEDDING_MODEL` | Modèle d'embedding. | `bge-m3` |
-| `AI_CHAT_ENABLED` | Active la génération de réponse par LLM. | `false` |
-| `OLLAMA_CHAT_MODEL` | Modèle de génération. | `llama3.2:1b` |
-| `CORS_ALLOWED_ORIGINS` | Origines navigateur autorisées par le backend (séparées par des virgules). | `localhost:4200`, `localhost:5173`, `localhost:5174`, `localhost:4173`, `127.0.0.1:4173`, `localhost:8080`, `127.0.0.1:8080` |
+| `POSTGRES_PASSWORD` | PostgreSQL password. | Required |
+| `KB_STORAGE_DIR` | PDF storage directory. | `target/kb-documents` |
+| `KB_TESSDATA_DIR` | Tesseract data directory. | `tessdata` |
+| `KB_OCR_ENABLED` | Enables OCR. | `true` |
+| `KB_OCR_LANGUAGES` | OCR languages. | `fra+ara` |
+| `KB_EMBEDDING_ENABLED` | Enables embedding generation. | `true` |
+| `OLLAMA_BASE_URL` | Ollama service URL. | `http://localhost:11434` |
+| `OLLAMA_EMBEDDING_MODEL` | Embedding model. | `bge-m3` |
+| `AI_CHAT_ENABLED` | Enables LLM answer generation. | `false` |
+| `OLLAMA_CHAT_MODEL` | Generation model. | `llama3.2:1b` |
+| `CORS_ALLOWED_ORIGINS` | Browser origins allowed by the backend (comma-separated). | `localhost:4200`, `localhost:5173`, `localhost:5174`, `localhost:4173`, `127.0.0.1:4173`, `localhost:8080`, `127.0.0.1:8080` |
 
-### 14.2 Paramètres applicatifs
+### 14.2 Application settings
 
-| Paramètre | Valeur | Description |
+| Setting | Value | Description |
 |---|---|---|
-| `server.port` | `8086` | Port de l'API. |
-| `spring.datasource.url` | `jdbc:postgresql://localhost:5432/db_security` | Base de données. |
-| `application.security.jwt.expiration` | `900000` | Durée du jeton d'accès, en millisecondes. |
-| `application.security.jwt.refresh-token.expiration` | `1296000000` | Durée du refresh token, en millisecondes. |
-| `spring.servlet.multipart.max-file-size` | `20MB` | Taille maximale d'un PDF. |
-| `application.kb.ocr-max-pages` | `300` | Nombre maximal de pages OCR. |
-| `application.kb.chunk-size` | `700` | Taille des segments. |
-| `application.kb.chunk-overlap` | `120` | Chevauchement des segments. |
-| `application.ai.embedding-dimensions` | `1024` | Dimension des vecteurs. |
-| `management.endpoints.web.exposure.include` | `health,info` | Endpoints Actuator exposés (les autres sont masqués). |
-| `management.endpoint.health.show-details` | `when_authorized` (rôle `ADMIN`) | Détail des composants de santé réservé aux administrateurs. |
-| `application.security.cors.allowed-origins` | `localhost:4200`, `localhost:5173`, `localhost:5174`, `localhost:4173`, `127.0.0.1:4173`, `localhost:8080`, `127.0.0.1:8080` | Origines CORS acceptées (le navigateur envoie `Origin` même derrière le reverse proxy). |
+| `application.chat.qa-min-score` | `0.45` | Minimum Q&A score. |
+| `application.chat.qa-min-coverage` | `0.50` | Minimum Q&A coverage. |
+| `application.chat.vector-min-similarity` | `0.40` | Minimum chunk similarity. |
+| `application.chat.chunk-min-coverage` | `0.34` | Minimum chunk coverage. |
+| `application.chat.max-context-chunks` | `8` | Maximum context chunks. |
+| `application.chat.rate-limit-max-requests` | `20` | Requests per minute per user. |
+| `application.ai.chat.enabled` | `false` | Enable LLM generation. |
+| `application.kb.max-pages-per-pdf` | `300` | PDF page limit. |
+| `management.endpoints.web.exposure.include` | `health,info` | Exposed Actuator endpoints (others are hidden). |
+| `management.endpoint.health.show-details` | `when_authorized` (role `ADMIN`) | Health component details reserved for administrators. |
+| `application.security.cors.allowed-origins` | `localhost:4200`, `localhost:5173`, `localhost:5174`, `localhost:4173`, `127.0.0.1:4173`, `localhost:8080`, `127.0.0.1:8080` | Allowed CORS origins (the browser sends `Origin` even behind a reverse proxy). |
 
-> La clé JWT fournie dans la configuration de développement doit être remplacée dans tout environnement partagé ou de production.
+> The JWT key provided in the development configuration must be replaced in any shared or production environment.
 
 ---
 
 <a id="verification"></a>
 
-## 15. Vérification et tests
+## 15. Verification and tests
 
-### Front-end
+### Front end
 
 ```powershell
 cd ".\chatbot-frontend"
 npm run verify
 ```
 
-Cette commande exécute la vérification TypeScript, ESLint, le build de production et le contrôle des budgets de performance.
+This command runs TypeScript checks, ESLint, the production build, and performance budget checks.
 
-### Back-end
+### Back end
 
 ```powershell
 cd ".\chatbot-backend"
 mvn test
 ```
 
-La suite (49 tests) couvre notamment la sécurité, la détection de langue, la pertinence des Q/R, le découpage documentaire, le filtrage anti-hallucination, la recherche hybride, les salutations FR/AR (`ChatServiceImplTest`) et l'exposition contrôlée des endpoints Actuator et OpenAPI (`PlatformEndpointsTest`).
+The suite (49 tests) covers security, language detection, Q&A relevance, document chunking, anti-hallucination filtering, hybrid search, FR/AR smalltalk (`ChatServiceImplTest`), and the controlled exposure of Actuator and OpenAPI endpoints (`PlatformEndpointsTest`).
 
-### Tests E2E (Playwright)
+### E2E tests (Playwright)
 
-Les scénarios E2E s'exécutent contre la vraie stack : build de production du front-end servi par `vite preview` (proxy `/api`), API Spring Boot et PostgreSQL seedé.
+E2E scenarios run against the real stack: production front-end build served by `vite preview` (proxy `/api`), Spring Boot API, and a seeded PostgreSQL database.
 
-Prérequis :
+Prerequisites:
 
-- backend démarré sur `http://localhost:8086` (surchargeable via `E2E_API_URL` et `API_PROXY_TARGET`) ;
-- base initialisée, puis comptes et Q/R de démonstration chargés :
+- backend running on `http://localhost:8086` (override with `E2E_API_URL` and `API_PROXY_TARGET`);
+- database initialized, then demo accounts and Q&As loaded:
 
 ```powershell
 psql -U postgres -d db_security -f .\chatbot-backend\src\main\resources\db\seed-test-users.sql
 psql -U postgres -d db_security -f .\chatbot-backend\src\main\resources\db\seed-questions.sql
 ```
 
-- navigateur Playwright installé :
+- Playwright browser installed:
 
 ```powershell
 cd ".\chatbot-frontend"
@@ -1222,93 +1220,100 @@ npx playwright install chromium
 npm run e2e
 ```
 
-Playwright construit le front-end, démarre `vite preview` sur `http://127.0.0.1:4173` s'il n'écoute pas déjà, puis exécute les 8 scénarios :
+Playwright builds the front end, starts `vite preview` on `http://127.0.0.1:4173` if it is not already listening, then runs the 8 scenarios:
 
-| Fichier | Couverture |
+| File | Coverage |
 |---|---|
-| `e2e/auth.spec.ts` | Refus d'identifiants invalides, RBAC agent (pas d'accès au paramétrage), déconnexion. |
-| `e2e/chatbot.spec.ts` | Réponse officielle en streaming SSE avec bloc sources masqué par défaut, refus `NO_ANSWER` hors source, question en arabe rendue en RTL, blocage DLP avant appel réseau. |
-| `e2e/admin.spec.ts` | Chatbot configurable (activation du bloc sources, persistance au rechargement, effet côté assistant) et console Documents PDF. |
+| `e2e/auth.spec.ts` | Invalid-credential rejection, agent RBAC (no access to settings), sign-out. |
+| `e2e/chatbot.spec.ts` | Official SSE-streamed answer with sources block hidden by default, `NO_ANSWER` refusal out of scope, Arabic question rendered RTL, DLP blocking before any network call. |
+| `e2e/admin.spec.ts` | Configurable chatbot (enable sources block, persistence after reload, effect on assistant) and PDF documents console. |
 
-Options utiles : `npm run e2e:headed` (navigateur visible), `npm run e2e:report` (rapport HTML), `E2E_API_URL` / `API_PROXY_TARGET` / `E2E_PORT` (cibles alternatives). En cas d'échec, trace, capture et vidéo sont conservées dans `test-results/`.
+Useful options: `npm run e2e:headed` (visible browser), `npm run e2e:report` (HTML report), `E2E_API_URL` / `API_PROXY_TARGET` / `E2E_PORT` (alternative targets). On failure, trace, screenshot, and video are kept in `test-results/`.
 
-### Évaluation RAG
+### RAG evaluation
 
-Le harnais [`scripts/rag-eval/run.py`](scripts/rag-eval/run.py) (Python 3, bibliothèque standard uniquement) rejoue **19 questions étiquetées** contre l'API réelle (`POST /api/v1/chat/answer`) et vérifie pour chacune le mode de réponse, la langue détectée, la Q/R officielle citée et l'absence de toute source pour les refus :
+The [`scripts/rag-eval/run.py`](scripts/rag-eval/run.py) harness (Python 3, standard library only) replays **19 labeled questions** against the real API (`POST /api/v1/chat/answer`) and checks, for each one, the answer mode, detected language, cited official Q&A, and the absence of any source for refusals:
 
-- 10 `OFFICIAL_QA` : Q/R publiées en français et en arabe, dont une reformulation ;
-- 3 `SMALLTALK` : salutations FR/AR, dont « سلام » ;
-- 6 `NO_ANSWER` : 2 questions hors corpus et 4 Q/R au statut brouillon (jamais exposées).
+- 10 `OFFICIAL_QA`: published Q&As in French and Arabic, including one rephrasing;
+- 3 `SMALLTALK`: FR/AR greetings, including "سلام";
+- 6 `NO_ANSWER`: 2 out-of-corpus questions and 4 draft-status Q&As (never exposed).
 
 ```bash
 python3 scripts/rag-eval/run.py --base-url http://localhost:8086
 ```
 
-Le script produit un rapport Markdown (et JSON sur demande), avec latences moyenne/p95 et détail par question. **Dernier run local : 19/19 (100 %), latence moyenne ≈ 29 ms, p95 ≈ 40 ms** (embeddings désactivés) — rapport versionné : [`docs/evaluation/rag-eval-report.md`](docs/evaluation/rag-eval-report.md). Format du jeu et options : [`scripts/rag-eval/README.md`](scripts/rag-eval/README.md).
+The script produces a Markdown report (and JSON on request), with average/p95 latency and per-question detail. **Latest local run: 19/19 (100%), average latency ≈ 29 ms, p95 ≈ 40 ms** (embeddings disabled) — versioned report: [`docs/evaluation/rag-eval-report.md`](docs/evaluation/rag-eval-report.md). Dataset format and options: [`scripts/rag-eval/README.md`](scripts/rag-eval/README.md).
 
-### Intégration continue
+### Continuous integration
 
-Le workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) exécute trois jobs à chaque push sur `main` et sur chaque pull request :
+The [`.github/workflows/ci.yml`](.github/workflows/ci.yml) workflow runs three jobs on every push to `main` and on every pull request:
 
-- **Backend** : PostgreSQL/pgvector en service + `mvn test` (49 tests) et rapports Surefire en artefact ;
-- **Frontend** : `npm ci` + `npm run verify` ;
-- **E2E & RAG** : build du jar, démarrage du backend (sonde `/actuator/health`), seed des comptes et Q/R, **évaluation RAG** (rapport publié en artefact et dans le résumé du run, gate bloquant en fin de job), `npx playwright test` (8 scénarios) et rapport Playwright en artefact.
+- **Backend**: PostgreSQL/pgvector service + `mvn test` (49 tests) and Surefire report artifacts;
+- **Frontend**: `npm ci` + `npm run verify`;
+- **E2E & RAG**: jar build, backend startup (`/actuator/health` probe), demo account/Q&A seed, **RAG evaluation** (report published as artifact and in the run summary, blocking gate at the end of the job), `npx playwright test` (8 scenarios), and Playwright report artifact.
 
 ---
 
 <a id="documentation"></a>
 
-## 16. Documentation associée
+## 16. Related documentation
 
-| Document | Contenu |
+| Document | Content |
 |---|---|
-| [`chatbot-frontend/README.md`](chatbot-frontend/README.md) | Documentation du front-end, captures et scripts (FR). |
-| [`chatbot-frontend/README.en.md`](chatbot-frontend/README.en.md) | Front-end documentation (EN). |
-| [`chatbot-frontend/docs/README.md`](chatbot-frontend/docs/README.md) | Index de la documentation front-end. |
-| [`chatbot-frontend/docs/notifications.md`](chatbot-frontend/docs/notifications.md) | Spécification du centre de notifications. |
-| [`chatbot-frontend/docs/roadmap.md`](chatbot-frontend/docs/roadmap.md) | Feuille de route et état d'avancement. |
-| [`chatbot-frontend/docs/performance/README.md`](chatbot-frontend/docs/performance/README.md) | Méthode et outils de performance. |
-| [`chatbot-frontend/docs/performance/budgets.md`](chatbot-frontend/docs/performance/budgets.md) | Budgets de poids et de Web Vitals. |
-| [`chatbot-backend/readme.md`](chatbot-backend/readme.md) | Documentation de l'API back-end (FR). |
-| [`chatbot-backend/readme.en.md`](chatbot-backend/readme.en.md) | Back-end API documentation (EN). |
-| [`docs/demo.md`](docs/demo.md) | Démo guidée pas à pas : comptes, parcours agent/superviseur/admin, résultats attendus, dépannage. |
-| [`docs/releases/v1.0-demo.md`](docs/releases/v1.0-demo.md) | Notes de version `v1.0-demo` (périmètre, preuves, limites, démarrage). |
-| [`docs/evaluation/rag-eval-report.md`](docs/evaluation/rag-eval-report.md) | Rapport de référence de l'évaluation RAG (19 questions, 100 %, latences). |
-| [`scripts/rag-eval/README.md`](scripts/rag-eval/README.md) | Harnais d'évaluation RAG : options, format du jeu de questions, cadence. |
-| [`docs/adr/README.md`](docs/adr/README.md) | Décisions d'architecture (ADR-0001 à ADR-0009) : RAG sourcé, pgvector, SSE, sécurité, approbation documentaire, licence, E2E/CI, observabilité/OpenAPI, évaluation RAG (FR/EN). |
+| [`README.md`](README.md) | Project README (English). |
+| [`README.fr.md`](README.fr.md) | README du projet (français). |
+| [`chatbot-frontend/README.md`](chatbot-frontend/README.md) | Front-end documentation, screenshots, and scripts (English). |
+| [`chatbot-frontend/README.fr.md`](chatbot-frontend/README.fr.md) | Front-end documentation (French). |
+| [`chatbot-frontend/docs/README.md`](chatbot-frontend/docs/README.md) | Front-end documentation index (English). |
+| [`chatbot-frontend/docs/README.fr.md`](chatbot-frontend/docs/README.fr.md) | Front-end documentation index (French). |
+| [`chatbot-frontend/docs/notifications.md`](chatbot-frontend/docs/notifications.md) | Notification center specification (French). |
+| [`chatbot-frontend/docs/roadmap.md`](chatbot-frontend/docs/roadmap.md) | Roadmap and progress status (French). |
+| [`chatbot-frontend/docs/performance/README.md`](chatbot-frontend/docs/performance/README.md) | Performance method and tooling (French). |
+| [`chatbot-frontend/docs/performance/budgets.md`](chatbot-frontend/docs/performance/budgets.md) | Size and Web Vitals budgets (French). |
+| [`chatbot-backend/readme.md`](chatbot-backend/readme.md) | Back-end API documentation (English). |
+| [`chatbot-backend/readme.fr.md`](chatbot-backend/readme.fr.md) | Back-end API documentation (French). |
+| [`docs/demo.md`](docs/demo.md) | Step-by-step guided demo: accounts, agent/supervisor/admin walkthroughs, expected results, troubleshooting (French). |
+| [`docs/releases/v1.0-demo.md`](docs/releases/v1.0-demo.md) | `v1.0-demo` release notes: scope, evidence, limits, startup (French). |
+| [`docs/evaluation/rag-eval-report.md`](docs/evaluation/rag-eval-report.md) | Reference RAG evaluation report: 19 questions, 100%, latencies (French). |
+| [`scripts/rag-eval/README.md`](scripts/rag-eval/README.md) | RAG evaluation harness: options, dataset format, pacing (English). |
+| [`scripts/rag-eval/README.fr.md`](scripts/rag-eval/README.fr.md) | RAG evaluation harness (French). |
+| [`docs/adr/README.md`](docs/adr/README.md) | Architecture decisions index (ADR-0001 to ADR-0009, English) — individual records are in French. |
+| [`docs/adr/README.fr.md`](docs/adr/README.fr.md) | Index des décisions d'architecture (ADR-0001 à ADR-0009, français). |
+
+> Documents without an English version are written in French.
 
 ---
 
 <a id="limites"></a>
 
-## 17. Limites et évolutions
+## 17. Limitations and roadmap
 
-### Limites connues
+### Known limitations
 
-- Le corpus documentaire métier réel doit être intégré et calibré (qualité OCR, seuils de pertinence).
-- Les réponses officielles en arabe doivent être complétées et validées.
-- La politique de données personnelles et la liste blanche doivent être formalisées avec les métiers.
-- Le schéma est actuellement maintenu par Hibernate (`ddl-auto: update`) ; une validation stricte des migrations est prévue.
-- La génération de réponse par LLM est désactivée par défaut ; le mode extractif reste la référence.
-- L'évaluation RAG (19 questions) porte sur le corpus de démonstration et s'exécute sans embeddings vectoriels en CI ; le chemin pgvector est couvert par les tests d'intégration back-end.
+- A real business document corpus still needs to be integrated and calibrated (OCR quality, relevance thresholds).
+- Official Arabic answers need to be completed and validated.
+- The personal-data policy and allowlist must be formalized with business stakeholders.
+- The schema is currently maintained by Hibernate (`ddl-auto: update`); strict migration validation is planned.
+- LLM answer generation is disabled by default; extractive mode remains the reference.
+- The RAG evaluation (19 questions) targets the demo corpus and runs without vector embeddings in CI; the pgvector path is covered by back-end integration tests.
 
-### Évolutions prévues
+### Planned improvements
 
-- Industrialisation du déploiement (déploiement hébergé, sauvegardes, supervision).
-- Enrichissement du corpus et calibration continue des seuils.
-- Extension du jeu d'évaluation RAG (documents PDF approuvés, corpus arabe élargi, seuils de latence).
-- Tableaux de bord d'exploitation (métriques Prometheus, traces distribuées).
-- Extension progressive des contrôles de qualité et de couverture documentaire.
+- Deployment industrialization (hosted deployment, backups, monitoring).
+- Corpus enrichment and continuous threshold calibration.
+- RAG evaluation dataset expansion (approved PDF documents, broader Arabic corpus, latency thresholds).
+- Operations dashboards (Prometheus metrics, distributed tracing).
+- Progressive extension of quality and document-coverage checks.
 
 ---
 
 <a id="licence"></a>
 
-## Licence
+## 18. License
 
-Ce projet est publié sous licence **propriétaire — Tous droits réservés** (voir [`LICENSE`](LICENSE)).
+This project is published under a **proprietary — All Rights Reserved** license (see [`LICENSE`](LICENSE)).
 
-Il est visible publiquement à des fins de consultation et d'évaluation (portfolio, revue de recrutement). Toute utilisation, copie, modification, distribution ou exploitation commerciale sans autorisation écrite préalable n'est pas autorisée.
+It is publicly visible for consultation and evaluation purposes (portfolio, recruitment review). Any use, copying, modification, distribution, or commercial exploitation without prior written permission is not allowed.
 
 ---
 
@@ -1316,6 +1321,6 @@ Il est visible publiquement à des fins de consultation et d'évaluation (portfo
 
 **Portail Agent & Guichet**
 
-Documentation de référence du monorepo.
+Monorepo reference documentation.
 
 </div>

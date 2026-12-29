@@ -2,7 +2,7 @@
 
 - **Statut** : Acceptée
 - **Date** : 2026-12-27
-- **Portée** : `LICENSE`, `README.md`
+- **Portée** : `LICENSE`, `README.md` / `README.fr.md`
 
 ## Contexte
 

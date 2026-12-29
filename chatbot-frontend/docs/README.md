@@ -1,31 +1,32 @@
 <p align="right">
-  <a href="README.en.md"><img src="https://img.shields.io/badge/Read%20in-English-0F766E?style=for-the-badge" alt="Read in English"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/English-0F766E?style=for-the-badge" alt="English"></a>
+  <a href="README.fr.md"><img src="https://img.shields.io/badge/Fran%C3%A7ais-94A3B8?style=for-the-badge" alt="Français"></a>
 </p>
 
-# Documentation Front-End — Portail Agent & Guichet
+# Front-End Documentation — Portail Agent & Guichet
 
-Cette section regroupe la documentation technique et fonctionnelle du module front-end (`chatbot-frontend/`).
+This section contains the technical and functional documentation for the front-end module (`chatbot-frontend/`).
 
-> Pour l'architecture globale, la base PostgreSQL/pgvector, le RAG et les BPMN de bout en bout, voir le [README racine](../../README.md).
+> For the overall architecture, the PostgreSQL/pgvector database, RAG, and end-to-end BPMN flows, see the [root README](../../README.md).
 
-## Sommaire
+## Contents
 
 | Document | Description |
 |---|---|
-| [Notifications](notifications.md) | Spécification du centre de notifications : événements, contrat API, modèle de données et comportement UI. |
-| [Feuille de route](roadmap.md) | Plan de livraison, phases, décisions et état d'avancement. |
-| [Performance — Guide](performance/README.md) | Méthode de mesure, règles de performance et outillage. |
-| [Performance — Budgets](performance/budgets.md) | Budgets de poids, payload API et Web Vitals. |
-| [Performance — Baseline](performance/baseline.md) | Mesures de référence. |
-| [Performance — Journal](performance/journal.md) | Historique des optimisations et changements mesurés. |
+| [Notifications](notifications.md) | Notification center specification: events, API contract, data model, and UI behavior. |
+| [Roadmap](roadmap.md) | Delivery plan, phases, decisions, and progress status. |
+| [Performance — Guide](performance/README.md) | Measurement method, performance rules, and tooling. |
+| [Performance — Budgets](performance/budgets.md) | Size, API payload, and Web Vitals budgets. |
+| [Performance — Baseline](performance/baseline.md) | Reference measurements. |
+| [Performance — Journal](performance/journal.md) | History of optimizations and measured changes. |
 
-## Captures d'interface
+## Interface screenshots
 
-Les captures d'écran sont disponibles dans [`screenshots/`](screenshots/) et sont intégrées dans le [README du front-end](../README.md) et le [README racine](../../README.md).
+Screenshots are available in [`screenshots/`](screenshots/) and are included in the [front-end README](../README.md) and the [root README](../../README.md).
 
-## Conventions de documentation
+## Documentation conventions
 
-- **Aucune donnée personnelle** dans la documentation, les captures ou les exemples.
-- Les captures sont réalisées sur des comptes de démonstration.
-- Les documents sont maintenus en français (contenu produit bilingue FR/AR).
-- Toute évolution fonctionnelle doit mettre à jour le README concerné et, si utile, le BPMN correspondant dans le README racine.
+- **No personal data** in documentation, screenshots, or examples.
+- Screenshots are taken with demo accounts.
+- Main READMEs are available in English (default) and French; other documents are maintained in French (product content is bilingual FR/AR).
+- Any functional change must update the relevant README and, when useful, the corresponding BPMN in the root README.

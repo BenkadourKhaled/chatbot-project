@@ -1,12 +1,13 @@
 <div align="center">
 
 <p>
-  <a href="README.en.md"><img src="https://img.shields.io/badge/Read%20in-English-0F766E?style=for-the-badge" alt="Read in English"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/English-0F766E?style=for-the-badge" alt="English"></a>
+  <a href="README.fr.md"><img src="https://img.shields.io/badge/Fran%C3%A7ais-94A3B8?style=for-the-badge" alt="Français"></a>
 </p>
 
-# Front-End — Portail Agent & Guichet
+# Front End — Portail Agent & Guichet
 
-**Interface web React/TypeScript pour la gestion des questions usagers, des réponses officielles et de l'assistance documentaire sourcée.**
+**React/TypeScript web interface for managing user questions, official answers, and source-grounded document assistance.**
 
 `React 18 · TypeScript · Vite · Tailwind CSS · FR / AR (RTL)`
 
@@ -14,296 +15,297 @@
 
 ---
 
-## Présentation
+## Overview
 
-Ce module constitue le **front-end** du monorepo *Portail Agent & Guichet*. Il fournit une interface opérationnelle pour les agents, superviseurs et administrateurs :
+This module is the **front end** of the *Portail Agent & Guichet* monorepo. It provides an operational interface for agents, supervisors, and administrators:
 
-- **Saisie rapide** des questions usagers, avec contrôle DLP côté interface et suggestions ;
-- **Assistant Q/R** (chatbot) sourcé sur les réponses officielles publiées et les documents PDF approuvés, avec streaming, refus sans source et mode smalltalk ;
-- **Réponses officielles** : consultation, recherche, détail, publication et signalement ;
-- **Pilotage** : classement, pipeline, tableau de bord, qualité des données ;
-- **Administration** : utilisateurs, catégories, documents PDF (KB), formulaires, DLP, seuils, raccourcis, et **configuration du chatbot** (nom, accueil FR/AR, suggestions, comportement).
+- **Quick entry** of user questions, with client-side DLP checks and suggestions;
+- **Q&A Assistant** (chatbot) grounded on published official Q&As and approved PDF documents, with streaming, no-source refusal, and smalltalk mode;
+- **Official answers**: browse, search, detail, publish, and report;
+- **Operations**: ranking, pipeline, dashboard, data quality;
+- **Administration**: users, categories, PDF documents (knowledge base), forms, DLP, thresholds, shortcuts, and **chatbot configuration** (name, FR/AR welcome message, suggestions, behavior).
 
-L'interface est **bilingue français/arabe** avec bascule à chaud et mise en page **RTL** complète.
+The interface is **bilingual (French/Arabic)** with live switching and full **RTL** layout.
 
-> **Périmètre** : ce dossier contient uniquement le front-end. L'API Spring Boot, PostgreSQL/pgvector, le RAG et les BPMN sont documentés dans le [README racine](../README.md) et dans [`../chatbot-backend/readme.md`](../chatbot-backend/readme.md).
+> **Scope**: this folder contains the front end only. The Spring Boot API, PostgreSQL/pgvector, RAG, and BPMN flows are documented in the [root README](../README.md) and in [`../chatbot-backend/readme.md`](../chatbot-backend/readme.md).
 
 ---
 
-## Sommaire
+## Contents
 
-- [Aperçu](#aperçu)
-- [Fonctionnalités](#fonctionnalités)
-- [Stack technique](#stack-technique)
-- [Démarrage rapide](#démarrage-rapide)
-- [Comptes de démonstration](#comptes-de-démonstration)
-- [Structure du projet](#structure-du-projet)
-- [Scripts disponibles](#scripts-disponibles)
+- [Preview](#preview)
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Quick start](#quick-start)
+- [Demo accounts](#demo-accounts)
+- [Project structure](#project-structure)
+- [Available scripts](#available-scripts)
+- [E2E tests](#e2e-tests)
 - [Documentation](#documentation)
 
 ---
 
-## Aperçu
+## Preview
 
-Captures réalisées sur les comptes de démonstration, en résolution 1440 × 900, avec des données de démonstration sans donnée personnelle.
+Screenshots taken with demo accounts, at 1440 × 900 resolution, using demo data with no personal information.
 
-### Connexion
+### Sign-in
 
-![Écran de connexion](docs/screenshots/00-login.png)
+![Sign-in screen](docs/screenshots/00-login.png)
 
-### Boîte de bienvenue (premier écran uniquement)
+### Welcome box (first screen only)
 
-La boîte de bienvenue s'affiche uniquement lors de la première arrivée sur l'écran de saisie rapide, puis disparaît après fermeture ou changement d'écran.
+The welcome box is shown only the first time the quick-entry screen is opened, then disappears after it is closed or the screen changes.
 
 **Agent**
 
-![Boîte de bienvenue — Agent](docs/screenshots/agent-quick-entry-onboarding.png)
+![Welcome box — Agent](docs/screenshots/agent-quick-entry-onboarding.png)
 
-**Superviseur**
+**Supervisor**
 
-![Boîte de bienvenue — Superviseur](docs/screenshots/supervisor-quick-entry-onboarding.png)
+![Welcome box — Supervisor](docs/screenshots/supervisor-quick-entry-onboarding.png)
 
-**Administrateur**
+**Administrator**
 
-![Boîte de bienvenue — Administrateur](docs/screenshots/admin-quick-entry-onboarding.png)
+![Welcome box — Administrator](docs/screenshots/admin-quick-entry-onboarding.png)
 
 ### Agent
 
-**Accueil / Saisie rapide**
+**Home / Quick entry**
 
-![Agent — Accueil / Saisie rapide](docs/screenshots/agent-00-home.png)
+![Agent — Home / Quick entry](docs/screenshots/agent-00-home.png)
 
-**Assistant Q/R — discussion vide**
+**Q&A Assistant — empty conversation**
 
-![Agent — Assistant Q/R (discussion vide)](docs/screenshots/agent-chatbot-empty.png)
+![Agent — Q&A Assistant (empty)](docs/screenshots/agent-chatbot-empty.png)
 
-**Assistant Q/R — réponse sourcée (streaming)**
+**Q&A Assistant — sourced answer (streaming)**
 
-![Agent — Assistant Q/R (réponse sourcée)](docs/screenshots/agent-chatbot-answer.png)
+![Agent — Q&A Assistant (sourced answer)](docs/screenshots/agent-chatbot-answer.png)
 
-**Assistant Q/R — refus en l'absence de source**
+**Q&A Assistant — refusal when no source exists**
 
-![Agent — Assistant Q/R (hors sujet, refus)](docs/screenshots/agent-chatbot-no-answer.png)
+![Agent — Q&A Assistant (off-topic, refusal)](docs/screenshots/agent-chatbot-no-answer.png)
 
-**Réponses officielles**
+**Official answers**
 
-![Agent — Réponses officielles](docs/screenshots/agent-official-answers.png)
+![Agent — Official answers](docs/screenshots/agent-official-answers.png)
 
-**Mes saisies**
+**My entries**
 
-![Agent — Mes saisies](docs/screenshots/agent-my-entries.png)
+![Agent — My entries](docs/screenshots/agent-my-entries.png)
 
-**Raccourcis**
+**Shortcuts**
 
-![Agent — Raccourcis](docs/screenshots/agent-shortcuts.png)
+![Agent — Shortcuts](docs/screenshots/agent-shortcuts.png)
 
-### Superviseur
+### Supervisor
 
-**Accueil / Saisie rapide**
+**Home / Quick entry**
 
-![Superviseur — Accueil / Saisie rapide](docs/screenshots/supervisor-00-home.png)
+![Supervisor — Home / Quick entry](docs/screenshots/supervisor-00-home.png)
 
-**Assistant Q/R**
+**Q&A Assistant**
 
-![Superviseur — Assistant Q/R](docs/screenshots/supervisor-chatbot-answer.png)
+![Supervisor — Q&A Assistant](docs/screenshots/supervisor-chatbot-answer.png)
 
-**Réponses officielles**
+**Official answers**
 
-![Superviseur — Réponses officielles](docs/screenshots/supervisor-official-answers.png)
+![Supervisor — Official answers](docs/screenshots/supervisor-official-answers.png)
 
-**Détail d'une réponse officielle**
+**Official answer detail**
 
-![Superviseur — Détail d'une réponse officielle](docs/screenshots/supervisor-official-answers-detail.png)
+![Supervisor — Official answer detail](docs/screenshots/supervisor-official-answers-detail.png)
 
-**Mes saisies**
+**My entries**
 
-![Superviseur — Mes saisies](docs/screenshots/supervisor-my-entries.png)
+![Supervisor — My entries](docs/screenshots/supervisor-my-entries.png)
 
-**Classement**
+**Ranking**
 
-![Superviseur — Classement](docs/screenshots/supervisor-ranking.png)
+![Supervisor — Ranking](docs/screenshots/supervisor-ranking.png)
 
-**Classement (détail)**
+**Ranking (detail)**
 
-![Superviseur — Classement (détail)](docs/screenshots/supervisor-ranking-detail.png)
-
-**Pipeline**
-
-![Superviseur — Pipeline](docs/screenshots/supervisor-pipeline.png)
-
-**Tableau de bord**
-
-![Superviseur — Tableau de bord](docs/screenshots/supervisor-dashboard.png)
-
-**Qualité des données**
-
-![Superviseur — Qualité des données](docs/screenshots/supervisor-data-quality.png)
-
-**Raccourcis**
-
-![Superviseur — Raccourcis](docs/screenshots/supervisor-shortcuts.png)
-
-### Administrateur
-
-**Accueil / Saisie rapide**
-
-![Administrateur — Accueil / Saisie rapide](docs/screenshots/admin-00-home.png)
-
-**Assistant Q/R**
-
-![Administrateur — Assistant Q/R](docs/screenshots/admin-chatbot-answer.png)
-
-**Réponses officielles**
-
-![Administrateur — Réponses officielles](docs/screenshots/admin-official-answers.png)
-
-**Détail d'une réponse officielle**
-
-![Administrateur — Détail d'une réponse officielle](docs/screenshots/admin-official-answers-detail.png)
-
-**Mes saisies**
-
-![Administrateur — Mes saisies](docs/screenshots/admin-my-entries.png)
-
-**Classement**
-
-![Administrateur — Classement](docs/screenshots/admin-ranking.png)
-
-**Classement (détail)**
-
-![Administrateur — Classement (détail)](docs/screenshots/admin-ranking-detail.png)
+![Supervisor — Ranking (detail)](docs/screenshots/supervisor-ranking-detail.png)
 
 **Pipeline**
 
-![Administrateur — Pipeline](docs/screenshots/admin-pipeline.png)
+![Supervisor — Pipeline](docs/screenshots/supervisor-pipeline.png)
 
-**Tableau de bord**
+**Dashboard**
 
-![Administrateur — Tableau de bord](docs/screenshots/admin-dashboard.png)
+![Supervisor — Dashboard](docs/screenshots/supervisor-dashboard.png)
 
-**Qualité des données**
+**Data quality**
 
-![Administrateur — Qualité des données](docs/screenshots/admin-data-quality.png)
+![Supervisor — Data quality](docs/screenshots/supervisor-data-quality.png)
+
+**Shortcuts**
+
+![Supervisor — Shortcuts](docs/screenshots/supervisor-shortcuts.png)
+
+### Administrator
+
+**Home / Quick entry**
+
+![Administrator — Home / Quick entry](docs/screenshots/admin-00-home.png)
+
+**Q&A Assistant**
+
+![Administrator — Q&A Assistant](docs/screenshots/admin-chatbot-answer.png)
+
+**Official answers**
+
+![Administrator — Official answers](docs/screenshots/admin-official-answers.png)
+
+**Official answer detail**
+
+![Administrator — Official answer detail](docs/screenshots/admin-official-answers-detail.png)
+
+**My entries**
+
+![Administrator — My entries](docs/screenshots/admin-my-entries.png)
+
+**Ranking**
+
+![Administrator — Ranking](docs/screenshots/admin-ranking.png)
+
+**Ranking (detail)**
+
+![Administrator — Ranking (detail)](docs/screenshots/admin-ranking-detail.png)
+
+**Pipeline**
+
+![Administrator — Pipeline](docs/screenshots/admin-pipeline.png)
+
+**Dashboard**
+
+![Administrator — Dashboard](docs/screenshots/admin-dashboard.png)
+
+**Data quality**
+
+![Administrator — Data quality](docs/screenshots/admin-data-quality.png)
 
 **Import**
 
-![Administrateur — Import](docs/screenshots/admin-import.png)
+![Administrator — Import](docs/screenshots/admin-import.png)
 
 **Notifications**
 
-![Administrateur — Notifications](docs/screenshots/admin-notifications.png)
+![Administrator — Notifications](docs/screenshots/admin-notifications.png)
 
-**Raccourcis**
+**Shortcuts**
 
-![Administrateur — Raccourcis](docs/screenshots/admin-shortcuts.png)
+![Administrator — Shortcuts](docs/screenshots/admin-shortcuts.png)
 
-### Administration — Paramétrage
+### Administration — Settings
 
-**Formulaires**
+**Forms**
 
-![Administrateur — Formulaires](docs/screenshots/admin-admin-tab-forms.png)
+![Administrator — Forms](docs/screenshots/admin-admin-tab-forms.png)
 
-**Utilisateurs**
+**Users**
 
-![Administrateur — Utilisateurs](docs/screenshots/admin-admin-tab-users.png)
+![Administrator — Users](docs/screenshots/admin-admin-tab-users.png)
 
-**Ajout d'un utilisateur**
+**Add a user**
 
-![Administrateur — Ajout d'un utilisateur](docs/screenshots/admin-users-add-dialog.png)
+![Administrator — Add a user](docs/screenshots/admin-users-add-dialog.png)
 
-**Catégories**
+**Categories**
 
-![Administrateur — Catégories](docs/screenshots/admin-admin-tab-categories.png)
+![Administrator — Categories](docs/screenshots/admin-admin-tab-categories.png)
 
-**Administration — chatbot (configurable)**
+**Chatbot (configurable)**
 
-![Administrateur — Configuration du chatbot](docs/screenshots/admin-admin-tab-chatbot.png)
+![Administrator — Chatbot configuration](docs/screenshots/admin-admin-tab-chatbot.png)
 
-**Documents PDF**
+**PDF documents**
 
-![Administrateur — Documents PDF](docs/screenshots/admin-admin-tab-documents.png)
+![Administrator — PDF documents](docs/screenshots/admin-admin-tab-documents.png)
 
-**Statuts**
+**Statuses**
 
-![Administrateur — Statuts](docs/screenshots/admin-admin-tab-workflow.png)
+![Administrator — Statuses](docs/screenshots/admin-admin-tab-workflow.png)
 
-**Confidentialité (DLP)**
+**Privacy (DLP)**
 
-![Administrateur — Confidentialité (DLP)](docs/screenshots/admin-admin-tab-dlp.png)
+![Administrator — Privacy (DLP)](docs/screenshots/admin-admin-tab-dlp.png)
 
-**Seuils**
+**Thresholds**
 
-![Administrateur — Seuils](docs/screenshots/admin-admin-tab-thresholds.png)
+![Administrator — Thresholds](docs/screenshots/admin-admin-tab-thresholds.png)
 
-**Tableau de bord (paramètres)**
+**Dashboard (settings)**
 
-![Administrateur — Tableau de bord (paramètres)](docs/screenshots/admin-admin-tab-dashboard.png)
+![Administrator — Dashboard (settings)](docs/screenshots/admin-admin-tab-dashboard.png)
 
-**Raccourcis (paramètres)**
+**Shortcuts (settings)**
 
-![Administrateur — Raccourcis (paramètres)](docs/screenshots/admin-admin-tab-shortcuts.png)
+![Administrator — Shortcuts (settings)](docs/screenshots/admin-admin-tab-shortcuts.png)
 
 **Import / Export**
 
-![Administrateur — Import / Export](docs/screenshots/admin-admin-tab-config.png)
+![Administrator — Import / Export](docs/screenshots/admin-admin-tab-config.png)
 
 ---
 
-## Fonctionnalités
+## Features
 
-| Domaine | Détails |
+| Area | Details |
 |---|---|
-| **Authentification** | Connexion e-mail/mot de passe, session JWT, rafraîchissement de jeton, déconnexion. |
-| **Saisie rapide** | Formulaire structuré, catégorisation, contrôle DLP à la saisie, suggestions, historique des saisies. |
-| **Assistant Q/R (chatbot)** | Réponses sourcées (Q/R publiées + PDF approuvés), citations, refus explicite sans source, smalltalk (salutations), affichage en streaming (SSE), FR/AR. Configurable par l'admin : nom, message d'accueil FR/AR, suggestions, badges de confiance, avertissement, bloc sources (masqué par défaut). |
-| **Réponses officielles** | Recherche, filtres, détail, cycle brouillon/publié, signalement. |
-| **Classement & pipeline** | Regroupement des questions, tendances, conversion en réponse officielle. |
-| **Tableau de bord & qualité** | Indicateurs d'activité/couverture, détection d'anomalies et de questions à corriger. |
-| **Notifications** | Centre de notifications, compteur non-lus, marquage lu / tout marquer lu. |
-| **Administration** | Formulaires, utilisateurs, catégories, documents PDF (import, OCR, indexation, approbation), DLP, seuils, raccourcis, configuration (import/export), **paramétrage du chatbot**. |
-| **Internationalisation** | Français/arabe, bascule à chaud, mise en page RTL complète. |
-| **Accessibilité & UI** | Composants cohérents, navigation clavier, contrastes, responsive (mobile/tablette/desktop). |
+| **Authentication** | Email/password sign-in, JWT session, token refresh, sign-out. |
+| **Quick entry** | Structured form, categorization, client-side DLP checks, suggestions, entry history. |
+| **Q&A Assistant (chatbot)** | Grounded answers (published Q&As + approved PDFs), citations, explicit refusal without a source, smalltalk (greetings), SSE streaming display, FR/AR. Admin-configurable: name, FR/AR welcome message, suggestions, trust badges, warning, sources block (hidden by default). |
+| **Official answers** | Search, filters, detail, draft/published lifecycle, reporting. |
+| **Ranking & pipeline** | Question grouping, trends, conversion into official answers. |
+| **Dashboard & quality** | Activity/coverage indicators, detection of anomalies and questions to fix. |
+| **Notifications** | Notification center, unread counter, mark as read / mark all as read. |
+| **Administration** | Forms, users, categories, PDF documents (import, OCR, indexing, approval), DLP, thresholds, shortcuts, configuration (import/export), **chatbot settings**. |
+| **Internationalization** | French/Arabic, live switching, full RTL layout. |
+| **Accessibility & UI** | Consistent components, keyboard navigation, contrast, responsive (mobile/tablet/desktop). |
 
 ---
 
-## Stack technique
+## Tech stack
 
-| Composant | Technologie | Rôle |
+| Component | Technology | Role |
 |---|---|---|
-| Framework | React 18 | Interface utilisateur |
-| Langage | TypeScript (strict) | Typage statique |
-| Build | Vite | Développement et bundling |
-| Styles | Tailwind CSS + design tokens | Design system |
-| Routage | Hash routing (`src/router.tsx`) | Navigation sans dépendance serveur |
-| Données | Client API typé (`src/lib/api/`) | Appels REST authentifiés |
-| Qualité | ESLint, `tsc --noEmit`, budgets de performance | Vérification et non-régression |
+| Framework | React 18 | User interface |
+| Language | TypeScript (strict) | Static typing |
+| Build | Vite | Development and bundling |
+| Styling | Tailwind CSS + design tokens | Design system |
+| Routing | Hash routing (`src/router.tsx`) | Navigation without server dependency |
+| Data | Typed API client (`src/lib/api/`) | Authenticated REST calls |
+| Quality | ESLint, `tsc --noEmit`, performance budgets | Verification and non-regression |
 
 ---
 
-## Démarrage rapide
+## Quick start
 
-### Prérequis
+### Prerequisites
 
-- Node.js 18+ (recommandé : 20+)
+- Node.js 18+ (recommended: 20+)
 - npm
-- API back-end disponible sur `http://localhost:8086` (voir [`../chatbot-backend/readme.md`](../chatbot-backend/readme.md))
+- Back-end API available at `http://localhost:8086` (see [`../chatbot-backend/readme.md`](../chatbot-backend/readme.md))
 
-### Installation
+### Install
 
 ```powershell
 cd ".\chatbot-frontend"
 npm install
 ```
 
-### Lancer en développement
+### Run in development
 
 ```powershell
 npm run dev
 ```
 
-Application : `http://localhost:5173` (proxy `/api` → `http://localhost:8086`).
+App: `http://localhost:5173` (proxy `/api` → `http://localhost:8086`).
 
-### Build de production
+### Production build
 
 ```powershell
 npm run build
@@ -312,78 +314,78 @@ npm run preview
 
 ---
 
-## Comptes de démonstration
+## Demo accounts
 
-| Rôle | E-mail | Mot de passe | Périmètre |
+| Role | Email | Password | Scope |
 |---|---|---|---|
-| Agent | `agent@demo.example` | `agent123` | Saisie, chatbot, réponses officielles, mes saisies, raccourcis |
-| Superviseur | `superviseur@demo.example` | `super123` | Périmètre agent + classement, pipeline, tableau de bord, qualité |
-| Administrateur | `admin@demo.example` | `admin123` | Périmètre complet + administration et paramétrage |
+| Agent | `agent@demo.example` | `agent123` | Entry, chatbot, official answers, my entries, shortcuts |
+| Supervisor | `superviseur@demo.example` | `super123` | Agent scope + ranking, pipeline, dashboard, quality |
+| Administrator | `admin@demo.example` | `admin123` | Full scope + administration and settings |
 
-> Comptes de démonstration uniquement (environnement local/démo).
+> Demo accounts only (local/demo environment).
 
 ---
 
-## Structure du projet
+## Project structure
 
 ```text
 chatbot-frontend/
-  docs/                  Documentation, captures, performance
-  e2e/                   Tests E2E Playwright (auth, assistant, administration)
-  public/                Ressources statiques
-  scripts/               Vérifications (budgets, tailles, etc.)
+  docs/                  Documentation, screenshots, performance
+  e2e/                   Playwright E2E tests (auth, assistant, administration)
+  public/                Static assets
+  scripts/               Checks (budgets, sizes, etc.)
   src/
-    components/          Composants UI réutilisables
-    config/              Schéma de config, valeurs par défaut, i18n, labels
-    design/              Tokens et styles globaux
-    features/            Écrans métier (chatbot, admin-settings, dashboard...)
-    lib/                 API client, auth, utilitaires
-    app/                 Shell applicatif
-    router.tsx           Routage
-    main.tsx             Point d'entrée
+    components/          Reusable UI components
+    config/              Config schema, defaults, i18n, labels
+    design/              Tokens and global styles
+    features/            Business screens (chatbot, admin-settings, dashboard...)
+    lib/                 API client, auth, utilities
+    app/                 Application shell
+    router.tsx           Routing
+    main.tsx             Entry point
 ```
 
 ---
 
-## Scripts disponibles
+## Available scripts
 
-| Commande | Description |
+| Command | Description |
 |---|---|
-| `npm run dev` | Serveur de développement Vite |
-| `npm run build` | Build de production |
-| `npm run preview` | Prévisualisation du build |
-| `npm run typecheck` | Vérification TypeScript (`tsc --noEmit`) |
+| `npm run dev` | Vite development server |
+| `npm run build` | Production build |
+| `npm run preview` | Build preview |
+| `npm run typecheck` | TypeScript check (`tsc --noEmit`) |
 | `npm run lint` | ESLint |
-| `npm run size:check` | Contrôle des budgets de taille |
-| `npm run verify` | Chaîne complète : typecheck + lint + build + size:check |
-| `npm run e2e` | Tests E2E Playwright (stack réelle : backend + base seedée requis, voir ci-dessous) |
-| `npm run e2e:headed` | Tests E2E avec navigateur visible |
-| `npm run e2e:report` | Ouvre le dernier rapport HTML Playwright |
+| `npm run size:check` | Size budget check |
+| `npm run verify` | Full chain: typecheck + lint + build + size:check |
+| `npm run e2e` | Playwright E2E tests (real stack: backend + seeded DB required, see below) |
+| `npm run e2e:headed` | E2E tests with a visible browser |
+| `npm run e2e:report` | Opens the latest Playwright HTML report |
 
 ---
 
-## Tests E2E
+## E2E tests
 
-Les tests E2E (`e2e/`) vérifient l'application déployée de bout en bout avec Playwright (Chromium) : authentification et RBAC, assistant Q/R (réponse officielle en streaming SSE, refus `NO_ANSWER`, réponse arabe RTL, blocage DLP), administration (chatbot configurable, bloc sources, console Documents PDF).
+The E2E tests (`e2e/`) verify the deployed application end to end with Playwright (Chromium): authentication and RBAC, Q&A assistant (official SSE streaming answer, `NO_ANSWER` refusal, Arabic RTL answer, DLP blocking), administration (configurable chatbot, sources block, PDF documents console).
 
-Prérequis :
+Prerequisites:
 
-- backend Spring Boot joignable sur `http://localhost:8086` (surcharge : `E2E_API_URL`, `API_PROXY_TARGET`) ;
-- base initialisée puis seedée avec `chatbot-backend/src/main/resources/db/seed-test-users.sql` et `seed-questions.sql` ;
-- navigateur installé : `npx playwright install chromium`.
+- Spring Boot backend reachable at `http://localhost:8086` (override: `E2E_API_URL`, `API_PROXY_TARGET`);
+- database initialized and seeded with `chatbot-backend/src/main/resources/db/seed-test-users.sql` and `seed-questions.sql`;
+- browser installed: `npx playwright install chromium`.
 
 ```powershell
 npm run e2e
 ```
 
-Playwright construit le front-end, démarre `vite preview` sur `http://127.0.0.1:4173` (proxy `/api` vers le backend) si nécessaire, puis exécute les 8 scénarios. Les rapports sont générés dans `playwright-report/` et les artefacts d'échec dans `test-results/` (ignorés par Git).
+Playwright builds the front end, starts `vite preview` on `http://127.0.0.1:4173` (proxy `/api` to the backend) if needed, then runs the 8 scenarios. Reports are generated in `playwright-report/` and failure artifacts in `test-results/` (ignored by Git).
 
 ## Documentation
 
-- [README racine](../README.md) — architecture globale, base de données, RAG, BPMN, API.
-- [Décisions d'architecture (ADR)](../docs/adr/README.md) — choix structurants et alternatives écartées.
-- [Back-end](../chatbot-backend/readme.md) — API Spring Boot.
-- [Docs front-end](docs/README.md) — index de la documentation.
-- [Notifications](docs/notifications.md) — spécification du centre de notifications.
-- [Feuille de route](docs/roadmap.md) — plan et avancement.
-- [Performance](docs/performance/README.md) — méthode, budgets, baseline, journal.
+- [Root README](../README.md) — overall architecture, database, RAG, BPMN, API.
+- [Architecture decisions (ADR)](../docs/adr/README.md) — key decisions and rejected alternatives.
+- [Back end](../chatbot-backend/readme.md) — Spring Boot API.
+- [Front-end docs](docs/README.md) — documentation index.
+- [Notifications](docs/notifications.md) — notification center specification.
+- [Roadmap](docs/roadmap.md) — plan and progress.
+- [Performance](docs/performance/README.md) — method, budgets, baseline, journal.

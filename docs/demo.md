@@ -204,7 +204,7 @@ Seuls `health` et `info` sont exposés. Ce même `/actuator/health` sert de `HEA
 python3 scripts/rag-eval/run.py --base-url http://localhost:8086
 ```
 
-**Attendu** : `19/19 réussis (100.0 %)` sur le jeu de démonstration (10 réponses officielles FR/AR, 3 salutations, 6 refus dont 4 brouillons), rapport écrit dans `rag-eval-report.md`. Le script utilise `agent2@demo.example` par défaut. Détails : [`scripts/rag-eval/README.md`](../scripts/rag-eval/README.md).
+**Attendu** : `19/19 réussis (100.0 %)` sur le jeu de démonstration (10 réponses officielles FR/AR, 3 salutations, 6 refus dont 4 brouillons), rapport écrit dans `rag-eval-report.md`. Le script utilise `agent2@demo.example` par défaut. Détails : [`scripts/rag-eval/README.fr.md`](../scripts/rag-eval/README.fr.md).
 
 ### 5.4 Tests automatisés
 

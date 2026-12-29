@@ -1,212 +1,175 @@
 <p align="right">
-  <a href="readme.en.md"><img src="https://img.shields.io/badge/Read%20in-English-0F766E?style=for-the-badge" alt="Read in English"></a>
+  <a href="readme.md"><img src="https://img.shields.io/badge/English-0F766E?style=for-the-badge" alt="English"></a>
+  <a href="readme.fr.md"><img src="https://img.shields.io/badge/Fran%C3%A7ais-94A3B8?style=for-the-badge" alt="Français"></a>
 </p>
 
-# API Back-End — Portail Agent & Guichet
+# Back-End API — Portail Agent & Guichet
 
-API REST Spring Boot qui porte l'authentification, la gestion des utilisateurs/référentiels et les services métier du portail : questions usagers, réponses officielles, notifications, base documentaire (PDF) et assistant de réponse sourcée.
+Spring Boot REST API that powers authentication, user/reference management, and the portal's business services: user questions, official answers, notifications, the document knowledge base (PDF), and the source-grounded answer assistant.
 
-> Vue d'ensemble, architecture, base PostgreSQL/pgvector, RAG et BPMN : voir le [README racine](../README.md).
-
----
-
-## Rôle du module
-
-Le back-end est la source de vérité du système. Il :
-- authentifie les utilisateurs et applique les autorisations (JWT, rôles/privilèges) ;
-- expose les API métier consommées par le front-end React ;
-- persiste les données dans PostgreSQL ;
-- ingère et indexe les documents PDF (extraction/OCR, découpage, embeddings) ;
-- répond aux questions de l'assistant uniquement à partir de sources officielles (Q/R publiées, documents approuvés), avec refus explicite en l'absence de source.
+> Overview, architecture, PostgreSQL/pgvector database, RAG, and BPMN: see the [root README](../README.md).
 
 ---
 
-## Fonctionnalités
+## Module role
 
-| Domaine | Description |
+The back end is the system's source of truth. It:
+
+- authenticates users and enforces authorizations (JWT, roles/privileges);
+- exposes the business APIs consumed by the React front end;
+- persists data in PostgreSQL;
+- ingests and indexes PDF documents (extraction/OCR, chunking, embeddings);
+- answers assistant questions only from official sources (published Q&As, approved documents), with an explicit refusal when no source is available.
+
+---
+
+## Features
+
+| Area | Description |
 |---|---|
-| **Authentification** | Connexion, émission/renouvellement de JWT (refresh token), déconnexion, cookies HTTP-only. |
-| **Autorisations** | Contrôle d'accès par rôles (`ADMIN`, `USER`) et privilèges sur chaque endpoint. |
-| **Utilisateurs** | Création, mise à jour, rôle, activation/désactivation, réinitialisation de mot de passe. |
-| **Catégories** | Référentiel métier (liste, recherche, création, mise à jour, suppression). |
-| **Questions** | Saisie, recherche paginée, mise à jour, statistiques/couverture. |
-| **Réponses officielles (Q/R)** | Consultation, recherche, création/mise à jour, publication, signalements. |
-| **Notifications** | Flux in-app par utilisateur, marquage lu / tout marquer lu. |
-| **Base documentaire (KB)** | Import PDF, extraction texte/OCR, découpage, embeddings pgvector, approbation avant exposition. |
-| **Assistant (chat)** | Réponse sourcée (Q/R publiées + PDF approuvés), modes `OFFICIAL_QA` / `EXTRACTIVE` / `LLM` (optionnel) / `NO_ANSWER` / `SMALLTALK`, streaming SSE. |
+| **Authentication** | Sign-in, JWT issuance/refresh (refresh token), sign-out, HTTP-only cookies. |
+| **Authorization** | Role/privilege-based access control applied to endpoints. |
+| **Users** | User and role/privilege administration. |
+| **Questions** | User question capture and tracking. |
+| **Official answers** | Validated Q&A repository (draft/published). |
+| **Notifications** | API for reading and tracking user notifications. |
+| **Knowledge base** | PDF import, extraction/OCR, chunking, embeddings, approval, reindexing. |
+| **Q&A assistant** | Grounded answer (official Q&A or approved document extract), explicit refusal without a source, audit, rate limiting. |
+| **Observability** | Spring Boot Actuator: public health (Docker/CI probe) and admin-only info. |
 
 ---
 
-## Stack technique
+## Technical stack
 
-| Composant | Technologie | Rôle |
+| Component | Technology | Role |
 |---|---|---|
-| Langage | Java 17 | Socle applicatif |
-| Framework | Spring Boot 4.0.1 | API REST, configuration, intégration |
-| Sécurité | Spring Security 7, jjwt 0.11.5 | JWT, filtres, RBAC |
-| Persistance | Spring Data JPA, Hibernate | Accès relationnel |
-| Base de données | PostgreSQL + pgvector | Données métier + vecteurs |
-| Migrations | Flyway | Versionnement du schéma |
-| PDF / OCR | Apache PDFBox, Tess4J / Tesseract | Extraction texte et OCR (fra/ara) |
-| Embeddings | Ollama (`bge-m3`, 1024 dims) | Vectorisation des segments |
-| Doc API | SpringDoc OpenAPI 3.3.1 | Swagger UI + spécification `/v3/api-docs` (compatible Spring Boot 4) |
-| Observabilité | Spring Boot Actuator | Santé publique, sondes liveness/readiness, info admin |
+| Language / framework | Java 17, Spring Boot 4 | REST API and business services |
+| Security | Spring Security, JWT | Authentication and authorization |
+| Data access | Spring Data JPA / Hibernate | ORM and persistence |
+| Database | PostgreSQL + `pgvector` / `pg_trgm` | Relational storage, vectors, full-text search |
+| Migrations | Flyway | Schema versioning |
+| PDF / OCR | Apache PDFBox, Tess4J / Tesseract (`fra+ara`) | Text extraction and OCR |
+| Embeddings | Ollama (`bge-m3` by default) | Vector generation (optional) |
+| API docs | SpringDoc OpenAPI 3.3.1 (Swagger UI, `/v3/api-docs`) | Interactive API documentation (compatible with Spring Boot 4) |
+| Observability | Spring Boot Actuator | Public health, liveness/readiness probes, admin-only info |
 | Build | Maven | Compilation, tests, packaging |
 
 ---
 
-## Prérequis
+## Prerequisites
 
 - JDK 17+
-- Maven 3.9+ (ou wrapper `mvnw`)
-- PostgreSQL 12+ avec les extensions `vector` (pgvector) et `pg_trgm`
-- Ollama avec le modèle d'embedding `bge-m3` (indexation/recherche vectorielle)
-- Tesseract OCR (optionnel, pour PDF scannés ; données `tessdata/` fournies) avec langues `fra` et `ara`
+- Maven 3.9+ (or the provided wrapper)
+- PostgreSQL with the `vector` and `pg_trgm` extensions
+- Tesseract OCR with `fra` and `ara` data
+- (Optional) Ollama to generate embeddings
 
 ---
 
 ## Configuration
 
-La configuration principale se trouve dans `src/main/resources/application.yml`. Les secrets et paramètres d'environnement doivent être fournis par variables d'environnement (aucun secret versionné).
+Main configuration: `src/main/resources/application.yml`.
 
-| Variable | Défaut | Description |
+| Variable | Default | Description |
 |---|---|---|
-| `POSTGRES_PASSWORD` | *(requis)* | Mot de passe PostgreSQL |
-| `KB_STORAGE_DIR` | `target/kb-documents` | Répertoire de stockage des PDF importés |
-| `KB_TESSDATA_DIR` | `tessdata` | Répertoire des données linguistiques Tesseract |
-| `KB_OCR_ENABLED` | `true` | Active l'OCR des PDF sans couche texte |
-| `KB_OCR_LANGUAGES` | `fra+ara` | Langues OCR Tesseract |
-| `KB_EMBEDDING_ENABLED` | `true` | Active le calcul des embeddings à l'indexation |
-| `OLLAMA_BASE_URL` | `http://localhost:11434` | URL du service Ollama |
-| `OLLAMA_EMBEDDING_MODEL` | `bge-m3` | Modèle d'embedding (vecteurs 1024 dimensions) |
-| `AI_CHAT_ENABLED` | `false` | Active la reformulation par LLM (mode `LLM`, optionnel) |
-| `OLLAMA_CHAT_MODEL` | `llama3.2:1b` | Modèle de chat Ollama lorsque `AI_CHAT_ENABLED=true` |
-| `CORS_ALLOWED_ORIGINS` | voir `application.yml` | Origines navigateur autorisées (séparées par des virgules) |
+| `POSTGRES_PASSWORD` | — | PostgreSQL password (required) |
+| `JWT_SECRET_KEY` | dev value | JWT secret key (replace outside local dev) |
+| `KB_STORAGE_DIR` | `target/kb-documents` | PDF storage directory |
+| `KB_TESSDATA_DIR` | `tessdata` | Tesseract data directory |
+| `KB_OCR_ENABLED` | `true` | Enables OCR |
+| `KB_EMBEDDING_ENABLED` | `true` | Enables embeddings (Ollama) |
+| `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama URL |
+| `OLLAMA_EMBEDDING_MODEL` | `bge-m3` | Embedding model |
+| `AI_CHAT_ENABLED` | `false` | Enables LLM reformulation (`LLM` mode, optional) |
+| `OLLAMA_CHAT_MODEL` | `llama3.2:1b` | Ollama chat model when `AI_CHAT_ENABLED=true` |
+| `CORS_ALLOWED_ORIGINS` | see `application.yml` | Allowed browser origins (comma-separated) |
 
-Exemple (PowerShell) :
-
-```powershell
-$env:POSTGRES_PASSWORD="votre_mot_de_passe"
-```
-
-Exemple (Linux/macOS) :
-
-```bash
-export POSTGRES_PASSWORD="votre_mot_de_passe"
-```
-
-Base de données par défaut :
-
-- URL : `jdbc:postgresql://localhost:5432/db_security`
-- Utilisateur : `postgres`
+> Do not commit any secret. The default JWT key is for local development only.
 
 ---
 
-## Démarrage
+## Run locally
 
-```bash
-mvn clean package -DskipTests
+From `chatbot-backend/`:
+
+```powershell
+$env:POSTGRES_PASSWORD="postgres"
 mvn spring-boot:run
 ```
 
-Ou avec le wrapper :
+Or with the wrapper:
 
-```bash
-./mvnw spring-boot:run
+```powershell
+$env:POSTGRES_PASSWORD="postgres"
+.\mvnw.cmd spring-boot:run
 ```
 
-L'API est disponible sur `http://localhost:8086`.
+API available at: `http://localhost:8086`.
 
 ---
 
-## Documentation API
+## API documentation
 
-La configuration OpenAPI est définie dans `config/OpenAPIConfiguration.java` (springdoc-openapi 3.3.1, compatible Spring Framework 7 / Spring Boot 4). Une fois l'API démarrée :
+OpenAPI configuration is defined in `config/OpenAPIConfiguration.java` (springdoc-openapi 3.3.1, compatible with Spring Framework 7 / Spring Boot 4). Once the API is running:
 
-- Swagger UI : `http://localhost:8086/swagger-ui.html`
-- Spécification OpenAPI 3.1 : `http://localhost:8086/v3/api-docs`
+- Swagger UI: `http://localhost:8086/swagger-ui.html`
+- OpenAPI 3.1 specification: `http://localhost:8086/v3/api-docs`
 
 ---
 
-## Observabilité
+## Observability
 
-| Endpoint | Accès | Contenu |
+| Endpoint | Access | Content |
 |---|---|---|
-| `GET /actuator/health` | public | État global (`{"status":"UP"}`) ; utilisé par le healthcheck Docker et la CI. |
-| `GET /actuator/health/liveness` · `/readiness` | public | Sondes de vivacité et de disponibilité. |
-| `GET /actuator/health` (jeton `ADMIN`) | `ADMIN` | Détail des composants (base de données, espace disque). |
-| `GET /actuator/info` | `ADMIN` | Métadonnées applicatives et de build (`build-info`). |
+| `GET /actuator/health` | public | Overall status (`{"status":"UP"}`); used by the Docker healthcheck and CI. |
+| `GET /actuator/health/liveness` · `/readiness` | public | Liveness and readiness probes. |
+| `GET /actuator/health` (with `ADMIN` token) | `ADMIN` | Component details (database, disk space). |
+| `GET /actuator/info` | `ADMIN` | Application and build metadata (`build-info`). |
 
-Seuls `health` et `info` sont exposés (`management.endpoints.web.exposure.include`). Les journaux d'audit `CHAT_AUDIT` restent sans PII (identifiant utilisateur, empreinte SHA-256 de la question, mode, latence).
+Only `health` and `info` are exposed (`management.endpoints.web.exposure.include`). `CHAT_AUDIT` logs remain PII-free (user identifier, SHA-256 question fingerprint, mode, latency).
 
 ---
 
-## Endpoints principaux
+## Main endpoints
 
-### Authentification (`/api/v1/auth`)
-
-| Méthode | Endpoint | Description |
+| Area | Base path | Examples |
 |---|---|---|
-| `POST` | `/api/v1/auth/register` | Inscription |
-| `POST` | `/api/v1/auth/authenticate` | Connexion (jetons JWT) |
-| `POST` | `/api/v1/auth/refresh-token` | Renouvellement du jeton |
-| `POST` | `/api/v1/auth/refresh-token-cookie` | Renouvellement via cookie |
-| `POST` | `/api/v1/auth/logout` | Déconnexion |
-| `GET` | `/api/v1/auth/info` | Informations d'authentification |
+| Auth | `/api/v1/auth` | `/authenticate`, `/refresh-token`, `/logout` |
+| Chat / RAG | `/api/v1/chat` | `POST /answer` (sourced answer) |
+| Official Q&As | `/api/v1/qa` | search, publication, CRUD |
+| Questions | `/api/v1/questions` | capture, tracking, statistics |
+| Knowledge base (admin) | `/api/v1/admin/kb` | PDF import, list, approval, reindexing, deletion |
+| Admin | `/api/v1/admin/*` | users, categories, reference data |
 
-### Ressources métier
-
-| Domaine | Base de route | Description |
-|---|---|---|
-| Utilisateurs (admin) | `/api/v1/admin/users` | Gestion des comptes |
-| Catégories (admin) | `/api/v1/admin/categories` | Référentiel des catégories |
-| Questions | `/api/v1/questions` | Questions usagers (recherche, création, mise à jour) |
-| Réponses officielles | `/api/v1/qa` | Q/R publiées et recherche |
-| Signalements | `/api/v1/reports` | Signalements de Q/R |
-| Notifications | `/api/v1/notifications` | Notifications utilisateur |
-| Documents KB (admin) | `/api/v1/admin/kb/documents` | Import, indexation, approbation des PDF |
-| Chat | `/api/v1/chat` | `POST /answer`, `POST /answer/stream` (SSE), `GET /search` |
-
-> Les routes sont protégées par JWT et par rôles/privilèges selon le domaine. Les erreurs suivent un format JSON uniforme.
+The full, up-to-date list is available through Swagger UI.
 
 ---
 
-## Assistant documentaire (RAG)
-
-- **Sources** : Q/R publiées et documents PDF approuvés uniquement.
-- **Modes de réponse** : `OFFICIAL_QA`, `EXTRACTIVE`, `LLM` (optionnel), `NO_ANSWER`, `SMALLTALK`.
-- **Indexation** : pgvector (`vector(1024)`, index HNSW cosinus) et recherche plein texte français/arabe.
-- **Ingestion** : PDFBox, OCR Tesseract `fra+ara`, découpage 700/120, embeddings `bge-m3` via Ollama.
-- **Garde-fous** : seuils de pertinence, refus explicite sans source, audit sans donnée personnelle.
-- **Limite de débit** : 20 requêtes par minute et par utilisateur.
-- **Streaming** : `POST /api/v1/chat/answer/stream` diffuse la réponse en SSE (`meta`/`delta`/`done`).
-
-Détail complet : [README racine — RAG](../README.md#rag) et [BPMN](../README.md#bpmn).
-
----
-
-## Structure du projet
+## Project structure
 
 ```text
-src/
-  main/
-    java/dz/benkadourkhaled/security/
-      config/        Configuration sécurité, JWT, Flyway, propriétés
-      controller/    Contrôleurs REST
-      entities/      Entités JPA
-      enums/         Énumérations
-      exception/     Exceptions métier
-      handlers/      Gestion des erreurs API
-      payload/       DTO requêtes/réponses
-      repository/    Accès aux données (JPA)
-      service/       Interfaces et implémentations métier
-      validation/    Validateurs
-    resources/
-      application.yml
-      db/migration/  Migrations Flyway
-  test/
-    java/dz/benkadourkhaled/security/
-      ...            Tests unitaires et intégration
+chatbot-backend/
+  pom.xml
+  readme.md
+  readme.fr.md
+  src/
+    main/
+      java/dz/benkadourkhaled/security/
+        config/        Security, OpenAPI, beans
+        controller/    REST endpoints
+        entities/      JPA entities
+        exception/     Business exceptions
+        handlers/      API error handling
+        payload/       Request/response DTOs
+        repository/    Data access (JPA)
+        service/       Business interfaces and implementations
+        validation/    Validators
+      resources/
+        application.yml
+        db/migration/  Flyway migrations
+    test/
+      java/dz/benkadourkhaled/security/
+        ...            Unit and integration tests
 ```
 
 ---
@@ -217,16 +180,16 @@ src/
 mvn test
 ```
 
-La suite (49 tests) couvre notamment la sécurité, la détection de langue, la pertinence des Q/R, le découpage documentaire, le filtrage anti-hallucination, la recherche hybride, les salutations FR/AR (`ChatServiceImplTest`), ainsi que l'exposition contrôlée d'Actuator et la publication de la spécification OpenAPI (`PlatformEndpointsTest`).
+The suite (49 tests) covers security, language detection, Q&A relevance, document chunking, anti-hallucination filtering, hybrid search, French/Arabic smalltalk (`ChatServiceImplTest`), and the controlled exposure of Actuator and the OpenAPI specification (`PlatformEndpointsTest`).
 
-Pour la non-régression fonctionnelle de bout en bout (mode de réponse, langue, Q/R citée, refus), voir le harnais d'évaluation RAG : [`scripts/rag-eval/run.py`](../scripts/rag-eval/run.py) et son [README](../scripts/rag-eval/README.md).
+For end-to-end functional non-regression (answer mode, language, cited Q&A, refusals), see the RAG evaluation harness: [`scripts/rag-eval/run.py`](../scripts/rag-eval/run.py) and its [README](../scripts/rag-eval/README.md).
 
 ---
 
-## Sécurité
+## Security
 
-- Ne pas committer de secrets (mots de passe, clés JWT, jetons).
-- Changer la clé JWT (`application.security.jwt.secret-key`) pour tout environnement partagé/production.
-- Les journaux d'audit chat ne contiennent pas de PII (identifiant utilisateur + hash de question).
-- Les documents PDF ne doivent être exposés au chatbot qu'après validation/approbation.
-- Les réponses de l'assistant sont limitées aux sources officielles ; en l'absence de source fiable, l'API retourne un refus explicite.
+- Do not commit secrets (passwords, JWT keys, tokens).
+- Change the JWT key (`application.security.jwt.secret-key`) for any shared/production environment.
+- Chat audit logs contain no PII (user identifier + question hash).
+- PDF documents must only be exposed to the chatbot after validation/approval.
+- Assistant responses are limited to official sources; when no reliable source is found, the API returns an explicit refusal.

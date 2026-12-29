@@ -1,49 +1,50 @@
 <p align="right">
-  <a href="README.en.md"><img src="https://img.shields.io/badge/Read%20in-English-0F766E?style=for-the-badge" alt="Read in English"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/English-0F766E?style=for-the-badge" alt="English"></a>
+  <a href="README.fr.md"><img src="https://img.shields.io/badge/Fran%C3%A7ais-94A3B8?style=for-the-badge" alt="Français"></a>
 </p>
 
-# Évaluation RAG
+# RAG Evaluation
 
-Harnais de non-régression du moteur de réponse : il rejoue un jeu de questions étiquetées contre l'API réelle (`POST /api/v1/chat/answer`) et vérifie, pour chacune :
+Non-regression harness for the answer engine: it replays a labeled question set against the real API (`POST /api/v1/chat/answer`) and checks, for each case:
 
-- le **mode de réponse** (`OFFICIAL_QA`, `NO_ANSWER`, `SMALLTALK`…) ;
-- la **langue détectée** (FR/AR) ;
-- la **Q/R officielle citée** lorsqu'une source précise est attendue ;
-- l'**absence de source** pour les refus (`NO_ANSWER`) et les salutations (`SMALLTALK`).
+- the **answer mode** (`OFFICIAL_QA`, `NO_ANSWER`, `SMALLTALK`…);
+- the **detected language** (FR/AR);
+- the **cited official Q&A** when a specific source is expected;
+- the **absence of sources** for refusals (`NO_ANSWER`) and greetings (`SMALLTALK`).
 
-Le jeu couvre les Q/R publiées (FR et AR), une reformulation, les salutations FR/AR, des questions hors corpus et des Q/R au statut brouillon qui ne doivent jamais être exposées.
+The dataset covers published Q&As (FR and AR), one rephrasing, FR/AR greetings, out-of-corpus questions, and draft-status Q&As that must never be exposed.
 
-## Prérequis
+## Prerequisites
 
-- API Spring Boot démarrée (par défaut `http://localhost:8086`) ;
-- base initialisée et seedée avec `chatbot-backend/src/main/resources/db/seed-test-users.sql` et `seed-questions.sql` ;
-- Python 3.9+ (bibliothèque standard uniquement, aucune dépendance à installer).
+- Spring Boot API running (default `http://localhost:8086`);
+- database initialized and seeded with `chatbot-backend/src/main/resources/db/seed-test-users.sql` and `seed-questions.sql`;
+- Python 3.9+ (standard library only, no dependency to install).
 
-## Exécution
+## Run
 
 ```bash
 python3 scripts/rag-eval/run.py
 ```
 
-Options utiles :
+Useful options:
 
-| Option | Défaut | Rôle |
+| Option | Default | Purpose |
 |---|---|---|
-| `--base-url` | `http://localhost:8086` | URL de l'API |
-| `--email` / `--password` | `agent2@demo.example` / `agent123` | Compte de démonstration utilisé (distinct du compte `agent@demo.example` des tests E2E, la limite de 20 questions/minute étant comptée par utilisateur) |
-| `--dataset` | `scripts/rag-eval/dataset.jsonl` | Jeu de questions |
-| `--report` | `rag-eval-report.md` | Rapport Markdown généré |
-| `--json` | — | Rapport JSON optionnel |
-| `--min-accuracy` | `1.0` | Seuil de réussite exigé (code de sortie 1 en dessous) |
-| `--max-per-window` / `--window-seconds` | `20` / `61` | Cadence maximale (limite backend : 20 questions/minute/utilisateur) |
+| `--base-url` | `http://localhost:8086` | API URL |
+| `--email` / `--password` | `agent2@demo.example` / `agent123` | Demo account used (separate from the `agent@demo.example` account used by E2E tests, since the 20 questions/minute limit is per user) |
+| `--dataset` | `scripts/rag-eval/dataset.jsonl` | Question dataset |
+| `--report` | `rag-eval-report.md` | Generated Markdown report |
+| `--json` | — | Optional JSON report |
+| `--min-accuracy` | `1.0` | Required pass rate (exit code 1 below it) |
+| `--max-per-window` / `--window-seconds` | `20` / `61` | Maximum pacing (backend limit: 20 questions/minute/user) |
 
-Le script espace automatiquement les appels si le jeu dépasse 20 questions. En CI (job `e2e`), il s'exécute après le démarrage du backend et le seed, avant les tests Playwright, et le rapport est publié dans le résumé du run et en artefact.
+The script automatically spaces calls when the dataset exceeds 20 questions. In CI (`e2e` job), it runs after backend startup and seeding, before Playwright tests, and the report is published in the run summary and as an artifact.
 
-Le dernier rapport local est versionné dans [`docs/evaluation/rag-eval-report.md`](../../docs/evaluation/rag-eval-report.md).
+The latest local report is versioned in [`docs/evaluation/rag-eval-report.md`](../../docs/evaluation/rag-eval-report.md).
 
-## Format du jeu de données (`dataset.jsonl`)
+## Dataset format (`dataset.jsonl`)
 
-Une question par ligne :
+One question per line:
 
 ```json
 {
@@ -53,20 +54,20 @@ Une question par ligne :
   "expectMode": "OFFICIAL_QA",
   "expectLang": "fr",
   "expectQaIds": ["f146b0d5-7039-4baa-bdf8-38d23a89ffa4"],
-  "tags": ["q/r publiée", "facturation"]
+  "tags": ["published q&a", "billing"]
 }
 ```
 
-| Champ | Obligatoire | Description |
+| Field | Required | Description |
 |---|---|---|
-| `id` | oui | Identifiant unique du cas |
-| `question` | oui | Question envoyée à l'API |
-| `lang` | non | Langue demandée (`fr`, `ar`, `auto`) |
-| `expectMode` | oui | Mode de réponse attendu |
-| `expectLang` | non | Langue détectée attendue |
-| `expectQaIds` | non | Une des Q/R officielles acceptées (au moins une doit être citée) |
-| `tags` | non | Étiquettes libres pour le rapport |
+| `id` | yes | Unique case identifier |
+| `question` | yes | Question sent to the API |
+| `lang` | no | Requested language (`fr`, `ar`, `auto`) |
+| `expectMode` | yes | Expected answer mode |
+| `expectLang` | no | Expected detected language |
+| `expectQaIds` | no | Accepted official Q&A IDs (at least one must be cited) |
+| `tags` | no | Free-form tags for the report |
 
-## Rapport
+## Report
 
-Le rapport Markdown contient la synthèse (taux de réussite, latences moyenne/p95, réussite par mode attendu), le détail par question et la liste des écarts constatés. Les latences sont mesurées côté client (requête HTTP complète).
+The Markdown report contains the summary (pass rate, average/p95 latency, pass rate by expected mode), per-question detail, and the list of observed mismatches. Latencies are measured client-side (full HTTP request).
