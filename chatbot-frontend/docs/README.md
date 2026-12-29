@@ -3,7 +3,7 @@
   <a href="README.fr.md"><img src="https://img.shields.io/badge/Fran%C3%A7ais-94A3B8?style=for-the-badge" alt="Français"></a>
 </p>
 
-# Front-End Documentation — Portail Agent & Guichet
+# Front-End Documentation — Agent & Service Desk Portal
 
 This section contains the technical and functional documentation for the front-end module (`chatbot-frontend/`).
 

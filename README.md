@@ -3,7 +3,7 @@
   <a href="README.fr.md"><img src="https://img.shields.io/badge/Fran%C3%A7ais-94A3B8?style=for-the-badge" alt="Français"></a>
 </p>
 
-# Portail Agent & Guichet
+# Agent & Service Desk Portal
 
 ### Sovereign, anti-hallucination Q&A assistant for service agents and front desks
 
@@ -106,7 +106,7 @@ Generic AI assistants hallucinate, don't trace their sources, and can expose dat
 
 ## 1. Overview
 
-**Portail Agent & Guichet** centralizes the handling of questions asked by users at service desks. It gives agents a validated official-answer repository and a document assistant that can cite its sources—or explicitly refuse to answer when no official source supports a response.
+**Agent & Service Desk Portal** centralizes the handling of questions asked by users at service desks. It gives agents a validated official-answer repository and a document assistant that can cite its sources—or explicitly refuse to answer when no official source supports a response.
 
 ### Objectives
 
@@ -300,7 +300,7 @@ Permissions are enforced at two levels:
 ### 5.1 High-level view
 
 <p align="center">
-  <img src="architecture_portail_agent_guichet.svg" alt="Portail Agent &amp; Guichet architecture — React front end, Spring Boot API, PostgreSQL/pgvector, Ollama" width="680">
+  <img src="architecture_portail_agent_guichet.svg" alt="Agent &amp; Service Desk Portal architecture — React front end, Spring Boot API, PostgreSQL/pgvector, Ollama" width="680">
 </p>
 
 Summary: the React front end (FR/AR) communicates over **REST + JWT** with the Spring Boot API (port `8086`), secured by Spring Security. The API relies on **PostgreSQL + pgvector** (business data, vectors, full text), on **Ollama** for `bge-m3` embeddings, and optionally on an **LLM** for reformulation.
@@ -1319,7 +1319,7 @@ It is publicly visible for consultation and evaluation purposes (portfolio, recr
 
 <div align="center">
 
-**Portail Agent & Guichet**
+**Agent & Service Desk Portal**
 
 Monorepo reference documentation.
 

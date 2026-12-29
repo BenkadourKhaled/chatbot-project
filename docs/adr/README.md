@@ -5,7 +5,7 @@
 
 # Architecture Decision Records (ADR)
 
-This folder records the key architecture decisions of **Portail Agent & Guichet**: context, chosen decision, consequences, and rejected alternatives. Each decision is dated and numbered; a later decision may supersede it (status “Superseded by ADR-XXXX”). Individual records below are written in French.
+This folder records the key architecture decisions of **Agent & Service Desk Portal**: context, chosen decision, consequences, and rejected alternatives. Each decision is dated and numbered; a later decision may supersede it (status “Superseded by ADR-XXXX”). Individual records below are written in French.
 
 ## Index
 

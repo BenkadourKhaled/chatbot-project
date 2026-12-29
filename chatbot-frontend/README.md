@@ -5,7 +5,7 @@
   <a href="README.fr.md"><img src="https://img.shields.io/badge/Fran%C3%A7ais-94A3B8?style=for-the-badge" alt="Français"></a>
 </p>
 
-# Front End — Portail Agent & Guichet
+# Front End — Agent & Service Desk Portal
 
 **React/TypeScript web interface for managing user questions, official answers, and source-grounded document assistance.**
 
@@ -17,7 +17,7 @@
 
 ## Overview
 
-This module is the **front end** of the *Portail Agent & Guichet* monorepo. It provides an operational interface for agents, supervisors, and administrators:
+This module is the **front end** of the *Agent & Service Desk Portal* monorepo. It provides an operational interface for agents, supervisors, and administrators:
 
 - **Quick entry** of user questions, with client-side DLP checks and suggestions;
 - **Q&A Assistant** (chatbot) grounded on published official Q&As and approved PDF documents, with streaming, no-source refusal, and smalltalk mode;

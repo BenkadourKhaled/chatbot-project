@@ -3,7 +3,7 @@
   <a href="readme.fr.md"><img src="https://img.shields.io/badge/Fran%C3%A7ais-94A3B8?style=for-the-badge" alt="Français"></a>
 </p>
 
-# Back-End API — Portail Agent & Guichet
+# Back-End API — Agent & Service Desk Portal
 
 Spring Boot REST API that powers authentication, user/reference management, and the portal's business services: user questions, official answers, notifications, the document knowledge base (PDF), and the source-grounded answer assistant.
 
